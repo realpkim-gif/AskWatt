@@ -29,8 +29,10 @@ School or work computers may not allow Developer mode.
 4. Press **Put in chat**. AskWatt checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
 
-**Start each message at max** (off by default): each message starts from Max, and AskWatt recommends less when less may be
-enough. Warning: Max can use 4 times or more of your Claude usage, and more electricity.
+**Automatic max:** the first time you open the panel, AskWatt asks whether it may set Claude to Max by itself. If you agree,
+it does so when you open a chat and after each message you send, and then recommends less when less may be enough. It does not
+ask again, and the switch **Set Claude to max for me** turns it off. Warning: Max can use 4 times or more of your Claude usage,
+and more electricity, unless you lower it. Savings from effort are not counted while it is on.
 
 **Modes:** *Suggest only* (the start setting) leaves every choice to you. *Automatic* deletes exact copies of
 complete sentences when you put a message in the chat, never reworded ones, code, rows of data or list items. A chat that is new
@@ -41,8 +43,9 @@ savings. **Deleted text** at the bottom shows the last five deletions.
 
 - AskWatt never presses Send and never copies Claude's answers. Anthropic's terms do not allow controlling claude.ai
   with a script, so the user stays in charge of every message.
-- It changes Claude's effort level only when you press the button, by clicking Claude's own menu. This needs Claude in
-  English. Claude's terms limit automated use and do not mention a button like this, so it never acts by itself.
+- It changes Claude's effort level by clicking Claude's own menu, which needs Claude in English. It lowers the level only when
+  you press the button. It raises it to Max by itself only if you agreed. Claude's terms limit automated use and do not mention
+  a tool like this, so turn automatic max off if you want AskWatt to change the level only when you press a button.
 - It loads nothing from the internet and sends nothing to us. See the [privacy policy](PRIVACY.md).
 - The [shared task list](../askwatt-web/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
   converting units and sorting), with one test each. To add a test, open an

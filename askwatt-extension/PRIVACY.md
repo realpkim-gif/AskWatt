@@ -1,6 +1,6 @@
 # AskWatt privacy policy
 
-*Last updated December 25, 2026*
+*Last updated December 26, 2026*
 
 AskWatt is a side panel for Claude chats. **We do not collect, receive, sell or share any of your data.** AskWatt has no
 server, no account and no tracking.
@@ -12,6 +12,6 @@ server, no account and no tracking.
 - **What it sends:** nothing. Finding repeats and matching your question happen on your computer. Your message goes to
   Claude only when you press Claude's own Send button.
 - **Permissions:** `sidePanel` shows the panel. Access to `claude.ai` lets it read and fill the message box and change the
-  effort level when you press a button.
+  effort level when you press a button, or set it to max by itself if you agreed to that.
 
 Questions: open an issue at <https://github.com/realpkim-gif/EcoPrompt/issues>.

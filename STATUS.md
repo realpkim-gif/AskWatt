@@ -49,7 +49,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   that fill the message box worked (Dec 25). Patrick confirmed that 0.5.4 works there (Dec 26).
   0.5.5 fixes a start-up error (the panel stopped loading when Claude was already on Extra or Max, in 0.5.4 and earlier) and
   replaces the "Start each message at max" switch with automatic max: after one notice that the user must accept, AskWatt sets
-  Claude to max when a chat opens and after each message. Automatic max is not tested on claude.ai yet.
+  Claude to max when a chat opens and after each message. Patrick confirmed that 0.5.5 works on claude.ai (Dec 26).
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** deleting reworded repeats without asking stays in the research code: `/ecoprompt` and `/ecoprompt-review`.

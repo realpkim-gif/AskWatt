@@ -1,4 +1,5 @@
 """Pack all-MiniLM-L6-v2 into two JSON files for match.js: weights in 8 bits, word table in 4 bits.
+A third file holds the vectors of the example messages in effort-examples.json (kind 0 easy, 1 hard, 2 sensitive).
 
 Run from the repository root: python askwatt-web/make_model.py
 """
@@ -39,3 +40,7 @@ sd["embeddings.position_embeddings.weight"] = sd["embeddings.position_embeddings
 vocab = [w for w, _ in sorted(m.tokenizer.get_vocab().items(), key=lambda x: x[1])]
 (OUT / "minilm-words.json").write_text(json.dumps({"vocab": vocab, **pack([("words", words)], 4)}, ensure_ascii=False), encoding="utf8")
 (OUT / "minilm-layers.json").write_text(json.dumps(pack(sorted(sd.items()), 8)), encoding="utf8")
+examples = json.loads((OUT / "effort-examples.json").read_text(encoding="utf8"))
+kind = [k for k, name in enumerate(("easy", "hard", "sensitive")) for _ in examples[name]]
+vectors = m.encode([t for name in ("easy", "hard", "sensitive") for t in examples[name]], normalize_embeddings=True)
+(OUT / "minilm-examples.json").write_text(json.dumps({"kind": kind, **pack([("examples", vectors)], 8)}), encoding="utf8")

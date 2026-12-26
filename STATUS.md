@@ -30,6 +30,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 
 ## Latest work (Dec 25): AskWatt paper, side panel and MiniLM
 
+- **Deadline:** December 28, 2026 (confirmed by Patrick on Dec 25).
 - **Challenge entry:** `paper/askwatt/` merges EcoPrompt with our mentor's AskWatt draft (title page + 10 pages).
 - **Side panel:** `askwatt-extension/` is the product, a browser extension beside a real Claude chat, separate for each
   chat. It removes exact copies, suggests reworded repeats (MiniLM + rules, 92% safe on the E04 test pairs, user decides)
@@ -39,8 +40,13 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   (short and easy-looking: medium, otherwise stay). Since 0.5.2 it lowers only from High, Extra or Max, because low and
   medium wrote almost the same number of tokens in the pilot. On 200 new questions written by Claude the rule lowered 49 of
   50 easy and 0 of 50 hard ones. 0.5.3 reads the level on Max (Claude's label has extra words there, so 0.4.0 to 0.5.2 did
-  not), asks about the level again at Put in chat, and has a "Start each message at max" switch, off by default. Tested in Chrome and Edge on a stand-in page. On claude.ai, lowering the effort and the steps
-  that fill the message box worked (Dec 25).
+  not), asks about the level again at Put in chat, and has a "Start each message at max" switch, off by default. 0.5.4 replaces
+  the word rule with MiniLM and 124 example sentences (`askwatt-web/effort-examples.json`): on 60 new messages written by
+  Claude it lowered 17 of 20 easy ones and 0 of 40 hard or sensitive ones; the word rule lowered 12, 10 and 8 of 20. It keeps
+  the level when unsure, for other languages, files and follow-ups, recommends going back up for a harder message, and
+  Automatic no longer deletes repeated code, data rows, list steps or text that the user wants counted or compared.
+  Tested in Chrome and Edge on a stand-in page. On claude.ai, lowering the effort and the steps
+  that fill the message box worked (Dec 25). Patrick confirmed that 0.5.4 works there (Dec 26).
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** deleting reworded repeats without asking stays in the research code: `/ecoprompt` and `/ecoprompt-review`.

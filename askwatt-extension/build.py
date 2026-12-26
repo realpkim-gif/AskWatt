@@ -30,6 +30,11 @@ def swap(old, new, regex=False):
 
 swap(r'<meta name="claude:search".*?>\n', "", True)
 swap(r'<link rel="stylesheet" href="https://fonts[^>]*>\n', "", True)        # the panel loads nothing from the internet
+swap("</header>", """</header>
+<section id="first" aria-label="Automatic max effort" hidden><b>AskWatt can set Claude to max effort by itself</b>
+<p>It does this when you open a chat and after each message you send, so every question starts at the top. Then it recommends less when less may be enough, and one button lowers it.</p>
+<p><b>Warning:</b> Max can use 4 times or more of your Claude usage, and more electricity, unless you lower it. You see this message only once. You can turn it off below at any time.</p>
+<div><button id="maxYes" class="yes">OK, set it for me</button><button id="maxNo">No thanks</button></div></section>""")
 html = re.sub(r'<script defer src="https://[^>]*></script>\n', "", html)
 swap("<claude-share></claude-share>", "")
 swap("<title>AskWatt chat</title>", "<title>AskWatt</title>")
@@ -47,13 +52,13 @@ swap(r'  <button id="openTasks">.*?</button>\n', "", True)
 swap('    <section id="cuts" aria-label="What was deleted" hidden></section>\n', "")          # in the panel it opens at the bottom
 swap("</aside>", '</aside>\n<button id="saved" title="See the last five deletions in this chat">Deleted text</button>\n<section id="cuts" aria-label="What was deleted" hidden></section>\n<button id="openTasks" class="only-site"></button>\n'
      '<div id="offline" role="status" hidden><b>No Claude chat here</b>Open or reload a chat on claude.ai in this tab.</div>')
-swap('<aside id="save"', '''<div id="topBox"><label><input type="checkbox" id="top" aria-describedby="topNote"> <b>Start each message at max</b></label>
-<p id="topNote"><b>Warning:</b> Max can use 4 times or more of your Claude usage, and more electricity. AskWatt starts from max, recommends less when less may be enough, and asks you before it changes anything. Savings from effort are not counted while this is on.</p></div>
+swap('<aside id="save"', '''<div id="topBox" hidden><label><input type="checkbox" id="top" aria-describedby="topNote"> <b>Set Claude to max for me</b></label>
+<p id="topNote">AskWatt sets Claude to max when you open a chat and after each message you send. Then it recommends less when less may be enough. Savings from effort are not counted while this is on.</p></div>
 <details id="steps"><summary>How to use AskWatt</summary><ol>
   <li>Write or paste your message here. If it is already in Claude's box, press <b>Get my text</b>.</li>
   <li>Press <b>Reduce</b>, then click a repeat and choose <b>Delete it</b>. <b>Undo</b> puts it back, and <b>Done</b> closes the suggestions without sending anything.</li>
   <li>AskWatt shows Claude's effort level. When less may be enough, one button lowers it. It checks once more when you press <b>Put in chat</b>.</li>
-  <li>Press <b>Put in chat</b>, then press Claude's own Send.</li></ol></details>
+  <li>Press <b>Put in chat</b>, then press Claude's own Send. If you agreed to automatic max, AskWatt then sets Claude back to max for your next message.</li></ol></details>
 
 <aside id="save"''')
 swap('<script src="app.js"></script>', '<script src="link.js"></script>')

@@ -247,7 +247,8 @@ async function advice(text, from) {
   return m || (sure === 2 ? { easy: true } : null);
 }
 // The level a message starts from: max with "Start at max", otherwise the user's own level, also after AskWatt lowered it for an easier message.
-const from4 = () => LINK && S.top ? "max" : LINK && S.back || S.effort;
+const maxed = () => LINK && S.top && !LINK.noMax;     // AskWatt sets Claude to max by itself: the user agreed, and this model has the level
+const from4 = () => maxed() ? "max" : LINK && S.back || S.effort;
 function goal(m, at) {
   const top = from4(), low = m?.easy ? "medium" : m?.level;
   if (!at || !low || LEVELS.indexOf(low) >= LEVELS.indexOf(top)) return at && top;
@@ -272,15 +273,15 @@ function hint() {
 const why = m => m?.careful ? "This may be a health, legal or safety question." : m?.hard ? "This looks like a harder question." : "AskWatt can't tell if this is easy.";
 // The panel's line about Claude's level. It names the level it recommends and says why.
 function hint4(h) {
-  const at = LINK.level, text = box.value.trim(), looked = text.length >= 8 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !S.top;
+  const at = LINK.level, text = box.value.trim(), looked = text.length >= 8 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed();
   const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
     if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
   if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? "This looks like an easy message." : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
   if (low) return show(`${NAME[at]} effort`, "is on in Claude for your next messages too. AskWatt tells you when a message may need more.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
-  if (at === "medium" && !S.top) return show("We recommend medium effort.", "Claude is already on it. In our tests, low effort saved almost nothing more.");
-  if (at === "low" && !S.top) return show("", ", its lowest level.");
+  if (at === "medium" && !maxed()) return show("We recommend medium effort.", "Claude is already on it. In our tests, low effort saved almost nothing more.");
+  if (at === "low" && !maxed()) return show("", ", its lowest level.");
   if (looked) return g === "medium" || g === "low" ? show(`We recommend ${g} effort.`, "Claude is already on it.") : show(`We recommend keeping ${at} effort.`, why(tip));
-  show("", text.length >= 8 ? ". Checking your message…" : S.top ? ". Each message starts from max, and AskWatt lowers it when less may be enough." : ". Write your message to get a recommendation.");
+  show("", text.length >= 8 ? ". Checking your message…" : maxed() ? (at === "max" ? ". AskWatt recommends less when less may be enough." : ". After you send, AskWatt sets it back to max.") : ". Write your message to get a recommendation.");
 }
 // The last look before a message goes to the chat: is Claude on a higher level than it needs? If so, the user decides first.
 let settled = "", moving = null;                     // settled: the text whose level the user chose; moving: puts it in the chat once Claude's level has changed
@@ -288,25 +289,25 @@ async function checked4(content) {
   const text = box.value, at = LINK.level, box4 = $("check"), stop = () => { box4.hidden = true; $("send").disabled = false; };
   clearTimeout(tipTimer); $("send").disabled = true; box4.hidden = false;
   box4.replaceChildren(el("span", {}, el("b", { textContent: "Checking the effort level…" })));
-  const [m] = await Promise.all([!S.top && !S.back && ["low", "medium"].includes(at) ? null : advice(text, from4()), new Promise(r => setTimeout(r, 700))]);     // long enough to read
+  const [m] = await Promise.all([!maxed() && !S.back && ["low", "medium"].includes(at) ? null : advice(text, from4()), new Promise(r => setTimeout(r, 700))]);     // long enough to read
   if (box.value !== text || LINK.level !== at) return stop();
   const level = goal(m, at), up = LEVELS.indexOf(level) > LEVELS.indexOf(at);
   tip = m; tipText = text; hint();
   if (level === at) { stop(); return hand(content); }
   const go = f => () => { stop(); settled = text; f(); };
-  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. ${why(m)}${level === "max" ? " Warning: max can use 4 times or more of your Claude usage, and more electricity." : ""}` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
+  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. ${why(m)}${level === "max" && !S.top ? " Warning: max can use 4 times or more of your Claude usage, and more electricity." : ""}` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
     el("button", { className: "yes", textContent: `Use ${level} and put in chat`, onclick: go(() => { moving = () => hand(content); say(`Changing Claude to ${level}…`); LINK.change(level); }) }),
     el("button", { textContent: `Keep ${at}`, onclick: go(() => hand(content)) }));
 }
 function hand(content) {
-  S.wait = { read: R.tokens(cut), wrote: S.back && !S.top && S.low === box.value ? fewer(S.type, S.back, S.effort) : 0 }; keep();
+  S.wait = { read: R.tokens(cut), wrote: S.back && !maxed() && S.low === box.value ? fewer(S.type, S.back, S.effort) : 0 }; keep();
   say("Putting it in your chat…"); LINK.put(content);
 }
 function look4() {                                   // a moment after the user stops typing
   clearTimeout(tipTimer);
   const text = box.value;
   if (text !== tipText) { tip = null; tipText = ""; hint(); }
-  if (S.mode === "off" || text.trim().length < 8 || !S.top && !S.back && ["low", "medium"].includes(LINK?.level)) return;     // nothing left to save, so no work either
+  if (S.mode === "off" || text.trim().length < 8 || !maxed() && !S.back && ["low", "medium"].includes(LINK?.level)) return;     // nothing left to save, so no work either
   tipTimer = setTimeout(async () => { const from = from4(), m = await advice(text, from); if (box.value === text && from4() === from) { tip = m; tipText = text; hint(); } }, 500);
 }
 
@@ -582,6 +583,7 @@ $("taskCopy").onclick = async () => { try { await navigator.clipboard.writeText(
 
 // ---------- model menu ----------
 function models() {
+  if (LINK) return;                                  // the panel has no model menu, and Claude's levels go up to Extra and Max
   $("model").firstElementChild.textContent = `${modelName(S.model)}, ${EFFORTS[S.effort].toLowerCase()} effort`;
   $("models").replaceChildren(...MODELS.map(([id, name, use]) => { const b = el("button", { onclick: () => { S.model = id; keep(); models(); menu(false); $("model").focus(); } }, el("b", { textContent: name }), el("small", { textContent: use })); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", id === S.model); return b; }),
     el("p", { textContent: "Effort: how much Claude thinks. Less uses less energy." }), Object.assign(el("div", { className: "seg", id: "effort" }), { innerHTML: Object.entries(EFFORTS).map(([v, n]) => `<button data-v="${v}">${n}</button>`).join("") }));
@@ -619,14 +621,15 @@ box.onpaste = e => {
 // ---------- beside a real chat ----------
 if (LINK) {
   const change = LINK.change; let asked4 = S.effort;  // asked4: the level when a button here was pressed
-  LINK.change = level => { asked4 = S.effort; change(level); };
+  LINK.change = (level, auto) => { if (!auto) asked4 = S.effort; change(level, auto); };
   $("send").title = "Put in chat"; $("send").setAttribute("aria-label", "Put in chat");
   LINK.placed = ok => { if (ok) { clear(); S.draft = ""; keep(); } say(...ok ? ["It's in your chat.", "Check it, then press Claude's send button."] : ["Not moved.", "Click in Claude's message box, then try again."]); };
-  LINK.sent = () => { if (S.wait) record(S.wait); S.wait = null; keep(); say("Sent.", "Claude's answer appears in your chat."); };
+  LINK.sent = () => { if (S.wait) record(S.wait); S.wait = null; keep(); say("Sent.", "Claude's answer appears in your chat."); raise(); };
   LINK.taken = text => { editing(true); box.value = [box.value.trim(), text].filter(Boolean).join("\n\n"); box.oninput(); if (S.mode !== "off") reduce(); };
   LINK.hasText = yes => { $("take").hidden = !yes; };
   $("take").onclick = LINK.take;
-  LINK.effort = (level, set) => {                    // Claude's level, whenever it changes; set: the answer to a button here
+  LINK.effort = (level, set, auto) => {              // Claude's level, whenever it changes; set: the answer to a button here, or with auto to raise()
+    if (auto) { LINK.noMax = set === false; if (LINK.noMax) say("Claude stayed on its level.", "AskWatt could not set it to max here."); set = undefined; }
     const from = set ? asked4 : S.effort, next = moving; LINK.level = level;
     if (set !== undefined) moving = null;
     if (set === false) return say("Not changed.", "Choose the level in Claude's own menu" + (next ? ", or press Put in chat again to keep it." : "."));
@@ -637,26 +640,33 @@ if (LINK) {
     keep(); tip = null; tipText = ""; hint(); look4();
     if (set) next?.();
   };
-  $("top").onchange = () => { S.top = $("top").checked; keep(); habit(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); };
+  const pick = yes => {                              // the answer to the first notice, or the switch; it holds for every chat
+    try { localStorage["askwatt-max"] = yes ? "on" : "off"; } catch {}
+    maxState(yes ? "on" : "off"); LINK.noMax = false; keep(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); raise();
+  };
+  $("top").onchange = () => pick($("top").checked); $("maxYes").onclick = () => pick(true); $("maxNo").onclick = () => pick(false);
+  addEventListener("storage", e => { if (e.key === "askwatt-max") { maxState(e.newValue); hint(); look4(); } });      // answered in another window
   box.addEventListener("input", () => { S.draft = box.value; keep(); });
 }
 
 // ---------- start ----------
-const habit = () => { if (LINK) try { localStorage["askwatt-last"] = JSON.stringify({ mode: S.mode, top: !!S.top }); } catch {} };      // a chat that is new to AskWatt starts with the last choice
+function maxState(v) { S.top = v === "on"; $("top").checked = S.top; $("first").hidden = !!v; $("topBox").hidden = !v; }     // v is empty until the user has answered the notice
+function raise() { if (maxed() && S.mode !== "off" && LINK.level && LINK.level !== "max") LINK.change("max", true); }
+const habit = () => { if (LINK) try { localStorage["askwatt-last"] = JSON.stringify({ mode: S.mode }); } catch {} };      // a chat that is new to AskWatt starts with the last choice
 function start(d) {
   try { const old = JSON.parse(localStorage.askwatt || "{}"); Object.assign(S, { mode: old.mode || S.mode, look: old.look || S.look }, LINK && JSON.parse(localStorage["askwatt-last"] || "{}"), JSON.parse(localStorage[STORE] || "{}")); } catch {}
   if (LINK) { S.seen = Date.now(); tidy(100); }
   if (d?.S && !S.chats.length) S = d.S;
-  if (LINK) $("top").checked = !!S.top;
+  if (LINK) { let v = ""; try { v = localStorage["askwatt-max"]; } catch {} maxState(v); }
   if (LINK) S.effort = LINK.level || S.back && S.effort || "high";         // when Claude shows no level, any tested lower level is worth a hint
   if (LINK?.level && S.back && LEVELS.indexOf(S.effort) >= LEVELS.indexOf(S.back)) S.back = null;
   if (!modelName(S.model)) S.model = "claude-sonnet-5-6";
   chat = S.chats.find(c => c.id === S.cur) || chat;
   if (d?.draft || LINK && S.draft) box.value = d?.draft || S.draft;
   look(S.look); seg("looks", S.look, look);
-  seg("modes", S.mode, v => { S.mode = v; habit(); if (v !== "off") look4(); hint(); say(...{ auto: ["Automatic:", LINK ? "repeats are deleted for you when you put a message in the chat." : "repeats are deleted for you, and effort levels that passed enough tests are chosen for you."], choose: ["Suggest only:", "AskWatt shows repeats and effort levels, and you decide."], off: ["Off:", "messages go to Claude unchanged."] }[v]); });
+  seg("modes", S.mode, v => { S.mode = v; habit(); if (v !== "off") look4(); hint(); if (LINK) raise(); say(...{ auto: ["Automatic:", LINK ? "repeats are deleted for you when you put a message in the chat." : "repeats are deleted for you, and effort levels that passed enough tests are chosen for you."], choose: ["Suggest only:", "AskWatt shows repeats and effort levels, and you decide."], off: ["Off:", "messages go to Claude unchanged."] }[v]); });
   models(); plugins(); taskTable(); savings(); draw(); bottom();
-  hint(); LINK?.ready();
+  hint(); LINK?.ready(); if (LINK) raise();
 }
 const hot = window.claude?.hot;                      // keep everything when a new version of the page loads
 hot?.snapshot?.(() => ({ S: { ...S, chats: S.chats.map(c => c === busy?.chat ? { ...c, turns: c.turns.slice(0, -1) } : c) }, draft: box.value }));

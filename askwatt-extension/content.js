@@ -1,6 +1,6 @@
 // The part of AskWatt inside claude.ai: a button by the message box, and the link between that box and the panel.
 // It reads the message box and checks whether your message was sent. It never presses Send and never copies answers.
-// It changes Claude's effort level only when you press the button for it in the panel.
+// It changes Claude's effort level when you press a button in the panel, and sets it back to max by itself only if you agreed to that.
 (() => {
   const norm = s => s.replace(/\s+/g, " ").trim(), wait = ms => new Promise(r => setTimeout(r, ms));
   const chatId = () => location.pathname.match(/\/(?:chat|code)\/([\w-]+)/)?.[1] || "new";
@@ -98,9 +98,21 @@
     for (let i = 0; i < 30; i++) { const x = find(); if (x) return x; await wait(50); }
   }
   const item = (role, name) => [...document.querySelectorAll(`[role="menu"] [role="${role}"]`)].find(x => x.innerText.trim().split(/\s/)[0] === name);
+  let line = Promise.resolve(), sentAt = 0, keyAt = 0, typing = false;      // line: one change at a time; typing: the cursor was in the message box
+  addEventListener("keydown", e => { if (e.isTrusted) keyAt = Date.now(); }, true);
+  const change = (level, auto) => {
+    const now = line.then(async () => {
+      while (auto && Date.now() < Math.max(sentAt + 2000, keyAt + 1500)) await wait(200);    // the message has left, and the user is not typing
+      return auto && put && (put.attached || norm(read())) ? undefined : setEffort(level);      // a message still waits to be sent, with the level the user chose
+    }).catch(() => false);
+    line = now.then(async () => { if (typing) { await wait(50); box?.focus(); } typing = false; });
+    return now;
+  };
   async function setEffort(level) {                 // the same clicks a person would make in Claude's menu
     const b = models();
     if (!b || !NAMES[level]) return false;
+    if (effort() === level) return true;
+    typing = !!box?.contains(document.activeElement);
     if (b.getAttribute("aria-expanded") !== "true") b.click();
     (await until(() => item("menuitem", "Effort")))?.click();
     (await until(() => item("menuitemradio", NAMES[level])))?.click();
@@ -118,7 +130,7 @@
     p.onDisconnect.addListener(() => { if (port === p) port = null; });
     p.onMessage.addListener(async m => {
       if (m.put) tell({ placed: await fill(m.put) });
-      if (m.effort) { const set = await setEffort(m.effort); tell({ effort: level = effort(), set }); }
+      if (m.effort) { const set = await change(m.effort, m.auto); tell({ effort: level = effort(), set, auto: m.auto }); }
       if (m.take) tell({ taken: await take() });
     });
     hello();
@@ -138,7 +150,7 @@
     const now = chatId(), sent = put && (id = now, wasSent());
     if (sent) {
       const moved = put.chat === "new" && now !== "new";    // a new chat gets its own address with its first message
-      put = null;
+      put = null; sentAt = Date.now();
       hello({ sent: true, moved });
     } else if (put && put.chat !== now) {
       if (put.chat !== "new" || (put.until ||= Date.now() + 8000) < Date.now()) put = null;   // the user went to another chat

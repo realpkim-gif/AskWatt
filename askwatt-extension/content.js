@@ -128,8 +128,9 @@
   function wasSent() {
     const all = mine(), grew = all.length > put.count || put.chat === "new" && id !== "new" && all.length === 1;
     if (put.attached) return grew;
-    const end = norm(put.text).slice(-60);
-    return grew && norm(all.at(-1).innerText).includes(end) || !all.length && !!box?.isConnected && !norm(read());
+    const end = norm(put.text).slice(-60), words = s => new Set(norm(s).toLowerCase().split(" "));
+    const alike = () => { const a = words(put.text), b = words(all.at(-1).innerText); return [...a].filter(w => b.has(w)).length >= a.size / 2; };   // the user may have changed it a little
+    return grew && (norm(all.at(-1).innerText).includes(end) || alike()) || !all.length && !!box?.isConnected && !norm(read());
   }
   function tick() {
     box = findBox();

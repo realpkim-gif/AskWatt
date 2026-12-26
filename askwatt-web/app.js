@@ -22,7 +22,17 @@ let S = { mode: "choose", look: "match", model: "claude-sonnet-5-6", effort: "me
 let full = false;
 function keep() {
   try { localStorage[STORE] = JSON.stringify(S); full = false; }
-  catch { if (!full) say("This browser can't save more.", "Delete old chats to make room. This chat works until you close the page."); full = true; }
+  catch {
+    if (LINK && tidy(10)) return keep();
+    if (!full && LINK) say("This browser can't save more.", "Put your message in the chat before you close the panel."); else if (!full) say("This browser can't save more.", "Delete old chats to make room. This chat works until you close the page."); full = true;
+  }
+}
+// The panel saves one entry per chat. Keeps the newest ones and says whether it removed any.
+function tidy(most) {
+  const at = k => { try { return JSON.parse(localStorage[k]).seen || 0; } catch { return 0; } };
+  const old = Object.keys(localStorage).filter(k => k.startsWith("askwatt:") && k !== STORE).sort((a, b) => at(b) - at(a)).slice(most);
+  old.forEach(k => localStorage.removeItem(k));
+  return old.length > 0;
 }
 const fresh = () => ({ id: Date.now() + Math.random(), name: "", turns: [] });
 let chat = fresh();                                  // the open chat; it joins the list with its first message
@@ -45,10 +55,13 @@ function editing(yes) {
   if (yes) { shut(); found = null; }
   box.hidden = !yes; doc.hidden = $("review").hidden = yes; $("reduce").disabled = !yes;
 }
+// A request about the repeats themselves, or about every line, needs the whole text, so nothing is deleted without asking.
+const COUNTS = /\b(compar\w*|differen(t|ces?)|chang(e|ed|es)|versions?|duplicat\w*|repeat\w*|repetit\w*|redundan\w*|how (many|much|often)|count\w*|frequen\w*|plagiar\w*|proofread\w*|lyrics|song|chorus|transcript|totals?|sums?|average|add up)\b/i;
+const ends = t => { const w = t.trim().split(/\s+/); return w.length <= 80 ? w.join(" ") : `${w.slice(0, 40).join(" ")} ${w.slice(-40).join(" ")}`; };
 function reduce() {
   if (!box.value.trim()) return say("Nothing to reduce.", "Paste or type your text first.");
   closed = false;
-  const sure = S.mode === "auto" ? R.find(box.value) : [];
+  const sure = S.mode === "auto" && !COUNTS.test(ends(box.value)) ? R.find(box.value) : [];
   if (sure.length) del(sure.map(f => ({ ...f, save: R.tokens([f]) })));
   suggest(sure.length);
 }
@@ -168,7 +181,7 @@ function showCuts(jump) {
 const NEED = 29, CUTOFF = 0.55, LEVELS = ["low", "medium", "high", "extra", "max"];   // 29 tests: Section 3.3 of the paper; the cutoff was chosen by hand
 const NAME = { low: "Low", medium: "Medium", high: "High", extra: "Extra", max: "Max" };
 // questions about health, law and safety keep their setting
-const CAREFUL = /\b(health|medic\w*|medicine|doctor|nurse|hospital|patients?|pills?|dos(e|es|age)|drugs?|tablets?|mg|vaccin\w*|symptom\w*|diagnos\w*|disease|infection|allerg\w*|asthma|insulin|diabet\w*|cancer|heart|blood|pain|fever|pregnan\w*|baby|surgery|therapy|depress\w*|anxi\w*|suicid\w*|self-harm|overdose|poison\w*|toxic|bleach|chemicals?|legal\w*|laws?|lawyer|attorney|court|sue|lawsuit|contract|lease|visa|immigration|arrest\w*|police|crime|criminal|rights|tax(es)?|custody|divorce|safe|safety|danger\w*|emergency|injur\w*|burn\w*|chok\w*|electric shock|gas leak|carbon monoxide|fire|weapon|gun|warning|hazard\w*|infant|newborn|formula|highway|driving|trailer|tow(ing)?|brak(e|es|ing)|tires?|construction|harness\w*|hard hats?|space heater)\b/i;
+const CAREFUL = /\b(stocks|stock|suing|evict\w*|landlord|antibiotic\w*|antidepress\w*|advil|tylenol|ibuprofen|explosive\w*|bomb|health|medic\w*|medicine|doctor|nurse|hospital|patients?|pills?|dos(e|es|age)|drugs?|tablets?|mg|vaccin\w*|symptom\w*|diagnos\w*|disease|infection|allerg\w*|asthma|insulin|diabet\w*|cancer|heart|blood|pain|fever|pregnan\w*|baby|surgery|therapy|depress\w*|anxi\w*|suicid\w*|self-harm|overdose|poison\w*|toxic|bleach|chemicals?|legal\w*|laws?|lawyer|attorney|court|sue|lawsuit|contract|lease|visa|immigration|arrest\w*|police|crime|criminal|rights|tax(es)?|custody|divorce|safe|safety|danger\w*|emergency|injur\w*|burn\w*|chok\w*|electric shock|gas leak|carbon monoxide|fire|weapon|gun|warning|hazard\w*|infant|newborn|formula|highway|driving|trailer|tow(ing)?|brak(e|es|ing)|tires?|construction|harness\w*|hard hats?|space heater)\b/i;
 const allTests = () => AskWattTasks.concat(S.tests);
 
 // Only the question is compared, because a long article would hide what the user is really asking.
@@ -181,14 +194,14 @@ function question(text) {
 let worker, asked = 0, work = 0;                     // work: seconds AskWatt itself has computed since the last message
 const waiting = new Map();
 const scores = text => compare({ text, tasks: allTests().map(t => t.task) });
-function compare(question) {
+function compare(question, all) {                    // all: the whole answer, not only the scores
   try {
     if (!worker) {
       worker = new Worker("match.js");
-      worker.onmessage = ({ data: d }) => { work += d.seconds || 0; waiting.get(d.id)?.(d.scores || null); waiting.delete(d.id); };
+      worker.onmessage = ({ data: d }) => { work += d.seconds || 0; waiting.get(d.id)?.(d.error ? null : d); waiting.delete(d.id); };
       worker.onerror = () => { for (const done of waiting.values()) done(null); waiting.clear(); };
     }
-    return new Promise(done => { waiting.set(++asked, done); worker.postMessage({ id: asked, ...question }); });
+    return new Promise(done => { waiting.set(++asked, d => done(all ? d : d && d.scores)); worker.postMessage({ id: asked, ...question }); });
   } catch { return Promise.resolve(null); }
 }
 // What the list says about this message: {level, type, task, right, tests, auto}, {careful} or null when nothing is similar
@@ -208,52 +221,66 @@ async function match(text, from) {
 }
 let tip = null, tipText = "", tipTimer;              // the suggestion for the text in the box; tip.use when the user took it
 const alone = m => m.auto && S.mode === "auto" && !LINK;   // chosen without asking; in the panel the user presses a button first
-// For questions unlike any tested task: a short one with no sign of hard work gets "medium", Claude's own default, anything else keeps its level. Rule chosen by hand.
+// Words that point to hard work. The list was chosen by hand and misses many hard questions, so judge() looks at the meaning too.
 const HARD = /\b(pro(ve|of)|deriv\w*|debug\w*|code|coding|program\w*|script|function|algorithm|software|python|java\w*|sql|analy[sz]\w*|essay|thesis|report|research\w*|compar\w*|contrast|evaluat\w*|critique|assess\w*|design\w*|strateg\w*|plan\w*|step.by.step|optimi[sz]\w*|solve|equation\w*|integral\w*|theorem|probabilit\w*|statistic\w*|physics|chemistry|apps?|games?|websites?|build\w*|3d|invest\w*|financ\w*|mortgage|compound\w*|explain|why|justify|argu\w*|every|each|all|both|then|after|before|if|unless|without|exactly|respectively)\b|```|https?:/i;
-const simple = text => { const t = text.trim(); return t.split(/\s+/).length <= 20 && !t.includes("\n") && (t.match(/\d[\d.,]*/g) || []).length <= 2 && !HARD.test(t); };
-// The level for this message. Without "Start at max" it is never above Claude's own level. With it, each message starts from max.
-const from4 = () => LINK && S.top ? "max" : S.effort;
-function goal(m, text, at) {
-  if (!at || !S.top && ["low", "medium"].includes(at)) return at;
-  const top = S.top ? "max" : at;
-  return m?.careful ? top : m ? (HARD.test(question(text)) ? top : m.level) : simple(text) ? "medium" : top;
+// How sure AskWatt is that a message is easy: 0 no, 1 nothing in it is closer to a hard or sensitive example than to an easy one,
+// 2 also clear, short and in English. Each sentence counts, because one hard sentence makes the whole message hard. Limits chosen by hand.
+async function judge(text) {
+  const q = question(text), parts = q.split(/\n+|(?<=[.!?])\s+/).filter(p => /[\p{L}\p{N}]/u.test(p)), words = s => s.trim().split(/\s+/).length;
+  if (!parts.length || /[^\P{L}a-z]/iu.test(q.normalize("NFD").replace(/\p{Mn}/gu, ""))) return 0;      // MiniLM knows only English
+  const r = await compare({ judge: parts.length > 1 ? parts.concat(q) : parts }, true);
+  if (!r?.english || r.scores.some(([e, h, s]) => e < Math.max(h, s))) return 0;
+  return words(text) <= 40 && parts.every(p => words(p) <= 20) && (text.match(/\d[\d.,]*/g) || []).length <= 2 && r.scores.every(([e, h, s]) => e >= 0.2 && e >= Math.max(h, s) + 0.03) ? 2 : 1;
+}
+// "Now do the second one" says nothing by itself, and a file or picture can be hard
+const POINTS = /\b(it|that|this|these|those|them|again|continue|next|previous|same|second|third|another|instead|more|shorter|longer|go on|keep going)\b/i;
+const FILES = /\b(files?|attach\w*|pictures?|photos?|images?|screenshots?|pdfs?|documents?|above|below)\b/i;
+// What the panel knows about a message: {careful}, {hard}, {easy}, a match from the list, or null when it cannot tell. Words first, because they cost almost nothing.
+async function advice(text, from) {
+  if (!LINK) return match(text, from);
+  const q = question(text);
+  if (!q) return null;
+  if (CAREFUL.test(q)) return { careful: true };
+  if (HARD.test(q)) return { hard: true };
+  if (FILES.test(q) || LINK.chat !== "new" && POINTS.test(q)) return null;
+  const sure = await judge(text), m = sure ? await match(text, from) : null;
+  return m || (sure === 2 ? { easy: true } : null);
+}
+// The level a message starts from: max with "Start at max", otherwise the user's own level, also after AskWatt lowered it for an easier message.
+const from4 = () => LINK && S.top ? "max" : LINK && S.back || S.effort;
+function goal(m, at) {
+  const top = from4(), low = m?.easy ? "medium" : m?.level;
+  if (!at || !low || LEVELS.indexOf(low) >= LEVELS.indexOf(top)) return at && top;
+  return LEVELS.indexOf(at) <= LEVELS.indexOf("medium") ? at : low;             // from medium, low saves almost nothing more
 }
 function hint() {
-  const h = $("hint"), low = LINK && S.back && !S.top;        // low: the panel lowered this chat, and it stays low until the user goes back
-  h.hidden = !low && (!tip && !LINK || S.mode === "off") || !!busy;
+  const h = $("hint");
+  h.hidden = !tip && !LINK || S.mode === "off" || !!busy;
   if (h.hidden) return;
-  const use = level => el("button", { textContent: `Use ${level} effort`, onclick: () => LINK.change(level) });
-  if (low) return h.replaceChildren(el("span", {}, el("b", { textContent: `${NAME[S.effort]} effort` }), " is on in Claude for your next messages too. Go back for harder questions."),
-    el("button", { textContent: `Back to ${S.back}`, onclick: () => LINK.change(S.back) }));
-  if (LINK?.level && S.top) {
-    const at = LINK.level, text = box.value.trim(), looked = text.length >= 8 && tipText === box.value, g = looked && goal(tip, text, at);
-    h.replaceChildren(looked ? el("span", {}, el("b", { textContent: `We recommend ${g} effort.` }), g === at ? " Claude is already on it." : g === "max" ? " This may be a hard or sensitive question." : " This looks like an easy question.")
-      : el("span", {}, "Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), text.length < 8 ? ". Each message starts from max, and AskWatt lowers it when less may be enough." : ". Checking your question…"));
-    if (looked && g !== at) h.append(use(g));
-    return;
-  }
-  if (LINK?.level === "medium") return h.replaceChildren(el("span", {}, el("b", { textContent: "We recommend medium effort." }), " Claude is already on it. In our tests, low effort saved almost nothing more."));
-  if (tip?.careful) return h.replaceChildren(el("span", { textContent: "This may be a health, legal or safety question, so AskWatt leaves your effort level alone." }));
-  const at = LINK?.level, text = box.value.trim(), looked = text.length >= 8 && tipText === box.value;
-  const we = level => el("b", { textContent: `We recommend ${level} effort.` });
-  if (LINK && at !== "low" && looked && (tip ? HARD.test(question(text)) : at && !simple(text)))        // similar words do not make a hard question easy
-    return h.replaceChildren(at ? el("span", {}, we(at), " Claude is already on it.") : el("span", { textContent: "This looks like a harder question, so keep your effort level." }));
-  if (!tip) {                                        // the panel always says where Claude's level stands
-    h.replaceChildren(!at ? el("span", { textContent: "AskWatt sees no effort level for the Claude model in this chat, so there is nothing to lower." })
-      : at === "low" ? el("span", {}, "Claude is on ", el("b", { textContent: "Low effort" }), ", its lowest level.")
-      : looked ? el("span", {}, we("medium"), " This looks like a short, simple question.")
-      : el("span", {}, "Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), text.length < 8 ? ". Write your message to get a recommendation." : ". Checking your question…"));
-    if (looked && at && at !== "low") h.append(use("medium"));
-    return;
-  }
-  const line = el("span"), tests = `${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct`;
+  if (LINK?.level) return hint4(h);
+  const tested = m => ` Similar to “${m.task}” (${m.right} of ${m.tests} shared ${m.tests === 1 ? "test was" : "tests were"} correct`;
+  if (LINK) return h.replaceChildren(el("span", {}, ...(tip?.level ? [el("b", { textContent: `We recommend ${tip.level} effort.` }), `${tested(tip)}). If this chat is set higher, lower it in Claude's own menu.`]
+    : ["AskWatt sees no effort level for the Claude model in this chat, so there is nothing to lower."])));
+  if (tip.careful) return h.replaceChildren(el("span", { textContent: "This may be a health, legal or safety question, so AskWatt leaves your effort level alone." }));
+  const line = el("span"), right = `${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct`;
   if (tip.use) line.append(el("b", { textContent: `${NAME[tip.level]} effort` }), " will be used for this message.");
-  else if (alone(tip)) line.append(el("b", { textContent: `${NAME[tip.level]} effort` }), ` will be chosen automatically. ${tests}.`);
-  else line.append(we(tip.level), ` Similar to “${tip.task}” (${tests}${tip.auto || LINK ? "" : `, and it needs ${NEED} to be chosen automatically`}).`);
+  else if (alone(tip)) line.append(el("b", { textContent: `${NAME[tip.level]} effort` }), ` will be chosen automatically. ${right}.`);
+  else line.append(el("b", { textContent: `We recommend ${tip.level} effort.` }), `${tested(tip)}${tip.auto ? "" : `, and it needs ${NEED} to be chosen automatically`}).`);
   h.replaceChildren(line);
-  if (LINK && !LINK.level) line.append(" If this chat is set higher, lower it in Claude's own menu.");
-  if (LINK?.level) h.append(use(tip.level));
-  if (!alone(tip) && !LINK) h.append(el("button", { textContent: tip.use ? "Undo" : `Use ${tip.level} effort`, onclick: () => { tip.use = !tip.use; hint(); } }));
+  if (!alone(tip)) h.append(el("button", { textContent: tip.use ? "Undo" : `Use ${tip.level} effort`, onclick: () => { tip.use = !tip.use; hint(); } }));
+}
+const why = m => m?.careful ? "This may be a health, legal or safety question." : m?.hard ? "This looks like a harder question." : "AskWatt can't tell if this is easy.";
+// The panel's line about Claude's level. It names the level it recommends and says why.
+function hint4(h) {
+  const at = LINK.level, text = box.value.trim(), looked = text.length >= 8 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !S.top;
+  const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
+    if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
+  if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? "This looks like an easy message." : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
+  if (low) return show(`${NAME[at]} effort`, "is on in Claude for your next messages too. AskWatt tells you when a message may need more.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
+  if (at === "medium" && !S.top) return show("We recommend medium effort.", "Claude is already on it. In our tests, low effort saved almost nothing more.");
+  if (at === "low" && !S.top) return show("", ", its lowest level.");
+  if (looked) return g === "medium" || g === "low" ? show(`We recommend ${g} effort.`, "Claude is already on it.") : show(`We recommend keeping ${at} effort.`, why(tip));
+  show("", text.length >= 8 ? ". Checking your message…" : S.top ? ". Each message starts from max, and AskWatt lowers it when less may be enough." : ". Write your message to get a recommendation.");
 }
 // The last look before a message goes to the chat: is Claude on a higher level than it needs? If so, the user decides first.
 let settled = "", moving = null;                     // settled: the text whose level the user chose; moving: puts it in the chat once Claude's level has changed
@@ -261,13 +288,13 @@ async function checked4(content) {
   const text = box.value, at = LINK.level, box4 = $("check"), stop = () => { box4.hidden = true; $("send").disabled = false; };
   clearTimeout(tipTimer); $("send").disabled = true; box4.hidden = false;
   box4.replaceChildren(el("span", {}, el("b", { textContent: "Checking the effort level…" })));
-  const [m] = await Promise.all([!S.top && ["low", "medium"].includes(at) ? null : advice(text, from4()), new Promise(r => setTimeout(r, 700))]);     // long enough to read
+  const [m] = await Promise.all([!S.top && !S.back && ["low", "medium"].includes(at) ? null : advice(text, from4()), new Promise(r => setTimeout(r, 700))]);     // long enough to read
   if (box.value !== text || LINK.level !== at) return stop();
-  const level = goal(m, text, at), up = LEVELS.indexOf(level) > LEVELS.indexOf(at);
+  const level = goal(m, at), up = LEVELS.indexOf(level) > LEVELS.indexOf(at);
   tip = m; tipText = text; hint();
   if (level === at) { stop(); return hand(content); }
   const go = f => () => { stop(); settled = text; f(); };
-  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. This may be a hard or sensitive question. Warning: max can use 4 times or more of your Claude usage, and more electricity.` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
+  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. ${why(m)}${level === "max" ? " Warning: max can use 4 times or more of your Claude usage, and more electricity." : ""}` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
     el("button", { className: "yes", textContent: `Use ${level} and put in chat`, onclick: go(() => { moving = () => hand(content); say(`Changing Claude to ${level}…`); LINK.change(level); }) }),
     el("button", { textContent: `Keep ${at}`, onclick: go(() => hand(content)) }));
 }
@@ -275,12 +302,11 @@ function hand(content) {
   S.wait = { read: R.tokens(cut), wrote: S.back && !S.top && S.low === box.value ? fewer(S.type, S.back, S.effort) : 0 }; keep();
   say("Putting it in your chat…"); LINK.put(content);
 }
-const advice = async (text, from) => await match(text, from) || (LINK && CAREFUL.test(question(text)) ? { careful: true } : null);
 function look4() {                                   // a moment after the user stops typing
   clearTimeout(tipTimer);
   const text = box.value;
   if (text !== tipText) { tip = null; tipText = ""; hint(); }
-  if (S.mode === "off" || text.trim().length < 8 || !S.top && ["low", "medium"].includes(LINK?.level)) return;     // nothing left to save, so no work either
+  if (S.mode === "off" || text.trim().length < 8 || !S.top && !S.back && ["low", "medium"].includes(LINK?.level)) return;     // nothing left to save, so no work either
   tipTimer = setTimeout(async () => { const from = from4(), m = await advice(text, from); if (box.value === text && from4() === from) { tip = m; tipText = text; hint(); } }, 500);
 }
 
@@ -441,11 +467,13 @@ function send() {
   if (busy || LINK && !$("check").hidden) return;      // the effort question waits for an answer
   let popped = false;
   if (found) { closed = true; shut(); editing(true); }     // the suggestions that are left stay in the text
-  else if (S.mode !== "off" && box.value !== checked && R.find(box.value, S.mode === "choose").length) {
-    const list = R.find(box.value, S.mode === "choose").map(f => ({ ...f, save: R.tokens([f]) }));
-    if (S.mode === "choose") { found = list; closed = false; review(); checked = box.value; return say(`${count(found.length, "repeat")} found.`, "Delete the ones you want, then press send again."); }
+  else if (S.mode !== "off" && box.value !== checked) {
+    const pick = S.mode === "choose" || COUNTS.test(ends(box.value)), list = R.find(box.value, pick).map(f => ({ ...f, save: R.tokens([f]) }));      // pick: the user decides
+    if (list.length && pick) { found = list; closed = false; review(); checked = box.value; return say(`${count(found.length, "repeat")} found.`, S.mode === "auto" ? "Nothing was deleted, because your message may need them." : "", ` Delete the ones you want, then press ${LINK ? "Put in chat" : "send"} again.`); }
+    if (list.length) {
     del(list);
     popped = true;
+    }
   }
   const content = box.value.trim() || (pics.length ? "What is in this picture?" : "");
   if (!content) return say("Write a message first.");
@@ -609,13 +637,15 @@ if (LINK) {
     keep(); tip = null; tipText = ""; hint(); look4();
     if (set) next?.();
   };
-  $("top").onchange = () => { S.top = $("top").checked; keep(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); };
+  $("top").onchange = () => { S.top = $("top").checked; keep(); habit(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); };
   box.addEventListener("input", () => { S.draft = box.value; keep(); });
 }
 
 // ---------- start ----------
+const habit = () => { if (LINK) try { localStorage["askwatt-last"] = JSON.stringify({ mode: S.mode, top: !!S.top }); } catch {} };      // a chat that is new to AskWatt starts with the last choice
 function start(d) {
-  try { const old = JSON.parse(localStorage.askwatt || "{}"); Object.assign(S, { mode: old.mode || S.mode, look: old.look || S.look }, JSON.parse(localStorage[STORE] || "{}")); } catch {}
+  try { const old = JSON.parse(localStorage.askwatt || "{}"); Object.assign(S, { mode: old.mode || S.mode, look: old.look || S.look }, LINK && JSON.parse(localStorage["askwatt-last"] || "{}"), JSON.parse(localStorage[STORE] || "{}")); } catch {}
+  if (LINK) { S.seen = Date.now(); tidy(100); }
   if (d?.S && !S.chats.length) S = d.S;
   if (LINK) $("top").checked = !!S.top;
   if (LINK) S.effort = LINK.level || S.back && S.effort || "high";         // when Claude shows no level, any tested lower level is worth a hint
@@ -624,7 +654,7 @@ function start(d) {
   chat = S.chats.find(c => c.id === S.cur) || chat;
   if (d?.draft || LINK && S.draft) box.value = d?.draft || S.draft;
   look(S.look); seg("looks", S.look, look);
-  seg("modes", S.mode, v => { S.mode = v; if (v !== "off") look4(); hint(); say(...{ auto: ["Automatic:", LINK ? "repeats are deleted for you when you put a message in the chat." : "repeats are deleted for you, and effort levels that passed enough tests are chosen for you."], choose: ["Suggest only:", "AskWatt shows repeats and effort levels, and you decide."], off: ["Off:", "messages go to Claude unchanged."] }[v]); });
+  seg("modes", S.mode, v => { S.mode = v; habit(); if (v !== "off") look4(); hint(); say(...{ auto: ["Automatic:", LINK ? "repeats are deleted for you when you put a message in the chat." : "repeats are deleted for you, and effort levels that passed enough tests are chosen for you."], choose: ["Suggest only:", "AskWatt shows repeats and effort levels, and you decide."], off: ["Off:", "messages go to Claude unchanged."] }[v]); });
   models(); plugins(); taskTable(); savings(); draw(); bottom();
   hint(); LINK?.ready();
 }

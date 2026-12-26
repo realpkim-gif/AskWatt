@@ -21,9 +21,10 @@ School or work computers may not allow Developer mode.
 3. Press **Reduce**, click a repeat and press **Delete it**. It is gone at once, and **Undo** puts it back. **Done** closes the
    suggestions without sending anything. A dashed box only means about the same, so read it first.
    The panel always shows Claude's effort level. If Claude is on High, Extra or Max and a similar task passed at a lower
-   level, press **Use low effort** to change it in Claude. For other questions, a simple rule recommends medium effort only
-   when the question is short and looks easy, and otherwise recommends staying where you are. The level stays until you
-   press **Back to max** (or whichever level you had). On Medium there is no button, because low saved almost nothing more
+   level, press **Use low effort** to change it in Claude. For other messages it compares each
+   sentence with example sentences and recommends medium effort only when all of them look easy. If it is unsure, it
+   recommends keeping your level. The level stays until you press **Back to max** (or whichever level you had), and the
+   panel tells you when a later message looks harder. On Medium there is no button, because low saved almost nothing more
    in our tests.
 4. Press **Put in chat**. AskWatt checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
@@ -31,8 +32,9 @@ School or work computers may not allow Developer mode.
 **Start each message at max** (off by default): each message starts from Max, and AskWatt recommends less when less may be
 enough. Warning: Max can use 4 times or more of your Claude usage, and more electricity.
 
-**Modes:** *Suggest only* (the start setting) leaves every choice to you. *Automatic* deletes exact copies when you put a
-message in the chat, never reworded ones. *Off* leaves your text alone. Each chat has its own mode, draft, deletions and
+**Modes:** *Suggest only* (the start setting) leaves every choice to you. *Automatic* deletes exact copies of
+complete sentences when you put a message in the chat, never reworded ones, code, rows of data or list items. A chat that is new
+to AskWatt starts with your last choice. *Off* leaves your text alone. Each chat has its own mode, draft, deletions and
 savings. **Deleted text** at the bottom shows the last five deletions.
 
 ## Good to know

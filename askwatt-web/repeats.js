@@ -1,6 +1,8 @@
 // Finds exact copies of sentences. Same rules as ecoprompt/text.py: the first copy stays, and code, links,
 // quotations and very short sentences are never removed. No AI model and no network.
 // "loose" is for repeats that the user looks at first: it also takes two-word sentences and ones that start in lower case.
+// Without it, only complete sentences count, so a repeated row of data, item of a list,
+// line of a song or line of a conversation is never deleted unasked. A step of a numbered list always stays.
 const AskWattRepeats = (() => {
   const FENCE = /```[\s\S]*?(?:```|$)/g;
   const INLINE_CODE = /`[^`\n]+`/;
@@ -11,6 +13,7 @@ const AskWattRepeats = (() => {
   const SENT_END = new RegExp(
     `(?<=[.!?])(?<!(?<![\\p{L}\\p{N}_])(?:${ABBR})\\.)["')\\]]?\\s+(?=["'(\\[A-Z0-9])|\\n+`, "gu");
   const LOOSE_END = new RegExp(SENT_END.source.replace(/\(\?=\[.*?\]\)/, "(?=\\S)"), "gu");
+  const CODE = /[{}<>=]|;$|\(\)|^(?:return|import|from|def|class|else|elif|if|for|while|end|print|const|let|var|select|where|union)\b(?!.*[.!?]$)/, WHOLE = /[.!?]["'”’)\]]*$/, STEP = /^\(?\d{1,3}[.)]$/, SPEAKER = /^[-*•]\s|^[^\s:]{1,20}(?: [^\s:]{1,20})?:\s/;
   const MIN_WORDS = 3, MAX_WORDS = 380 / 1.4;
 
   const norm = s => s.replace(/\s+/g, " ").trim();
@@ -23,8 +26,9 @@ const AskWattRepeats = (() => {
       if (!text) return;
       if (!core && out.length > first) { out[out.length - 1].end = start + b; return; }
       const words = core ? core.split(/\s+/).length : 0;
+      const step = out.length > first && STEP.test(block.slice(out.at(-1).start - start, out.at(-1).end - start).trim());
       out.push({ start: start + a, end: start + b, ok: words >= (loose ? 2 : MIN_WORDS) && words <= MAX_WORDS &&
-        !INLINE_CODE.test(core) && !URL_PATH.test(core) && !QUOTE.test(core) });
+        !step && !CODE.test(core) && (loose || WHOLE.test(core) && !SPEAKER.test(core)) && !INLINE_CODE.test(core) && !URL_PATH.test(core) && !QUOTE.test(core) });
     };
     for (const m of block.matchAll(loose ? LOOSE_END : SENT_END)) { add(last, m.index + m[0].length); last = m.index + m[0].length; }
     add(last, block.length);

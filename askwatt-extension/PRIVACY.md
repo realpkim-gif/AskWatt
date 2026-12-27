@@ -14,4 +14,4 @@ server, no account and no tracking.
 - **Permissions:** `sidePanel` shows the panel. Access to `claude.ai` lets it read and fill the message box and change the
   effort level when you press a button, or set it to max by itself if you agreed to that.
 
-Questions: open an issue at <https://github.com/realpkim-gif/EcoPrompt/issues>.
+Questions: open an issue at <https://github.com/realpkim-gif/AskWatt/issues>.

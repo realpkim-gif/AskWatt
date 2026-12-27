@@ -20,12 +20,12 @@ runs in the browser, and you always press Send yourself. The paper is in [paper/
 ## Research tools: the full check in Claude Code or Python
 
 ```
-/plugin marketplace add realpkim-gif/EcoPrompt
+/plugin marketplace add realpkim-gif/AskWatt
 /plugin install ecoprompt@ecoprompt
 ```
 
 Then `/ecoprompt <file>` or `/ecoprompt-gain`. See [ecoprompt-plugin/README.md](ecoprompt-plugin/README.md).
-Without Claude Code: `pip install "ecoprompt @ git+https://github.com/realpkim-gif/EcoPrompt"`, then
+Without Claude Code: `pip install "ecoprompt @ git+https://github.com/realpkim-gif/AskWatt"`, then
 `ecoprompt compress FILE --rag --show`.
 
 Modes: `eco` (default, best for the environment) removes exact duplicates from every prompt and runs the full

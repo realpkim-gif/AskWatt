@@ -23,7 +23,7 @@ $ ecoprompt compress sample_search_results.txt -o sample_search_results.eco.txt 
 You need [uv](https://docs.astral.sh/uv/) (`pip install uv`) and Python 3.10+. Then, inside Claude Code:
 
 ```
-/plugin marketplace add realpkim-gif/EcoPrompt
+/plugin marketplace add realpkim-gif/AskWatt
 /plugin install ecoprompt@ecoprompt
 ```
 
@@ -47,7 +47,7 @@ runs on the CPU.
 The same engine works without Claude Code:
 
 ```bash
-pip install "ecoprompt @ git+https://github.com/realpkim-gif/EcoPrompt"
+pip install "ecoprompt @ git+https://github.com/realpkim-gif/AskWatt"
 ecoprompt compress retrieved_chunks.txt -o retrieved_chunks.eco.txt --rag --show
 ```
 

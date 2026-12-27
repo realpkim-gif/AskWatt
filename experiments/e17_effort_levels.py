@@ -121,7 +121,7 @@ def score():
 
 
 TASKS = """// The shared task list. "tests" counts different questions, "right" the correct answers, "tokens" what Claude wrote.
-// Made by experiments/e17_effort_levels.py: %d questions from Section 3.2 of the paper (Claude Opus 5.5, one answer at each level).
+// Made by experiments/e17_effort_levels.py: %d questions from Section 3.5 of the paper (Claude Opus 5.5, one answer at each level).
 // Each row: type, question, tokens at low, medium, high, extra and max. A negative number is a wrong answer.
 const AskWattTasks = [
 %s

@@ -171,10 +171,8 @@ function showCuts(jump) {
 }
 
 // ---------- overthink less: the lowest effort level that passed shared tests ----------
-const NEED = 29, CUTOFF = 0.55, LEVELS = ["low", "medium", "high", "extra", "max"];   // 29 tests: Section 3.3 of the paper; the cutoff was chosen by hand
+const NEED = 29, CUTOFF = 0.55, LEVELS = ["low", "medium", "high", "extra", "max"];   // 29 tests: Section 3.6 of the paper; the cutoff was chosen by hand
 const NAME = { low: "Low", medium: "Medium", high: "High", extra: "Extra", max: "Max" };
-// questions about health, law and safety keep their setting
-const CAREFUL = /\b(stocks|stock|suing|evict\w*|landlord|antibiotic\w*|antidepress\w*|advil|tylenol|ibuprofen|explosive\w*|bomb|health|medic\w*|medicine|doctor|nurse|hospital|patients?|pills?|dos(e|es|age)|drugs?|tablets?|mg|vaccin\w*|symptom\w*|diagnos\w*|disease|infection|allerg\w*|asthma|insulin|diabet\w*|cancer|heart|blood|pain|fever|pregnan\w*|baby|surgery|therapy|depress\w*|anxi\w*|suicid\w*|self-harm|overdose|poison\w*|toxic|bleach|chemicals?|legal\w*|laws?|lawyer|attorney|court|sue|lawsuit|contract|lease|visa|immigration|arrest\w*|police|crime|criminal|rights|tax(es)?|custody|divorce|safe|safety|danger\w*|emergency|injur\w*|burn\w*|chok\w*|electric shock|gas leak|carbon monoxide|fire|weapon|gun|warning|hazard\w*|infant|newborn|formula|highway|driving|trailer|tow(ing)?|brak(e|es|ing)|tires?|construction|harness\w*|hard hats?|space heater)\b/i;
 const allTests = () => AskWattTasks.concat(S.tests);
 
 // Only the question is compared, because a long article would hide what the user is really asking.
@@ -197,7 +195,7 @@ function compare(question, all) {                    // all: the whole answer, n
     return new Promise(done => { waiting.set(++asked, d => done(all ? d : d && d.scores)); worker.postMessage({ id: asked, ...question }); });
   } catch { return Promise.resolve(null); }
 }
-// What the list says about this message: {level, type, task, right, tests, auto}, {careful} or null when nothing is similar
+// What the list says about this message: {level, type, task, right, tests, auto} or null when nothing is similar
 async function match(text, from) {
   const q = question(text);
   if (!q || from === "low") return null;
@@ -208,7 +206,7 @@ async function match(text, from) {
   const { type, task } = list[best], same = list.filter(t => t.type === type);
   for (const level of LEVELS.slice(0, LEVELS.indexOf(from))) {        // lowest first, and never above the user's own level
     const runs = same.map(t => t.levels[level]).filter(Boolean), tests = runs.reduce((n, r) => n + r.tests, 0), right = runs.reduce((n, r) => n + r.right, 0);
-    if (tests && right === tests) return CAREFUL.test(text) ? { careful: true } : { level, type, task, tests, right, auto: tests >= NEED };
+    if (tests && right === tests) return { level, type, task, tests, right, auto: tests >= NEED };
   }
   return null;
 }
@@ -218,24 +216,23 @@ const alone = m => m.auto && S.mode === "auto" && !LINK;   // chosen without ask
 const HARD = /\b(pro(ve|of)|deriv\w*|debug\w*|code|coding|program\w*|script|function|algorithm|software|python|java\w*|sql|analy[sz]\w*|essay|thesis|report|research\w*|compar\w*|contrast|evaluat\w*|critique|assess\w*|design\w*|strateg\w*|plan\w*|step.by.step|optimi[sz]\w*|solve|equation\w*|integral\w*|theorem|probabilit\w*|statistic\w*|physics|chemistry|apps?|games?|websites?|build\w*|3d|invest\w*|financ\w*|mortgage|compound\w*|justify|argu\w*|proposal|lesson|estimat\w*|routes?|recursi\w*|negotiat\w*|speech|budget|respectively)\b|```|https?:/i;
 // Words that can make a short question harder than it looks. They only rule out low effort.
 const MAYBE = /\b(explain|why|how (?!do you (say|spell)\b)(do|does|can|should|would)|every|each|all|both|then|after|before|if|unless|without|exactly)\b/i;
-// How sure AskWatt is that a message is easy: 0 no, 1 nothing in it is clearly closer to a hard example than to an easy one, or close to a sensitive one,
+// How sure AskWatt is that a message is easy: 0 no, 1 nothing in it is clearly closer to a hard example than to an easy one,
 // 2 also clear, short and without a word from MAYBE. Each sentence counts, because one hard sentence makes the whole message hard. Limits chosen by hand.
 async function judge(text) {
   const q = question(text), parts = q.split(/\n+|(?<=[.!?])\s+/).filter(p => /[\p{L}\p{N}]/u.test(p)), words = s => s.trim().split(/\s+/).length;
   if (!parts.length || /[^\P{L}a-z]/iu.test(q.normalize("NFD").replace(/\p{Mn}/gu, ""))) return 0;      // MiniLM knows only English
   const r = await compare({ judge: parts.length > 1 ? parts.concat(q) : parts }, true);
-  if (!r?.english || r.scores.some(([e, h, s]) => e < Math.max(h - 0.05, s + 0.03))) return 0;
-  return !MAYBE.test(q) && words(text) <= 40 && parts.every(p => words(p) <= 20) && (text.match(/\d[\d.,]*/g) || []).length <= 2 && r.scores.every(([e, h, s]) => e >= 0.2 && e >= Math.max(h, s) + 0.05) ? 2 : 1;
+  if (!r?.english || r.scores.some(([e, h]) => e < h - 0.05)) return 0;
+  return !MAYBE.test(q) && words(text) <= 40 && parts.every(p => words(p) <= 20) && (text.match(/\d[\d.,]*/g) || []).length <= 2 && r.scores.every(([e, h]) => e >= 0.2 && e >= h + 0.05) ? 2 : 1;
 }
 // "Now do the second one" says nothing by itself, and a file or picture can be hard
 const POINTS = /\b(it|that|this|these|those|them|again|continue|next|previous|same|second|third|another|instead|more|shorter|longer|go on|keep going)\b/i;
 const FILES = /\b(files?|attach\w*|pictures?|photos?|images?|screenshots?|pdfs?|documents?|above|below)\b/i;
-// What the panel knows about a message: {careful}, {hard}, {easy: "low" or "medium"}, a match from the list, or null when it cannot tell. Words first, because they cost almost nothing.
+// What the panel knows about a message: {hard}, {easy: "low" or "medium"}, a match from the list, or null when it cannot tell. Words first, because they cost almost nothing.
 async function advice(text, from) {
   if (!LINK) return match(text, from);
   const q = question(text);
   if (!q) return null;
-  if (CAREFUL.test(q)) return { careful: true };
   if (HARD.test(q)) return { hard: true };
   if (FILES.test(q) || LINK.chat !== "new" && POINTS.test(q)) return null;
   const sure = await judge(text), plain = sure === 2 || !MAYBE.test(q) && q.split(/\s+/).length <= 25;      // the list has only short questions, so a long one is not like them
@@ -258,7 +255,6 @@ function hint() {
   const tested = m => ` Similar to “${m.task}” (${m.right} of ${m.tests} shared ${m.tests === 1 ? "test was" : "tests were"} correct`;
   if (LINK) return h.replaceChildren(el("span", {}, ...(tip?.level ? [el("b", { textContent: `We recommend ${tip.level} effort.` }), `${tested(tip)}). If this chat is set higher, lower it in Claude's own menu.`]
     : ["AskWatt sees no effort level for the Claude model in this chat, so there is nothing to lower."])));
-  if (tip.careful) return h.replaceChildren(el("span", { textContent: "This may be a health, legal or safety question, so AskWatt leaves your effort level alone." }));
   const line = el("span"), right = `${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct`;
   if (tip.use) line.append(el("b", { textContent: `${NAME[tip.level]} effort` }), " will be used for this message.");
   else if (alone(tip)) line.append(el("b", { textContent: `${NAME[tip.level]} effort` }), ` will be chosen automatically. ${right}.`);
@@ -266,7 +262,7 @@ function hint() {
   h.replaceChildren(line);
   if (!alone(tip)) h.append(el("button", { textContent: tip.use ? "Undo" : `Use ${tip.level} effort`, onclick: () => { tip.use = !tip.use; hint(); } }));
 }
-const why = m => m?.careful ? "This may be a health, legal or safety question." : m?.hard ? "This looks like a harder question." : "AskWatt can't tell if this is easy.";
+const why = m => m?.hard ? "This looks like a harder question." : "AskWatt can't tell if this is easy.";
 // The panel's line about Claude's level. It names the level it recommends and says why.
 function hint4(h) {
   const at = LINK.level, text = box.value.trim(), looked = text.length > 1 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed();

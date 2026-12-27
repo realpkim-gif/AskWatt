@@ -1,7 +1,7 @@
 // Runs MiniLM (sentence-transformers/all-MiniLM-L6-v2) in a Web Worker, so matching a question stays on this computer.
 // Ask with {id, text, tasks: [text]}; the answer is {id, scores: [similarity], seconds}. Ask with {id, all: [text]} to
 // compare every sentence with the ones before it; then scores[i][j] is the similarity of i and an earlier j. Ask with {id, judge: [text]}
-// for the closest example of each kind in effort-examples.json: scores[i] is [easy, hard, sensitive]. See make_model.py for the files.
+// for the closest example of each kind in effort-examples.json: scores[i] is [easy, hard]. See make_model.py for the files.
 // Ask with {id, pairs: [[kept, later, similarity]]} for the last two steps of EcoPrompt's full check: risk[i] is the estimated chance that
 // deleting the later sentence loses something, and entail[i] the chance that the kept one already says everything in it (nli-MiniLM2-L6-H768).
 const D = 384, MAX = 128, PAIR = 256;
@@ -195,7 +195,7 @@ onmessage = async ({ data: { id, text, tasks, all, judge, pairs } }) => {
     if (judge) {
       const x = await (kinds ||= file("minilm-examples.bin"));
       const scores = judge.map(s => {
-        const v = read(s), best = [-1, -1, -1];
+        const v = read(s), best = [-1, -1];
         x.kind.forEach((k, i) => { let n = 0; for (let c = 0; c < D; c++) n += v[c] * x.t.examples[i * D + c]; best[k] = Math.max(best[k], n); });
         return best;
       });

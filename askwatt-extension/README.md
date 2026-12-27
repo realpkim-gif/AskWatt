@@ -5,7 +5,7 @@ suggests a lower effort level when a similar task passed our tests. It is free, 
 
 ## Install (Chrome or Edge on a computer)
 
-1. [Download askwatt-panel.zip](https://github.com/realpkim-gif/EcoPrompt/releases/latest/download/askwatt-panel.zip).
+1. [Download askwatt-panel.zip](https://github.com/realpkim-gif/AskWatt/releases/latest/download/askwatt-panel.zip).
 2. Unzip it into a folder that you will keep. On Windows, right-click it and choose **Extract All**.
 3. Open `chrome://extensions` (in Edge, `edge://extensions`) and turn on **Developer mode**.
 4. Click **Load unpacked** and pick the unzipped folder, the one with `manifest.json` in it.
@@ -22,7 +22,8 @@ School or work computers may not allow Developer mode.
    suggestions without sending anything. A dashed box says the same in other words. It passed our full check, but read it first.
    The panel always shows Claude's effort level. If a similar task passed at a lower level, or the message is clearly easy,
    press **Use low effort** to change it in Claude. AskWatt compares each sentence with example sentences: clearly easy
-   messages get low, fairly easy ones get medium, and hard, health, legal or safety questions keep your level. The level stays until you press **Back to max** (or whichever level you had), and the
+   messages get low, fairly easy ones get medium, and hard questions keep your level. It has no
+   special rule for health, legal or safety questions, so decide for yourself there and check the answer. The level stays until you press **Back to max** (or whichever level you had), and the
    panel tells you when a later message looks harder.
 4. Press **Put in chat**. AskWatt looks for repeats (press the button again to skip this) and checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
@@ -46,8 +47,8 @@ savings. **Deleted text** at the bottom shows the last five deletions.
   a tool like this, so turn automatic max off if you want AskWatt to change the level only when you press a button.
 - It loads nothing from the internet and sends nothing to us. See the [privacy policy](PRIVACY.md).
 - The [shared task list](../askwatt-web/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
-  converting units and sorting), with one test each. To add a test, open an
-  [issue](https://github.com/realpkim-gif/EcoPrompt/issues) with the task, the level, the tokens and whether it was right.
+  converting units and sorting), with 30 questions each. To add a test, open an
+  [issue](https://github.com/realpkim-gif/AskWatt/issues) with the task, the level, the tokens and whether it was right.
 - Reworded repeats go through EcoPrompt's full check: word overlap, rules, cosine similarity, an entailment model and a risk
   formula. On the E04 test pairs 98.8% of the suggestions were safe (573 of 580), but only 10 of them were natural rewordings,
   and 7 of those were safe. So you decide. Texts over 1,000 sentences are checked only for exact copies.

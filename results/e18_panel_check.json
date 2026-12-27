@@ -1,0 +1,54 @@
+{
+  "safety": {
+    "all": {
+      "suggested": 580,
+      "safe": 573,
+      "precision": 0.9879310344827587,
+      "lower95": 0.9774508866630228
+    },
+    "synthetic": {
+      "suggested": 570,
+      "safe": 566,
+      "precision": 0.9929824561403509,
+      "lower95": 0.9840136829832629
+    },
+    "natural": {
+      "suggested": 10,
+      "safe": 7,
+      "precision": 0.7,
+      "lower95": 0.39337578389458766
+    }
+  },
+  "energy": {
+    "msmarco": {
+      "prompts": 200,
+      "tokens_removed": 45.24094336247082,
+      "of_them_reworded": 10.857647052922331,
+      "seconds": 0.2583675000047684,
+      "saved_J": 36.19275468997666,
+      "check_J": 3.8755125000715256,
+      "net_J": 32.31724218990514,
+      "break_even_tokens": 4.844390625089407
+    },
+    "multinews": {
+      "prompts": 80,
+      "tokens_removed": 18.514237393779034,
+      "of_them_reworded": 6.740477524921142,
+      "seconds": 0.17533625000119207,
+      "saved_J": 14.811389915023227,
+      "check_J": 2.6300437500178813,
+      "net_J": 12.181346165005346,
+      "break_even_tokens": 3.2875546875223516
+    },
+    "rag_overlap": {
+      "prompts": 60,
+      "tokens_removed": 1618.9203926813104,
+      "of_them_reworded": 6.144853010793411,
+      "seconds": 0.4229533333440622,
+      "saved_J": 1295.1363141450483,
+      "check_J": 6.344300000160933,
+      "net_J": 1288.7920141448874,
+      "break_even_tokens": 7.930375000201166
+    }
+  }
+}

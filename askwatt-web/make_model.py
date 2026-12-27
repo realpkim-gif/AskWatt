@@ -1,20 +1,22 @@
-"""Pack all-MiniLM-L6-v2 into two JSON files for match.js: weights in 8 bits, word table in 4 bits.
+"""Pack all-MiniLM-L6-v2 into two files for match.js: weights in 8 bits, word table in 4 bits.
 A third file holds the vectors of the example messages in effort-examples.json (kind 0 easy, 1 hard, 2 sensitive).
+The nli-*.bin files hold the entailment model of the full check (nli-MiniLM2-L6-H768), packed the same way.
 
 Run from the repository root: python askwatt-web/make_model.py
 """
-import base64
 import json
 from pathlib import Path
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 OUT = Path(__file__).parent
 
 
-def pack(tensors, bits):
-    """[(name, array)] -> {tensors: [[name, shape, kind, offset]], data: base64}. Matrices get one scale per row."""
+def save(file, tensors, bits, **more):
+    """[(name, array)] -> the length of a JSON header, the header {tensors: [[name, shape, kind, offset]], ...}, the numbers.
+    Matrices get one scale per row."""
     index, blob = [], bytearray()
     for name, a in tensors:
         a = np.asarray(a, dtype="<f4")
@@ -30,7 +32,9 @@ def pack(tensors, bits):
         index.append([name, list(a.shape), f"i{bits}", len(blob)])
         blob += scale.astype("<f4").tobytes()
         blob += q.tobytes() if bits == 8 else ((q[:, ::2] + 8) | ((q[:, 1::2] + 8) << 4)).astype(np.uint8).tobytes()
-    return {"tensors": index, "data": base64.b64encode(bytes(blob)).decode()}
+    head = json.dumps({"tensors": index, **more}, ensure_ascii=False).encode()
+    head += b" " * (-len(head) % 4)                     # the numbers must start at a multiple of 4
+    (OUT / file).write_bytes(len(head).to_bytes(4, "little") + head + blob)
 
 
 m = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
@@ -38,9 +42,20 @@ sd = {k: v.numpy() for k, v in m[0].auto_model.state_dict().items() if "pooler" 
 words = sd.pop("embeddings.word_embeddings.weight")
 sd["embeddings.position_embeddings.weight"] = sd["embeddings.position_embeddings.weight"][:128]
 vocab = [w for w, _ in sorted(m.tokenizer.get_vocab().items(), key=lambda x: x[1])]
-(OUT / "minilm-words.json").write_text(json.dumps({"vocab": vocab, **pack([("words", words)], 4)}, ensure_ascii=False), encoding="utf8")
-(OUT / "minilm-layers.json").write_text(json.dumps(pack(sorted(sd.items()), 8)), encoding="utf8")
+save("minilm-words.bin", [("words", words)], 4, vocab=vocab)
+save("minilm-layers.bin", sorted(sd.items()), 8)
 examples = json.loads((OUT / "effort-examples.json").read_text(encoding="utf8"))
 kind = [k for k, name in enumerate(("easy", "hard", "sensitive")) for _ in examples[name]]
 vectors = m.encode([t for name in ("easy", "hard", "sensitive") for t in examples[name]], normalize_embeddings=True)
-(OUT / "minilm-examples.json").write_text(json.dumps({"kind": kind, **pack([("examples", vectors)], 8)}), encoding="utf8")
+save("minilm-examples.bin", [("examples", vectors)], 8, kind=kind)
+
+name = "cross-encoder/nli-MiniLM2-L6-H768"
+tok = AutoTokenizer.from_pretrained(name)
+sd = {k: v.numpy() for k, v in AutoModelForSequenceClassification.from_pretrained(name).state_dict().items() if "position_ids" not in k and "token_type" not in k}
+words = sd.pop("roberta.embeddings.word_embeddings.weight")
+sd["roberta.embeddings.position_embeddings.weight"] = sd["roberta.embeddings.position_embeddings.weight"][2:258]       # RoBERTa counts from 2
+bpe = json.loads(tok.backend_tokenizer.to_str())["model"]
+vocab = [w for w, _ in sorted(bpe["vocab"].items(), key=lambda x: x[1])]
+merges = [m if isinstance(m, str) else " ".join(m) for m in bpe["merges"]]
+save("nli-words.bin", [("words", words)], 4, vocab=vocab, merges=merges)
+save("nli-layers.bin", sorted((k.removeprefix("roberta."), v) for k, v in sd.items()), 8)

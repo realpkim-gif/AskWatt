@@ -1,4 +1,4 @@
-# EcoPrompt — experimental results (E00–E15)
+# EcoPrompt — experimental results (E00–E18)
 
 All numbers below come from the scripts in `experiments/`. They are regenerated into
 [results/tables.md](results/tables.md) and [figures/](figures/), and each one is backed by a JSON file in
@@ -607,7 +607,29 @@ repeats E04 (same splits, vetoes, entailment scores and calibration) and the E10
   With E10's answering energy for the same 40 prompts, MiniLM would save 17.3% and MPNet 10.2%.
 - `energy_rows_search_partial.csv` is an earlier run on search results that was stopped early and is not used.
 
-## 18. Next steps
+## 18. The full check inside the side panel (e18)
+
+Since version 0.6.0 the AskWatt panel runs the full check on every message, in JavaScript and WebAssembly: exact copies, word overlap
+(Jaccard of at least 0.3, a new step that saves most of the model work), the rules, MiniLM cosine similarity (at least 0.63), the
+entailment model in 8 bits and the MiniLM risk model with λ = 0.105. E18 runs that code in a real browser.
+Output: `results/e18_panel_check.json`.
+
+- **Safety on the E04 test pairs:** 573 of 580 suggestions were safe (98.8%, one-sided 95% lower bound 97.7%). Natural pairs only: 7 of
+  10. The rules and cosine cutoffs used before (0.5.5) gave 668 of 725 (92%).
+
+| Prompts | Tokens removed | of them reworded | Check (s) | Saved (J) | Check (J) | Net (J) |
+|---|---|---|---|---|---|---|
+| Overlapping passages (60) | 1618.9 | 6.1 | 0.42 | 1295.1 | 6.3 | +1288.8 |
+| Search results (200) | 45.2 | 10.9 | 0.26 | 36.2 | 3.9 | +32.3 |
+| News articles (80) | 18.5 | 6.7 | 0.18 | 14.8 | 2.6 | +12.2 |
+
+**Caveats.** Saved energy is an estimate for a large chatbot (0.8 J per token read), and the check is its running time at an assumed
+15 W, not a measurement. The table is one of three fast runs. An earlier run of the same code
+took 1.02, 0.97 and 0.73 s (15.4, 14.5 and 11.0 J; net +1,280, +21.7 and +3.8 J), cause unknown. The paper uses that slowest run. There,
+reworded repeats alone did not pay for the check, but exact copies did. The 0.3 word-overlap cutoff
+was chosen on these test pairs (it kept 672 of the 688 safe pairs that pass the rules), and λ = 0.105 after seeing §17, so both need new sentences.
+
+## 19. Next steps
 
 1. Gate the semantic stage by prompt length and redundancy, so ordinary prompts pay only for exact deduplication
    (§16).

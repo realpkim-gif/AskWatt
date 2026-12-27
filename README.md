@@ -14,7 +14,7 @@ candidate matching only where it is measured to help.
 ## The product: the AskWatt side panel
 
 **[Install it](askwatt-extension/README.md)** in Chrome or Edge. AskWatt opens beside your normal Claude chat. It highlights
-exact and reworded repeats so you can delete them, and suggests the lowest effort level that passed shared tests. Everything
+exact and reworded repeats so you can delete them (every message gets EcoPrompt's full check), and suggests the lowest effort level that passed shared tests. Everything
 runs in the browser, and you always press Send yourself. The paper is in [paper/askwatt/](paper/askwatt/AskWatt.pdf).
 
 ## Research tools: the full check in Claude Code or Python
@@ -49,8 +49,8 @@ ecoprompt/            the method (importable package)
   api.py / cli.py     public API and `ecoprompt` command
   mcp_server.py       MCP server used by the Claude Code plugin
   assets/             frozen risk model + measured energy constant shipped with the package
-askwatt-web/          the AskWatt website: repeat removal, effort suggestions and a Claude chat (claude.ai artifact)
-askwatt-extension/    optional browser panel, built from the website's files
+askwatt-web/          shared files of the side panel (it began as a website, which we no longer develop)
+askwatt-extension/    the product: the AskWatt side panel, built from askwatt-web
 ecoprompt-plugin/     Claude Code plugin (skill, /ecoprompt commands, MCP config)
 tools/                label_tool.py (blind human labelling), make_showcase.py (examples + screenshots)
 docs/                 showcase and lab notebook

@@ -49,7 +49,7 @@ function look(v) { S.look = v; v === "match" ? delete document.documentElement.d
 // ---------- finding and deleting repeats ----------
 let found = null, on = null, spans, cut = [], checked = "", replaceFrom = null;
 let past = [], entry = null, closed = true;          // past: one step for Undo per deletion; entry: what was deleted from this text; closed: the user pressed Done
-const MOST = 200;                                   // sentences compared by meaning, so a long text does not keep the computer busy
+const MOST = 1000;                                  // sentences compared by meaning, so a long text does not keep the computer busy
 
 function editing(yes) {
   if (yes) { shut(); found = null; }
@@ -65,34 +65,27 @@ function reduce() {
   if (sure.length) del(sure.map(f => ({ ...f, save: R.tokens([f]) })));
   suggest(sure.length);
 }
-// Shows the copies at once, then adds sentences that only mean the same. The user decides about each of them.
+// Shows the copies at once, then adds reworded sentences that passed the full check. The user decides about each of them.
 async function suggest(deleted) {
   const text = box.value, list = R.unique(text), add = l => l.map(f => ({ ...f, save: R.tokens([f]) }));
   const copies = add(R.find(text, true));
-  if (copies.length) { found = copies; review(); } else if (!deleted) say("Looking for reworded sentences…");
+  if (copies.length) { found = copies; review(); } else if (!deleted) say("Checking for reworded repeats…", link("Skip", () => { closed = true; say(); }));
   const like = list.length > 1 && list.length <= MOST ? add(await reworded(list)) : [];
   if (busy || closed) return;                         // the user moved on
   if (box.value !== text) return past.length && box.value === checked ? suggest(true) : undefined;     // something was deleted meanwhile: look again
   if (like.length) { const open = on; shut(); found = copies.concat(like).sort((a, b) => a.start - b.start); review(); if (open) show(open); }
   else if (!copies.length && !deleted) say("Nothing to reduce.", list.length > MOST ? `No sentence appears twice. Texts over ${MOST} sentences are checked only for exact copies.` : "No repeated or reworded sentences.");
 }
-async function reworded(list) {
-  const s = await compare({ all: list.map(x => x.text) }), stay = [], out = [];
-  if (!s) return out;
-  list.forEach((x, i) => {
-    const near = stay.reduce((b, j) => b < 0 || s[i][j] > s[i][b] ? j : b, -1);
-    // short sentences score lower even when they mean the same; both cutoffs were chosen by hand
-    if (near >= 0 && s[i][near] >= (x.text.split(" ").length <= 8 ? 0.65 : 0.8) && AskWattRules(list[near].text, x.text)) out.push({ ...x, first: list[near], like: true });
-    else stay.push(i);
-  });
-  return out;
+async function reworded(list) {                       // EcoPrompt's full check, stopped as soon as the user moves on
+  return (await AskWattVerify(list.map(x => x.text), q => closed ? null : compare(q, true)))
+    .map(({ later, first, s, risk }) => ({ ...list[later], first: list[first], like: true, s, risk }));
 }
 const deletedNow = () => entry ? `Deleted ${count(entry.items.length, "repeat")}, ${about(entry.save)} saved.` : "";
 function tally() {
   const all = found.length;
   $("apply").textContent = all > 1 ? `Delete all ${all}` : "Delete it";
   say(deletedNow() || `${count(all, "repeat")} found.`, (entry ? `${all} left. ` : "") + `Click one to look at it, or press Done to keep ${all > 1 ? "them" : "it"}.`
-    + (found.some(f => f.like) ? " A dashed box only means about the same, so read it first." : ""));
+    + (found.some(f => f.like) ? " A dashed box says the same in other words, so read it first." : ""));
 }
 function review(stay) {                              // stay: keep the place in the text
   const top = doc.scrollTop;
@@ -116,7 +109,7 @@ function show(f) {
   on = f; light(f, true);
   const x = icon("x", "Close", shut); x.className = "x";
   pop.replaceChildren(x, el("b", { textContent: `Saves ${about(f.save)}` }),
-    el("p", { textContent: f.like ? "Means about the same as an earlier sentence. Check that you lose nothing." : "Exact copy of a sentence earlier in your text." }),
+    el("p", { textContent: f.like ? `Says the same as an earlier sentence, and passed the full check${f.risk == null ? "" : ` (similarity ${f.s.toFixed(2)}, estimated risk ${Math.max(1, Math.round(f.risk * 100))}%)`}. Read it before you delete it.` : "Exact copy of a sentence earlier in your text." }),
     el("button", { textContent: "Delete it", onclick: () => del([f]) }), " ",
     el("button", { textContent: "See first", onclick: () => spans.get(f.first.start).scrollIntoView({ block: "center", behavior: "smooth" }) }));
   place(); pop.classList.add("open");
@@ -464,17 +457,22 @@ function expand(text) {
   const m = text.match(/^\/([\w:-]+)\s*([\s\S]*)$/), p = m && S.plugins.find(p => p.name === m[1].toLowerCase());
   return p ? (p.text.includes("$ARGUMENTS") ? p.text.replaceAll("$ARGUMENTS", () => m[2]) : `${p.text}\n\n${m[2]}`) : "";
 }
-function send() {
+let checking = false;                                // the full check is running before a message goes to the chat
+async function send() {
   if (busy || LINK && !$("check").hidden) return;      // the effort question waits for an answer
+  if (checking) { closed = true; return; }             // pressing again skips the rest of the check
   let popped = false;
   if (found) { closed = true; shut(); editing(true); }     // the suggestions that are left stay in the text
   else if (S.mode !== "off" && box.value !== checked) {
-    const pick = S.mode === "choose" || COUNTS.test(ends(box.value)), list = R.find(box.value, pick).map(f => ({ ...f, save: R.tokens([f]) }));      // pick: the user decides
-    if (list.length && pick) { found = list; closed = false; review(); checked = box.value; return say(`${count(found.length, "repeat")} found.`, S.mode === "auto" ? "Nothing was deleted, because your message may need them." : "", ` Delete the ones you want, then press ${LINK ? "Put in chat" : "send"} again.`); }
-    if (list.length) {
-    del(list);
-    popped = true;
-    }
+    const pick = S.mode === "choose" || COUNTS.test(ends(box.value)), list = pick ? [] : R.find(box.value).map(f => ({ ...f, save: R.tokens([f]) }));      // pick: the user decides
+    if (list.length) { del(list); popped = true; }
+    const text = box.value;
+    checking = true; closed = false;
+    try { await suggest(popped); } finally { checking = false; }
+    if (box.value !== text || busy) return;            // the user already went on
+    checked = text;
+    if (found) return say(`${count(found.length, "repeat")} found.`, S.mode === "auto" && pick ? "Nothing was deleted, because your message may need them." : "", ` Delete the ones you want, then press ${LINK ? "Put in chat" : "send"} again.${found.some(f => f.like) ? " A dashed box says the same in other words, so read it first." : ""}`);
+    closed = true;
   }
   const content = box.value.trim() || (pics.length ? "What is in this picture?" : "");
   if (!content) return say("Write a message first.");

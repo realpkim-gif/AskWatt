@@ -91,15 +91,15 @@
   <div class="sum"><span>This answer</span><b id="sNow"></b><i id="eNow"></i></div>
   <div class="sum"><span>You, this week</span><b id="sWeek"></b><i id="eWeek"></i></div>
   <div class="sum"><span>500 people like you</span><b id="sGroup"></b><i id="eGroup"></i></div>
-  <details><summary>How is this estimated?</summary><p>About 0.8 J for each token Claude does not read and 0.0006 Wh for each token it does not write, from published estimates for a large chatbot. AskWatt's own work on your computer is subtracted, at 15 watts.</p><p>Tokens not written come from the task list. We have no tests at High effort yet, so High uses the numbers for max effort and may show too much. If you press Try harder, the first answer counts against you.</p></details>
+  <details><summary>How is this estimated?</summary><p>About 0.8 J for each token Claude does not read and 0.0006 Wh for each token it does not write, from published estimates for a large chatbot. AskWatt's own work on your computer is subtracted, at 15 watts.</p><p>Tokens not written are the average difference between the two levels for that type of task on the task list. If you press Try harder, the first answer counts against you.</p></details>
   <p>Only you can see this.</p>
 </aside>
 
 <dialog id="taskBox" aria-labelledby="taskTitle">
   <div class="top"><h2 id="taskTitle">Shared task list</h2><button class="icon x" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
   <p>Everyday tasks tested at different effort levels. AskWatt compares your question with this list. It lowers the effort by itself only after a level answered 29 different questions of that type, all correctly. Until then it only suggests.</p>
-  <div class="scroll"><table><thead><tr><th>Task</th><th>Low</th><th>Medium</th><th>High</th><th>Max</th></tr></thead><tbody id="taskList"></tbody></table></div>
-  <p class="small">The first five are from our pilot with Claude Opus 5.5: one test each, all correct. The numbers are the tokens Claude wrote.</p>
+  <div class="scroll"><table><thead><tr><th>Task</th><th>Low</th><th>Medium</th><th>High</th><th>Extra</th><th>Max</th></tr></thead><tbody id="taskList"></tbody></table></div>
+  <p class="small">These 150 questions were answered once at each level by Claude Opus 5.5. The numbers are the tokens Claude wrote.</p>
   <h3>Add a test</h3>
   <p>Use a task with an answer you can check, not your own private text. It asks Claude three times on your account and is saved only in this browser.</p>
   <textarea id="taskText" aria-label="Task to test" placeholder="For example: What is 45% of 220?"></textarea>

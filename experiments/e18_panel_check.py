@@ -6,23 +6,17 @@
 Run after askwatt-web/make_model.py: python experiments/e18_panel_check.py     (about 7 minutes)
 Writes results/e18_panel_check.json. The browser runs three workers at a time for safety and two for energy.
 """
-import functools
-import http.server
 import json
-import os
-import shutil
-import subprocess
-import tempfile
-import threading
 from pathlib import Path
 
 import pandas as pd
 import tiktoken
 from scipy.stats import beta
 
+from panel_browser import browse
+
 ROOT = Path(__file__).resolve().parent.parent
-WEB, DERIVED = ROOT / "askwatt-web", ROOT / "data_cache" / "derived"
-BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
+DERIVED = ROOT / "data_cache" / "derived"
 PAGE = """<!DOCTYPE html><meta charset=utf8><script src=/rules.js></script><script src=/repeats.js></script><script>
 const post = x => fetch("/post", {method: "POST", body: JSON.stringify(x)});
 const mk = () => { const w = new Worker("/match.js"), q = new Map(); let n = 0; w.onmessage = ({data: d}) => q.get(d.id)(d);
@@ -41,49 +35,9 @@ const pool = (n, jobs, f) => Promise.all(Array.from({length: n}, async () => { c
 })().then(post, e => post({error: e.stack}));
 </script>"""
 
-
-def browse(data):
-    got, done = [], threading.Event()
-
-    class Handler(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-
-        def do_GET(self):
-            if self.path not in ("/go", "/data"):
-                return super().do_GET()
-            body = (PAGE if self.path == "/go" else json.dumps(data)).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html" if self.path == "/go" else "application/json")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def do_POST(self):
-            got.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-            self.send_response(200)
-            self.end_headers()
-            done.set()
-
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(WEB)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    profile = tempfile.mkdtemp()
-    p = subprocess.Popen([next(b for b in BROWSERS if os.path.exists(b)), "--headless=new", f"--user-data-dir={profile}", "--no-first-run",
-                          f"http://127.0.0.1:{server.server_port}/go"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        if not done.wait(1500):
-            raise SystemExit("the browser did not finish")
-    finally:
-        p.terminate()
-        p.wait()
-        shutil.rmtree(profile, ignore_errors=True)
-    if "error" in got[0]:
-        raise SystemExit(got[0]["error"])
-    return got[0]
-
-
 pairs = pd.read_csv(DERIVED / "pairs_features.csv").set_index("pair_id").loc[pd.read_csv(DERIVED / "test_pairs_scored.csv").pair_id]
 prompts = pd.read_csv(DERIVED / "redundant" / "prompts.csv").set_index("id")
-r = browse({"pairs": [{"id": i, "ref": x.ref, "cand": x.cand} for i, x in pairs.iterrows()],
+r = browse(PAGE, {"pairs": [{"id": i, "ref": x.ref, "cand": x.cand} for i, x in pairs.iterrows()],
             "prompts": [{"id": i, "text": x.context} for i, x in prompts.iterrows()]})
 
 out = {"safety": {}, "energy": {}}

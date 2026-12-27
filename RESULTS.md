@@ -1,4 +1,4 @@
-# EcoPrompt — experimental results (E00–E18)
+# EcoPrompt — experimental results (E00–E19)
 
 All numbers below come from the scripts in `experiments/`. They are regenerated into
 [results/tables.md](results/tables.md) and [figures/](figures/), and each one is backed by a JSON file in
@@ -629,7 +629,22 @@ took 1.02, 0.97 and 0.73 s (15.4, 14.5 and 11.0 J; net +1,280, +21.7 and +3.8 J)
 reworded repeats alone did not pay for the check, but exact copies did. The 0.3 word-overlap cutoff
 was chosen on these test pairs (it kept 672 of the 688 safe pairs that pass the rules), and λ = 0.105 after seeing §17, so both need new sentences.
 
-## 19. Next steps
+## 19. Which effort level does the panel recommend? (e19)
+
+Version 0.7.0 leans toward less effort: low for clearly easy messages, medium for fairly easy ones, otherwise the user's level. Before, a message
+that was not on the task list got medium at best. E19 runs the panel's own code with Claude on max. Messages: `experiments/effort_messages.json`,
+answers: `results/e19_effort_check.json`. The test messages were written before the final rules were run and were not used to change them.
+
+| 30 test messages each | Low | Medium | Kept on max |
+|---|---|---|---|
+| Easy | 23 | 4 | 3 |
+| Hard | 1 | 3 | 26 |
+| Health, legal or safety | 0 | 1 | 29 |
+
+**Caveats.** Claude wrote the messages. Whether low answers them correctly was not tested; the pilot covers five kinds of task (15 of 15 correct). There,
+low and medium wrote almost the same number of tokens (291 and 294), so the saving comes from leaving max (595).
+
+## 20. Next steps
 
 1. Gate the semantic stage by prompt length and redundancy, so ordinary prompts pay only for exact deduplication
    (§16).

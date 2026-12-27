@@ -55,6 +55,9 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   Both models run in the browser with WebAssembly. 573 of 580 suggestions on the E04 test pairs were safe (98.8%, before: 668 of
   725). The user still decides about reworded repeats. Tested on a stand-in page and as a real extension in Edge, and
   Patrick confirmed that 0.6.0 works on claude.ai (Dec 27). RESULTS §18.
+  0.7.0 leans toward less effort: low for clearly easy messages, also from Medium, medium for fairly easy ones, otherwise the
+  user's level. On 90 new messages written by Claude it lowered 27 of 30 easy ones (23 to low), 4 of 30 hard ones (1 to low)
+  and 1 of 30 health, legal or safety ones (to medium). Tested on a stand-in page, not yet on claude.ai. RESULTS §19.
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:

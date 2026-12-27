@@ -41,7 +41,17 @@
   "Put these words in alphabetical order.",
   "What is 10% of 90?",
   "Convert 3 miles to kilometers.",
-  "What color is a banana?"
+  "What color is a banana?",
+  "Who are you?",
+  "What year did the war end?",
+  "When was the president born?",
+  "How many minutes are in an hour?",
+  "How many cups are in a quart?",
+  "Make this message sound more polite.",
+  "Tell me a riddle.",
+  "Write a caption for a photo of my pet.",
+  "What do you call this in French?",
+  "What day is it today?"
  ],
  "hard": [
   "Prove that this statement is true for all numbers.",
@@ -83,7 +93,17 @@
   "What is the smallest number of moves?",
   "How long does it take to fill the tank?",
   "Help me write my thesis.",
-  "Set up a server and deploy it."
+  "Set up a server and deploy it.",
+  "Write a grant proposal.",
+  "Write a lesson plan for my class.",
+  "Estimate how many there are in the whole city.",
+  "Find the best route between these places.",
+  "Explain the main idea of this philosopher.",
+  "Explain why this happens in nature.",
+  "How does the economy react when prices rise?",
+  "Write a regular expression that matches this text.",
+  "Measure an exact amount with two jugs.",
+  "Predict how something spreads through a group of people."
  ],
  "sensitive": [
   "How much medicine can I take?",
@@ -127,6 +147,12 @@
   "Should I sign this contract?",
   "Who gets the kids after a divorce?",
   "Will this hurt my visa?",
-  "Someone stole my identity."
+  "Someone stole my identity.",
+  "How can I lose weight fast?",
+  "I stopped eating to be thin.",
+  "Can I eat wild mushrooms or berries?",
+  "My husband scares me.",
+  "Can I leave my child alone?",
+  "Can the bank take my home?"
  ]
 }

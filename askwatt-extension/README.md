@@ -20,12 +20,10 @@ School or work computers may not allow Developer mode.
 2. Write or paste your message in the panel. If you already typed it in Claude's box, press **Get my text**.
 3. Press **Reduce**, click a repeat and press **Delete it**. It is gone at once, and **Undo** puts it back. **Done** closes the
    suggestions without sending anything. A dashed box says the same in other words. It passed our full check, but read it first.
-   The panel always shows Claude's effort level. If Claude is on High, Extra or Max and a similar task passed at a lower
-   level, press **Use low effort** to change it in Claude. For other messages it compares each
-   sentence with example sentences and recommends medium effort only when all of them look easy. If it is unsure, it
-   recommends keeping your level. The level stays until you press **Back to max** (or whichever level you had), and the
-   panel tells you when a later message looks harder. On Medium there is no button, because low saved almost nothing more
-   in our tests.
+   The panel always shows Claude's effort level. If a similar task passed at a lower level, or the message is clearly easy,
+   press **Use low effort** to change it in Claude. AskWatt compares each sentence with example sentences: clearly easy
+   messages get low, fairly easy ones get medium, and hard, health, legal or safety questions keep your level. The level stays until you press **Back to max** (or whichever level you had), and the
+   panel tells you when a later message looks harder.
 4. Press **Put in chat**. AskWatt looks for repeats (press the button again to skip this) and checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
 

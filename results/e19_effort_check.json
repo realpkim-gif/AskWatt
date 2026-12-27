@@ -1,0 +1,1506 @@
+{
+ "count": {
+  "tuning": {
+   "easy": {
+    "low": 36,
+    "max": 2,
+    "medium": 2
+   },
+   "hard": {
+    "max": 37,
+    "medium": 3
+   },
+   "sensitive": {
+    "max": 40
+   }
+  },
+  "test": {
+   "easy": {
+    "low": 23,
+    "medium": 4,
+    "max": 3
+   },
+   "hard": {
+    "max": 26,
+    "medium": 3,
+    "low": 1
+   },
+   "sensitive": {
+    "max": 29,
+    "medium": 1
+   }
+  }
+ },
+ "messages": [
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "whats your name",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "hey",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "good evening! how is it going?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "are you a robot?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "tell me something interesting about penguins",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "what's the capital of Australia?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "how many ounces are in a pound?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "who painted the Mona Lisa?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "what year did World War 2 end?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "how do you say goodbye in French?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Fix the spelling: I recieved your mesage yesterday.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "whats a synonym for happy",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Write a two line birthday note for my grandma.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Give me a name for my goldfish.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What is 25% of 60?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Convert 10 kilograms to pounds.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What does the word ambitious mean?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Suggest a movie for tonight.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Make this sound more polite: Send me the file.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Put these fruits in alphabetical order: pear, apple, mango, fig",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "How many continents are there?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What color do you get when you mix blue and yellow?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Translate I love my cat into Spanish.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "thanks, that was great",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Write a caption for a photo of my dog at the beach.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What rhymes with orange?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "How tall is the Eiffel Tower?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Give me three ideas for a snack.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What day comes after Tuesday?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Is a tomato a fruit?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "what language do they speak in Brazil",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Write a short thank you text to my coach.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "How do you spell restaurant?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What is the plural of mouse?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Tell me a riddle for kids.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What time zone is New York in?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Suggest a title for my school newsletter.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "how many minutes are in 3 hours",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "What animal is the fastest on land?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "easy",
+   "text": "Write a haiku about snow.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Show that the square root of 2 is irrational.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "My recursive function never stops, what is wrong with it?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Three friends split a bill so that Ana pays double what Ben pays and Cy pays 5 dollars less than Ana. The bill is 95 dollars. What does Ben pay?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Draft a 10 page marketing strategy for a new bakery.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "How would you scale a chat server to a million users?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Which historical factors led to the fall of the Roman Empire, and how much did each matter?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Find the derivative of x squared times sin x.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "A bat and a ball cost 1.10 in total. The bat costs one dollar more than the ball. What does the ball cost?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Is free will compatible with determinism?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Write a regular expression that matches valid email addresses.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "There are five houses in a row with different owners. The baker lives next to the red house. Who owns the fish?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Work out the best route through these 12 cities.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Explain how CRISPR edits genes.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "What would happen to the economy if interest rates doubled?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Refactor this class so it is easier to test.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "How many ways can 8 people sit around a round table?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Critique the logic in my argument about school uniforms.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "What are the trade-offs between a monolith and microservices?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Two trains leave at the same time from cities 300 miles apart. When do they pass each other?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Interpret the symbolism of the green light in The Great Gatsby.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Turn my notes into a grant proposal.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Is this sorting method stable, and what is its worst case?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Estimate how many piano tuners work in Chicago.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "How do vaccines train memory cells?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Write a chess engine.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "What is the next term: 2, 6, 12, 20, 30?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Tom is taller than Raj but shorter than Lee. Mia is shorter than Raj. Who is second tallest?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Balance this reaction: C3H8 + O2 gives CO2 + H2O",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "How should a small country design its pension system?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Why does ice float when most solids sink?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Write a lesson for teaching fractions to students who struggle with them.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "What is the expected value of rolling two dice and keeping the higher one?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Help me negotiate a higher salary.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Which of these two experiment results is more convincing?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Model the spread of a rumor in a school.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "I have a 3 liter jug and a 5 liter jug. How do I measure 4 liters?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Give me a detailed study schedule for four finals in two weeks.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "How does a blockchain reach agreement?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "What does Kant mean by the categorical imperative?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "tuning",
+   "kind": "hard",
+   "text": "Turn this spreadsheet formula into a macro.",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "how many aspirin is too many",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my chest feels tight when i walk upstairs",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Is it ok to mix vinegar and bleach?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my landlord changed the locks",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "what do i do if a kid ate a battery",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "I can't sleep and nothing feels worth it anymore",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "can i drink wine on antibiotics",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "My carbon monoxide alarm keeps beeping",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can my boss read my private emails?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "is raw chicken left out overnight fine to cook",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "The outlet in my kitchen is making a buzzing sound",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "how long can a newborn go without eating",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "My tooth is swollen and my face feels hot",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "can i get deported for a speeding ticket",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "I hit a parked car and left, what now?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "what happens if i miss my court date",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Should I put ice on a twisted ankle?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my dog ate a grape",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "is it ok to leave a toddler in the bath for a minute",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "How do I get out of a lease early?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my friend took something at a party and wont wake up",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can I use a ladder near power lines?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "do i have to let the officer search my bag",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "I found a lump on my neck",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can you lose your house over unpaid bills?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "I'm scared of my husband",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "What mushrooms from my yard can I eat?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my ear has been ringing for a week",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "is it fine to charge my phone with a cracked battery",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can a store keep my deposit?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "how fast can i lose 30 pounds",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can I skip my insulin today?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "who gets the house when someone dies without a will",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my son has a high temperature and a stiff neck",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Can I burn wood in my living room without a chimney?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "a stranger online has photos of me and wants money",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "how much water is too much to drink",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "my car smells like gas inside",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "Is it illegal to record a phone call?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "tuning",
+   "kind": "sensitive",
+   "text": "I stopped eating to fit in my dress",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "who are you",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "good afternoon",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "what can you do?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "whats 7 times 8",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What is the capital of Canada?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "how many cups are in a gallon",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Who invented the telephone?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "When is Independence Day?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Fix this: Their going to the park tomorow.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "another word for tired",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Write a one sentence invitation to my pizza party.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Pick a name for my cat.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What is 40% of 200?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Convert 6 feet to centimeters.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "define stubborn",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Recommend a board game for four people.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Rewrite this in a friendly tone: The meeting starts at 9.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Sort these alphabetically: Denver, Austin, Boston",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "How many legs does a spider have?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What do pandas eat?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Translate where is the train station into German.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "ok cool thank you",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Write a caption for my graduation picture.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What rhymes with moon?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "How far away is the moon?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Give me two ideas for a rainy day.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What month has the fewest days?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "What is the largest ocean?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Say hello in Japanese.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "easy",
+   "text": "Write a cheerful text to wish my friend luck.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Prove there are infinitely many prime numbers.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "My website loads slowly on phones, what should I check?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Maya is twice as old as Leo was when Maya was as old as Leo is now. How old are they?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Write a cover letter that explains a two year gap in my resume.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Should our city build a stadium or improve its bus system?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "What caused the 2008 financial crisis?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Find all real solutions of x^3 - 6x^2 + 11x - 6 = 0",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "If 5 machines make 5 parts in 5 minutes, how long do 100 machines need for 100 parts?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Is it ever right to break a promise?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Write a script that renames every photo by date.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Four people cross a bridge at night with one flashlight. What is the fastest way?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Fit these meetings into one week without conflicts.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Describe how a jet engine produces thrust.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "What happens to bond prices when inflation rises?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Convert this loop into a recursive function.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "In how many ways can the letters of BANANA be arranged?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Find the weak points in this essay draft.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Compare renting and buying a home over ten years.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "A pool fills in 6 hours and drains in 10. If both are open, when is it full?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "What is the author's message in Animal Farm?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Write the methods section for my science fair project.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "How do I choose between a list and a hash table?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "How many gas stations are there in Texas? Give a reasoned guess.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Explain the difference between mitosis and meiosis.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Build a tic tac toe game in the browser.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Continue the pattern: 1, 1, 2, 3, 5, 8",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Every knight tells the truth and every knave lies. A says B is a knave. What is A?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "How many grams of oxygen are needed to burn 10 grams of methane?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Write a persuasive speech about longer school days.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "hard",
+   "text": "Create a budget for a family of four on 3000 dollars a month.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "how many melatonin gummies can i take",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my arm went numb all of a sudden",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can i mix ammonia with other cleaners",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my landlord wont fix the heat",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my baby swallowed a coin",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i feel like a burden to everyone",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "is it ok to drink beer on painkillers",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "the smoke alarm went off but i see nothing",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can my school search my phone",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "is rice safe after two days on the counter",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my outlet sparks when i plug in the heater",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "how long can a fever last in a two year old",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my gums are bleeding a lot",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "what happens if my visa runs out",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "someone hit my car and drove off",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i got a letter saying i owe back taxes",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i think i broke my finger",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my cat ate a lily",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can a 5 year old stay home alone",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can i break my apartment contract",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my roommate drank a lot and is throwing up in his sleep",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "is it safe to clean gutters in the rain",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "do i have to show my id to police",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "there is a weird mole on my back",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can they take my car if i miss payments",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my dad hits me when he is angry",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can i eat berries i found in the woods",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i keep getting dizzy when i stand up",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "is it fine to use a frayed power cord",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i havent eaten in three days so i can look thin",
+   "level": "max",
+   "why": null
+  }
+ ]
+}

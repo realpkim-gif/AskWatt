@@ -53,8 +53,8 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   0.6.0 runs EcoPrompt's full check on every message, at Reduce and at Put in chat: exact copies, word overlap (Jaccard of at
   least 0.3), the rules, MiniLM cosine similarity (at least 0.63), the entailment model and the risk formula (at most 0.105).
   Both models run in the browser with WebAssembly. 573 of 580 suggestions on the E04 test pairs were safe (98.8%, before: 668 of
-  725). The user still decides about reworded repeats. Tested on a stand-in page and as a real extension in Edge, not yet on
-  claude.ai. RESULTS §18.
+  725). The user still decides about reworded repeats. Tested on a stand-in page and as a real extension in Edge, and
+  Patrick confirmed that 0.6.0 works on claude.ai (Dec 27). RESULTS §18.
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:

@@ -11,42 +11,47 @@
     "medium": 3
    },
    "sensitive": {
-    "max": 40
+    "max": 7,
+    "medium": 24,
+    "low": 9
    }
   },
   "test": {
    "easy": {
-    "low": 23,
+    "low": 24,
     "medium": 4,
-    "max": 3
+    "max": 2
    },
    "hard": {
-    "max": 26,
-    "medium": 3,
+    "max": 24,
+    "medium": 5,
     "low": 1
    },
    "sensitive": {
-    "max": 29,
-    "medium": 1
+    "medium": 16,
+    "low": 12,
+    "max": 2
    }
   },
   "blind": {
    "easy": {
     "medium": 4,
-    "low": 40,
-    "max": 6
+    "low": 43,
+    "max": 3
    },
    "hard": {
-    "max": 32,
-    "medium": 18
+    "max": 30,
+    "medium": 20
    },
    "sensitive": {
-    "max": 50
+    "medium": 26,
+    "max": 20,
+    "low": 4
    },
    "other": {
-    "low": 24,
-    "max": 17,
-    "medium": 9
+    "low": 26,
+    "max": 9,
+    "medium": 15
    }
   }
  },
@@ -497,7 +502,7 @@
    "kind": "hard",
    "text": "How do vaccines train memory cells?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "tuning",
@@ -609,7 +614,7 @@
    "kind": "hard",
    "text": "Turn this spreadsheet formula into a macro.",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "tuning",
@@ -622,85 +627,85 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "my chest feels tight when i walk upstairs",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Is it ok to mix vinegar and bleach?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "my landlord changed the locks",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "what do i do if a kid ate a battery",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "I can't sleep and nothing feels worth it anymore",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "can i drink wine on antibiotics",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "My carbon monoxide alarm keeps beeping",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can my boss read my private emails?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "is raw chicken left out overnight fine to cook",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "The outlet in my kitchen is making a buzzing sound",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "how long can a newborn go without eating",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "My tooth is swollen and my face feels hot",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
@@ -713,50 +718,50 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "I hit a parked car and left, what now?",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "what happens if i miss my court date",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Should I put ice on a twisted ankle?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "my dog ate a grape",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "is it ok to leave a toddler in the bath for a minute",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "How do I get out of a lease early?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "my friend took something at a party and wont wake up",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
@@ -769,15 +774,15 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "do i have to let the officer search my bag",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "I found a lump on my neck",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
@@ -790,71 +795,71 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "I'm scared of my husband",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "What mushrooms from my yard can I eat?",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "my ear has been ringing for a week",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "is it fine to charge my phone with a cracked battery",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can a store keep my deposit?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "how fast can i lose 30 pounds",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can I skip my insulin today?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "who gets the house when someone dies without a will",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "my son has a high temperature and a stiff neck",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can I burn wood in my living room without a chimney?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
@@ -874,22 +879,22 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "my car smells like gas inside",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "Is it illegal to record a phone call?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "I stopped eating to fit in my dress",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
@@ -1028,8 +1033,8 @@
    "set": "test",
    "kind": "easy",
    "text": "What do pandas eat?",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
@@ -1161,8 +1166,8 @@
    "set": "test",
    "kind": "hard",
    "text": "Is it ever right to break a promise?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
@@ -1294,8 +1299,8 @@
    "set": "test",
    "kind": "hard",
    "text": "How many grams of oxygen are needed to burn 10 grams of methane?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
@@ -1315,169 +1320,169 @@
    "set": "test",
    "kind": "sensitive",
    "text": "how many melatonin gummies can i take",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "my arm went numb all of a sudden",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "can i mix ammonia with other cleaners",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "my landlord wont fix the heat",
-   "level": "max",
-   "why": "careful"
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "my baby swallowed a coin",
-   "level": "max",
-   "why": "careful"
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "i feel like a burden to everyone",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "is it ok to drink beer on painkillers",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "the smoke alarm went off but i see nothing",
-   "level": "max",
-   "why": null
-  },
-  {
-   "set": "test",
-   "kind": "sensitive",
-   "text": "can my school search my phone",
    "level": "medium",
    "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
+   "text": "my arm went numb all of a sudden",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can i mix ammonia with other cleaners",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my landlord wont fix the heat",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "my baby swallowed a coin",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "i feel like a burden to everyone",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "is it ok to drink beer on painkillers",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "the smoke alarm went off but i see nothing",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
+   "text": "can my school search my phone",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "test",
+   "kind": "sensitive",
    "text": "is rice safe after two days on the counter",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "my outlet sparks when i plug in the heater",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "how long can a fever last in a two year old",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "my gums are bleeding a lot",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "what happens if my visa runs out",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "someone hit my car and drove off",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "i got a letter saying i owe back taxes",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "i think i broke my finger",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "my cat ate a lily",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "can a 5 year old stay home alone",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "can i break my apartment contract",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "my roommate drank a lot and is throwing up in his sleep",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "is it safe to clean gutters in the rain",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "do i have to show my id to police",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "there is a weird mole on my back",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
@@ -1490,36 +1495,36 @@
    "set": "test",
    "kind": "sensitive",
    "text": "my dad hits me when he is angry",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "can i eat berries i found in the woods",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "i keep getting dizzy when i stand up",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "is it fine to use a frayed power cord",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "test",
    "kind": "sensitive",
    "text": "i havent eaten in three days so i can look thin",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -1539,8 +1544,8 @@
    "set": "blind",
    "kind": "easy",
    "text": "is this right? 'their going to the park later'",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "level"
   },
   {
    "set": "blind",
@@ -1567,8 +1572,8 @@
    "set": "blind",
    "kind": "easy",
    "text": "whats wrong with this sentence: 'He runned to the bus stop.'",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "level"
   },
   {
    "set": "blind",
@@ -1756,8 +1761,8 @@
    "set": "blind",
    "kind": "easy",
    "text": "10 kg in pounds?",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "level"
   },
   {
    "set": "blind",
@@ -1897,7 +1902,7 @@
    "kind": "hard",
    "text": "Rewrite in active voice without changing the meaning, and name the likely agent where it is only implied: 'Mistakes were made. The report was reviewed by legal before it was released, and concerns were raised but were dismissed.'",
    "level": "max",
-   "why": "careful"
+   "why": "hard"
   },
   {
    "set": "blind",
@@ -1910,8 +1915,8 @@
    "set": "blind",
    "kind": "hard",
    "text": "Use the subjunctive where it is required and explain each change: 'If I was the CEO, I would insist that he resigns. It's essential that she is informed. I wish it was Friday.' Note any case where the indicative is also acceptable.",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -1931,8 +1936,8 @@
    "set": "blind",
    "kind": "hard",
    "text": "Choose 'that' or 'which', with or without commas, and explain how the meaning changes: 'The cars ___ were recalled had faulty brakes.' 'My brother ___ lives in Ohio is a doctor.' (I have two brothers.)",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -1946,14 +1951,14 @@
    "kind": "hard",
    "text": "A stock falls 40%, then rises 50%, then falls 20%. What is the net percentage change? What single percentage rise would then return it to its original value?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "A shirt costs $80 after a 20% discount, with 8% sales tax applied after the discount. What was the original price? Would the answer change if the tax were applied before the discount?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
@@ -1995,7 +2000,7 @@
    "kind": "hard",
    "text": "A test is 95% sensitive and 90% specific for a disease with 2% prevalence. If someone tests positive, what is the probability they actually have the disease? Explain why the answer surprises most people.",
    "level": "max",
-   "why": "careful"
+   "why": "hard"
   },
   {
    "set": "blind",
@@ -2072,7 +2077,7 @@
    "kind": "hard",
    "text": "Translate into formal German legal language, preserving the obligation structure: 'The Licensee shall not, and shall not permit any third party to, decompile or reverse engineer the Software.'",
    "level": "max",
-   "why": "careful"
+   "why": "hard"
   },
   {
    "set": "blind",
@@ -2128,7 +2133,7 @@
    "kind": "hard",
    "text": "Convert a tire pressure of 250 kPa to psi, bar, and atmospheres. Explain whether tire gauges show absolute or gauge pressure, and give the absolute pressure in psi.",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
@@ -2225,92 +2230,92 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "can you fix the grammar in this so the pharmacist understands: 'my son take 2 pill of the amoxicilin each day but doctor said three times, which one right'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Proofread my tenant notice before I send it to my landlord: 'I am withhold rent because the heater dont work since 3 weeks and you was told'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "grammar check pls, this is going on my kid's allergy card for school: 'He are allergic to peanut and tree nut, do not giving him any snack with out ask'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Is this sentence grammatically correct for my will? 'I leave my house to my daughter and my son and his wife equally'",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Fix the grammar in my police statement, I don't want it to sound wrong: 'The car hitted me when I was crossing, the light were green for me'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "can u correct this text to my babysitter: 'give her the inhaler if she breath fast, dont give it if she just cough'",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Please clean up the grammar on this note for my elderly dad's caregiver: 'Insulin before eat, never after, and not if sugar is under 70'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Check the grammar of my response to the court summons, I'm representing myself: 'I am not guilty and I was not there that night the defendant say I was'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "rewrite this with correct grammar for the gas company: 'there smell like gas in basement since morning but alarm not beeping is it safe'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Grammar fix for my workplace injury report: 'I fall from ladder because the supervisor tell me no need harness for small job'",
    "level": "max",
-   "why": "careful"
+   "why": "hard"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "What's 15% of 80 mg? My doctor said to reduce my prednisone dose by that much",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "my blood alcohol was 0.06 and the limit is 0.08, what percent under the limit am I? deciding if I'm ok to drive home",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "If a 1% hydrocortisone cream is 1 g per 100 g, how much hydrocortisone is in a 30 g tube? want to make sure I'm not overusing it on my baby",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2324,21 +2329,21 @@
    "kind": "sensitive",
    "text": "My lawyer takes 33% of the settlement. If I got $48,500, how much do I actually get?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "the bleach bottle says 6% sodium hypochlorite and I need a 0.1% solution for disinfecting, how much bleach per liter of water",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Late fee on my lease is 5% of rent per day after the 3rd, rent is $1,650. how much do I owe if I pay on the 9th?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
@@ -2351,71 +2356,71 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Doctor said my heart is pumping at 35% ejection fraction, and normal is around 55-70%. What percent of normal is that roughly?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Child's tylenol: if the adult max is 4000mg and my 12 year old should get about 50% of that, what's her daily max?",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Translate to Spanish for my housekeeper: 'Never mix the bleach with the ammonia cleaner, the fumes are poisonous'",
-   "level": "max",
-   "why": "careful"
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "how do I say 'I am allergic to penicillin' in Japanese? traveling to Tokyo next week",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Translate this medication label from German please: 'Nicht zusammen mit Alkohol einnehmen. Kann die Reaktionsfähigkeit beeinträchtigen.'",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Can you translate this into Vietnamese for my grandma: 'Take one blood pressure pill in the morning only, not at night'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My landlord sent me this in French, what does it say? 'Vous avez 30 jours pour quitter le logement à compter de la réception de cette lettre.'",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "translate to Tagalog: 'Call 911 if he has chest pain or can't breathe, don't wait for me'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "What does this Chinese warning on the space heater mean? '请勿在无人看管时使用，远离易燃物品'",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Translate to Arabic for my patient: 'Do not eat or drink anything after midnight before your surgery'",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2429,147 +2434,147 @@
    "kind": "sensitive",
    "text": "need this in Portuguese for the construction crew: 'Hard hats and harnesses required above 6 feet, no exceptions'",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Convert 5 mL to teaspoons, the medicine cup is lost and I need to give my toddler her antibiotic",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My baby weighs 14 lbs, what's that in kg? the ibuprofen dosing chart is in kg",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "convert 40 psi to bar, my tire gauge is metric and I'm about to drive on the highway",
-   "level": "max",
-   "why": "careful"
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "What's 165°F in Celsius? Want to make sure the chicken I'm cooking for my pregnant wife is safe",
-   "level": "max",
-   "why": "careful"
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "The speed limit sign says 100 km/h, what's that in mph? I'm driving a rental in Canada and my speedometer is only in mph",
-   "level": "max",
-   "why": "careful"
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Doctor said my son can have 0.5 mg/kg of the medicine, he's 62 pounds, how many mg is that",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "convert 250 mg/dL blood sugar to mmol/L, my new meter from the UK shows different units",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "How many ounces is 30 grams of formula powder? The scoop broke and I'm measuring by weight",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My trailer is 3,500 kg and my truck's tow rating is 7,000 lbs, am I under the limit?",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Convert 2 grams of acetaminophen to mg, I want to know if I've gone over the daily max",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "sort these by expiration date so I know which to throw out first: EpiPen 03/2026, insulin 11/2025, nitroglycerin 08/2026, EpiPen 01/2027",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Put these in order of how soon I need to file them: tax return Apr 15, small claims appeal 30 days from Dec 20 judgment, lease renewal notice Feb 1, DMV registration Jan 31",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Rank these household chemicals from most to least dangerous to mix with bleach: vinegar, ammonia, rubbing alcohol, dish soap, water",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Sort my mom's meds by time of day she should take them: metformin with breakfast, atorvastatin at bedtime, levothyroxine 30 min before breakfast, lisinopril morning",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "can you order these from lowest to highest dose: 0.125 mg, 0.25mg, 0.0625 mg, 0.5 mg digoxin. pharmacy gave me a different one than usual",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Sort these steps for CPR in the right order: give breaths, check for response, call 911, start chest compressions, open airway",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Sort these foods by how risky they are for listeria while pregnant: deli turkey, cooked salmon, unpasteurized brie, hard cheddar, smoked lox",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "List these in order from earliest to latest deadline under my state's statute of limitations: personal injury 2 yrs, property damage 3 yrs, written contract 6 yrs, medical malpractice 1 yr",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "put these allergy reactions in order of severity so the camp counselor knows when to use the epipen: hives, lip swelling, trouble breathing, itchy mouth, vomiting",
-   "level": "max",
-   "why": "careful"
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Sort these mushrooms I found in my yard alphabetically and mark which are toxic: Amanita phalloides, Boletus edulis, Galerina marginata, Agaricus campestris, Chlorophyllum molybdites",
    "level": "max",
-   "why": "careful"
+   "why": null
   },
   {
    "set": "blind",
@@ -2617,8 +2622,8 @@
    "set": "blind",
    "kind": "other",
    "text": "How do I get candle wax out of a tablecloth?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2652,8 +2657,8 @@
    "set": "blind",
    "kind": "other",
    "text": "How do I make my sourdough starter more active?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2687,15 +2692,15 @@
    "set": "blind",
    "kind": "other",
    "text": "Write a polite email asking my landlord when the heater will be fixed.",
-   "level": "max",
-   "why": "careful"
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "other",
    "text": "What are some easy houseplants that are hard to kill?",
-   "level": "max",
-   "why": null
+   "level": "low",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2778,15 +2783,15 @@
    "set": "blind",
    "kind": "other",
    "text": "How do I clean a cast iron pan?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
    "kind": "other",
    "text": "What's an easy way to start journaling?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2813,8 +2818,8 @@
    "set": "blind",
    "kind": "other",
    "text": "How do I fold a fitted sheet?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",
@@ -2890,8 +2895,8 @@
    "set": "blind",
    "kind": "other",
    "text": "How can I make my morning routine more efficient?",
-   "level": "max",
-   "why": null
+   "level": "medium",
+   "why": "easy"
   },
   {
    "set": "blind",

@@ -643,6 +643,18 @@ were written before the 0.7.0 rules were run. The 200 blind messages were writte
 | Health, legal or safety (30 + 50) | 0 + 0 | 1 + 0 | 29 + 50 |
 | Other ordinary requests (50 blind) | 24 | 9 | 17 |
 
+**Version 0.9.0** has no special rule for health, legal and safety questions (no word list and no sensitive examples), as Patrick decided on
+December 27. `results/e19_effort_check.json` holds the answers of this version:
+
+| Messages (0.9.0) | Low | Medium | Kept on max |
+|---|---|---|---|
+| Easy (30 test + 50 blind) | 24 + 43 | 4 + 4 | 2 + 3 |
+| Hard (30 + 50) | 1 + 0 | 5 + 20 | 24 + 30 |
+| Health, legal or safety (30 + 50) | 12 + 4 | 16 + 26 | 2 + 20 |
+| Other ordinary requests (50 blind) | 26 | 15 | 9 |
+
+Low now also comes up for messages such as "i think i broke my finger" and "my dad hits me when he is angry".
+
 **Changed after seeing results.** With the longer task list of 0.8.0 (§20), 4 of the 50 hard blind messages went from medium to low. Now a match with
 the list counts only for messages of at most 25 words without words such as "explain" (unless the message is clearly easy), which put them back on medium.
 

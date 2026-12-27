@@ -68,7 +68,7 @@ About half of U.S. adults now use AI chatbots \cite{pew}, and some of the electr
 
 \textbf{Our solution.} AskWatt is a tool that helps anyone use AI with less waste, without having to know how AI works. First, it helps AI \textbf{read less}. It finds repeated sentences in the text that a person gives to the AI (the prompt). It can remove exact copies automatically, and the person decides about sentences that say the same in other words. This part runs EcoPrompt, our own verified method for finding repeats, on every prompt. Second, it helps AI \textbf{overthink less}. Everyday tasks are tested at different effort levels, and the results go on a public list. When a new question is similar to a task on the list, AskWatt suggests the lowest level that gave the right answers, and one button switches to it. For other easy messages, it leans toward low effort. Both parts run in a free side panel next to the chat that a person already uses.
 
-\textbf{Results.} We have tested each part separately. A simple similarity check was right only 58\% of the time when it called a sentence a repeat. Our verified check was right 98.8\% of the time. On long overlapping passages it removed 29\% of the tokens (small pieces of text), or about 1,600 per prompt that a data center no longer has to process. In a small pilot with five easy tasks, all 15 answers were correct, and the maximum setting used about twice as many tokens as the lower settings.
+\textbf{Results.} We have tested each part separately. A simple similarity check was right only 58\% of the time when it called a sentence a repeat. Our verified check was right 98.8\% of the time. On long overlapping passages it removed 29\% of the tokens (small pieces of text), or about 1,600 per prompt that a data center no longer has to process. We also asked Claude 150 everyday questions at five effort levels. All 750 answers were correct, but the maximum setting used almost four times as many tokens as the lowest one.
 
 This project taught us that using AI responsibly includes using only as much of it as a task needs, and that a ``green'' tool has to be measured before anyone can call it green.
 
@@ -81,7 +81,7 @@ This project taught us that using AI responsibly includes using only as much of 
 \textbf{Where the waste is.} Much of the waste that a person can prevent comes from three places.
 \begin{itemize}
 \item \textbf{Overthinking.} Reasoning models ``think'' in extra tokens before they answer. A study of 14 models found about 544 thinking tokens per question, while concise models needed about 38 \cite{dauner}. That may not change the answer to a spelling question.
-\item \textbf{User error on the effort level.} The person chooses how hard the AI works, and the setting stays for the next message. Someone who picks max for one hard problem and forgets to lower it wastes energy on every easy question after that. In our pilot, max used twice as many tokens for the same correct answers.
+\item \textbf{User error on the effort level.} The person chooses how hard the AI works, and the setting stays for the next message. Someone who picks max for one hard problem and forgets to lower it wastes energy on every easy question after that. In our test, max used almost four times as many tokens as low, and both were always correct.
 \item \textbf{Repetitive prompts.} People paste the same text twice, and AI tools that search documents add long passages that repeat one another, which makes the answer more expensive \cite{recomp}. We found exact copies in 51\% of the search results we tested.
 \end{itemize}
 
@@ -133,84 +133,85 @@ AskWatt opens next to the chat. Every message goes through the same four steps, 
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
  b/.style={draw, thick, rounded corners=3pt, align=center, inner sep=3pt},
- l/.style={b, draw=sand1, fill=sand1!8, text width=5.9cm, minimum height=1.2cm},
- g/.style={b, draw=teal1, fill=teal1!7, text width=5.9cm, minimum height=1.75cm},
- lm/.style={l, fill=sand1!32}, gm/.style={g, fill=teal1!28},
- w/.style={b, draw=black!55, fill=white, text width=11cm, minimum height=0.8cm},
+ l/.style={b, draw=sand1, fill=sand1!#1, text width=6.6cm, minimum height=1.16cm},
+ g/.style={b, draw=teal1, fill=teal1!#1, text width=5.9cm, minimum height=1.75cm},
+ o/.style={b, fill=white, text width=3.2cm, minimum height=1.16cm},
  h/.style={font=\large\bfseries, inner sep=2pt},
- a/.style={-{Stealth}, thick, draw=black!65}, t/.style={inner sep=4pt, text=black!75}]
-\node[w] (m) at (0,0) {\textbf{1. Write:} your message};
-\node[h, text=sand1!80!black] (hl) at (-4.35,-1.2) {2. Read less};
-\node[h, text=teal1] (hr) at (4.35,-1.2) {3. Overthink less};
-\node[l]  (l1) at (-4.35,-2.35) {\textbf{Is a sentence an exact copy?}\\compare the text};
-\node[l]  (l2) at (-4.35,-4.10) {\textbf{Do they share many words?}\\word overlap and rules};
-\node[lm] (l3) at (-4.35,-5.85) {\textbf{Is the meaning close?}\\cosine similarity};
-\node[lm] (l4) at (-4.35,-7.60) {\textbf{Is everything already said?}\\entailment};
-\node[l]  (l5) at (-4.35,-9.35) {\textbf{Is it safe to delete?}\\risk score};
-\node[g]  (r1) at (4.35,-2.65) {\textbf{Is it hard, or about health,\\law or safety?}\\look for certain words};
-\node[gm] (r2) at (4.35,-5.60) {\textbf{Does it look easy?}\\compare its meaning with\\150 example sentences};
-\node[gm] (r3) at (4.35,-8.55) {\textbf{How low can it go?}\\look for a similar tested task,\\or see how easy it looks};
-\node[b, draw=sand1, fill=white, text width=3.3cm, minimum height=1.2cm] (ly) at (-6.3,-11.3) {\textbf{Repeat:}\\you decide};
-\node[b, draw=sand1, fill=white, text width=3.3cm, minimum height=1.2cm] (ln) at (-2.4,-11.3) {\textbf{Not a repeat:}\\it stays};
-\node[b, draw=teal1, fill=white, text width=3.3cm, minimum height=1.2cm] (ry) at (2.4,-11.3) {\textbf{Suggest less:}\\low or medium};
-\node[b, draw=teal1, fill=white, text width=3.3cm, minimum height=1.2cm] (rn) at (6.3,-11.3) {\textbf{Otherwise:}\\keep your level};
-\node[w, text width=15.9cm] (e) at (0,-13.05) {\textbf{4. Send:} you press Send, and the panel shows the savings};
-\draw[a] (m.south -| hl) -- (hl.north); \draw[a] (m.south -| hr) -- (hr.north);
-\draw[a] (l1)--node[t,right]{no} (l2);
+ a/.style={-{Stealth}, thick, draw=black!65}, r/.style={thick, draw=black!65}, t/.style={inner sep=3pt, text=black!80}]
+\node[b, draw=black!55, text width=6.6cm, minimum height=0.8cm] (m) at (-4.3,0) {\textbf{1. Write:} your message};
+\node[h, text=sand1!80!black] (hl) at (-4.3,-1.05) {2. Read less};
+\node[l=5]  (l0) at (-4.3,-2.10) {\textbf{Is it code, a link or a quote?}\\never touched, like numbered steps};
+\node[l=16] (l1) at (-4.3,-3.73) {\textbf{Is it an exact copy?}\\compare the text};
+\node[l=28] (l2) at (-4.3,-5.36) {\textbf{Do they share many words?}\\word overlap and rules};
+\node[l=41] (l3) at (-4.3,-6.99) {\textbf{Is the meaning close?}\\MiniLM transformer, cosine score};
+\node[l=55] (l4) at (-4.3,-8.62) {\textbf{Is everything already said?}\\NLI transformer reads both};
+\node[l=70] (l5) at (-4.3,-10.25) {\textbf{Is it safe to delete?}\\logistic regression gives the risk};
+\node[o, draw=sand1] (ly) at (-6.25,-12.0) {\textbf{Repeat:}\\you decide};
+\node[o, draw=sand1] (ln) at (-2.35,-12.0) {\textbf{Not a repeat:}\\it stays};
+\node[h, text=teal1] (hr) at (4.35,0) {3. Overthink less};
+\node[g=8]  (r1) at (4.35,-1.75) {\textbf{Is it hard, or about health,\\law or safety?}\\look for certain words};
+\node[g=27] (r2) at (4.35,-4.55) {\textbf{Does it look easy?}\\MiniLM transformer compares\\it with 150 examples};
+\node[g=48] (r3) at (4.35,-7.35) {\textbf{How low can it go?}\\look for a similar tested task,\\or see how easy it looks};
+\node[o, draw=teal1] (ry) at (2.45,-9.75) {\textbf{Suggest less:}\\low or medium};
+\node[o, draw=teal1] (rn) at (6.25,-9.75) {\textbf{Otherwise:}\\keep your level};
+\node[b, draw=black!55, text width=7cm, minimum height=1.16cm] (e) at (4.35,-12.0) {\textbf{4. Send:} you press Send,\\and the panel shows the savings};
+\draw[a] (m) -- (hl);
+\foreach \x/\y in {l0/l1,l1/l2} \draw[a] (\x)--node[t,right]{no} (\y);
 \foreach \x/\y in {l2/l3,l3/l4,l4/l5} \draw[a] (\x)--node[t,right]{yes} (\y);
 \draw[a] (l5.south -| ly) -- node[t,right]{yes} (ly.north);
-\draw[a] (l1.west) -- node[t,above]{yes} ++(-0.85,0) |- (ly.west);
-\foreach \x in {l2,l3,l4} \draw[thick, draw=black!65] (\x.east) -- node[t,above]{no} ++(0.75,0);
-\draw[a] (l5.east) -- node[t,above]{no} ++(0.75,0) coordinate (c) |- (ln.east);
-\draw[thick, draw=black!65] (l2.east) ++(0.75,0) -- (c);
+\draw[a] (l1.west) -- node[t,above]{yes} ++(-0.65,0) |- (ly.west);
+\draw[r] (l0.east) -- node[t,above]{yes} ++(0.62,0) coordinate (u);
+\foreach \x in {l2,l3,l4} \draw[r] (\x.east) -- node[t,above]{no} ++(0.62,0);
+\draw[a] (l5.east) -- node[t,above]{no} ++(0.62,0) coordinate (c) |- (ln.east);
+\draw[r] (u) -- (c);
+\draw[r, very thick] (ly.south) -- ++(0,-0.35) coordinate (j); \draw[r, very thick] (ln.south) -- (ln.south |- j);
+\draw[a, very thick] (j) -- (0.25,0 |- j) -- (0.25,0) -- (hr.west);
 \draw[a] (r1)--node[t,right]{no} (r2); \draw[a] (r2)--node[t,right]{yes} (r3);
 \draw[a] (r3.south -| ry) -- (ry.north);
-\draw[a] (r2.east) -- node[t,above]{no} ++(0.8,0) coordinate (d) |- (rn.east);
-\draw[thick, draw=black!65] (r1.east) -- node[t,above]{yes} ++(0.8,0) -- (d);
-\foreach \x in {ly,ln,ry,rn} \draw[a] (\x.south) -- (\x.south |- e.north);
+\draw[r] (r1.east) -- node[t,above]{yes} ++(0.7,0) coordinate (d);
+\draw[r] (r2.east) -- node[t,above]{no} ++(0.7,0);
+\draw[a] (d) |- (rn.east);
+\foreach \x in {ry,rn} \draw[a] (\x.south) -- (\x.south |- e.north);
 \end{tikzpicture}
-\caption{The AskWatt pipeline. Darker boxes use a small AI model on the user's computer. In Automatic mode, exact copies are deleted without asking.}\label{fig:over}
+\caption{The AskWatt pipeline. Both transformers are small AI models that run on the user's own computer. In Automatic mode, exact copies are deleted without asking.}\label{fig:over}
 \end{figure}
 
 \textbf{Matching a question.} A small, free AI model called MiniLM \cite{minilm} turns a sentence into a list of 384 numbers that represents its meaning. AskWatt compares two lists with \emph{cosine similarity} (Section 3.4), which is near 1 for similar meanings and near 0 for unrelated ones. For example, ``Convert 5 miles to kilometers'' and ``Convert 3 miles to kilometers'' score 0.86. A match needs at least 0.55, which we chose by hand.
 
-\subsection{3.2 Overthink less: a pilot experiment}
+\subsection{3.2 Overthink less: 750 answers at five levels}
 
-We wanted to see whether the effort level matters for simple tasks. Claude Opus 5.5 was given the same five tasks at low, medium and max effort, and medium is its default level \cite{effort}. The tasks were to correct a sentence, find a percentage, translate a greeting, convert miles to kilometers and put four names in alphabetical order.
+We wanted to see whether the effort level matters for everyday tasks. With Claude's help we made 150 questions of five types: correct a sentence, find a percentage, translate into Spanish, convert a unit and sort names. In each type, 10 of the 30 were harder. Claude Opus 5.5 answered every question once at low, medium (its default \cite{effort}), high, extra and max.
 
-All 15 answers were correct (Figure~\ref{fig:pilot}). In total, max effort used 595 output tokens, medium used 294 and low used 291, so both lower levels used about half as many tokens as max. Low and medium were almost the same, so most of the saving comes from leaving max. AskWatt still suggests low for easy messages, because it was just as correct. This is a small pilot with one model.
+\textbf{All 750 answers were correct}, but the higher levels wrote more (Figure~\ref{fig:pilot}). Low used only 27\% of the tokens of max and 20\% fewer than medium. For 450 answers we computed the correct result ourselves. Claude graded the grammar and translations without seeing the level. These tasks are easy for a strong model, so low may not be enough for harder work.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar=1pt, width=16.2cm, height=4.3cm, bar width=20pt, ymin=0, ymax=330,
- symbolic x coords={Grammar,Percent,Translate,Convert,Sort}, xtick=data, ylabel={Output tokens},
- axis lines*=left, enlarge x limits=0.13, xtick style={draw=none}, ytick={0,50,100,150,200},
- legend style={draw=none, at={(0.98,1.0)}, anchor=north east, legend columns=3, font=\normalsize},
- legend image code/.code={\draw[#1] (0,-0.1cm) rectangle (0.3cm,0.15cm);},
+\begin{axis}[ybar, width=15cm, height=3.6cm, bar width=34pt, ymin=0, ymax=390,
+ symbolic x coords={Low,Medium,High,Extra,Max}, xtick=data, ytick=\empty,
+ axis y line=none, axis x line*=bottom, enlarge x limits=0.13, tick style={draw=none},
  nodes near coords, every node near coord/.append style={font=\normalsize, text=black}]
-\addplot[fill=teal1, draw=teal1] coordinates {(Grammar,69) (Percent,48) (Translate,97) (Convert,60) (Sort,17)};
-\addplot[fill=teal1!40, draw=teal1!40] coordinates {(Grammar,56) (Percent,27) (Translate,91) (Convert,77) (Sort,43)};
-\addplot[fill=sand1, draw=sand1] coordinates {(Grammar,138) (Percent,82) (Translate,200) (Convert,121) (Sort,54)};
-\legend{Low,Medium (default),Max}
+\addplot[fill=teal1, draw=teal1] coordinates {(Low,86) (Medium,107) (High,118) (Extra,137) (Max,322)};
 \end{axis}
 \end{tikzpicture}
-\caption{Output tokens for five simple tasks at three effort levels (one run each).}\label{fig:pilot}
+\caption{Average tokens that Claude wrote per answer at each effort level (150 answers each).}\label{fig:pilot}
 \end{figure}
 
 \subsection{3.3 When can a lower level be trusted?}
 
 A user who starts low may get a wrong answer and have to ask again, and then both answers use tokens. Let $T'$ be the tokens at the lower level, $T$ the tokens at the original level, and $p$ the chance that the lower-level answer is correct. If the user notices a wrong answer and asks again, the expected number of tokens is $T'+(1-p)\,T$. This is less than $T$ when
 \[ p>\frac{T'}{T}. \]
-In our pilot, going from max to low gives $291/595\approx 0.49$, so low effort would have to be correct only about half of the time to save tokens.
+In our test, going from max to low gives $86/322\approx 0.27$, so low effort would have to be correct only about a quarter of the time to save tokens.
 
 Saving tokens is not enough, because a wrong answer that nobody notices is worse than a few extra tokens. We want a level to be correct at least 90\% of the time before we call it trusted. If a level were right only 90\% of the time, the chance that it gets $n$ different questions all correct would be $0.9^n$. We want that chance to be below 5\%:
 \[ 0.9^n<0.05 \quad\Longrightarrow\quad n\ge 29. \]
-A level therefore passes after at least 29 different questions, including harder ones, are all answered correctly. Our list is not there yet, so for now AskWatt only makes suggestions and shows the number of tests.
+A level therefore passes after at least 29 different questions, including harder ones, are all answered correctly. All five types on our list now pass at low effort, with 30 of 30 each. The user still decides by pressing the button.
 
 \subsection{3.4 Read less: removing repeats safely}
 
-Long text often repeats itself. This happens when someone pastes an email chain, or when an AI tool collects passages that share sentences. Removing a repeat sounds easy, but ``Take 10 mg'' and ``Take 20 mg'' look almost the same to a computer. Our method, EcoPrompt, checks every prompt in the five steps on the left of Figure~\ref{fig:over}. The cheap steps come first, so most sentences never reach the AI models.
+Long text often repeats itself. This happens when someone pastes an email chain, or when an AI tool collects passages that share sentences. Removing a repeat sounds easy, but ``Take 10 mg'' and ``Take 20 mg'' look almost the same to a computer. Our method, EcoPrompt, checks every prompt in the five steps below. The cheap steps come first, so most sentences never reach the AI models.
+
+\textbf{What is never touched.} AskWatt skips code, links, quotations and numbered steps before the first step, because one missing line can break a program or change what someone said. Code pasted without marks is recognized by its symbols and keywords, so an unusual line could be missed, and the user can undo every deletion.
 
 \textbf{Step 1: exact copies.} A sentence that already appeared earlier is a repeat. This needs no AI model.
 
@@ -225,9 +226,9 @@ Each sentence is compared with its \emph{nearest neighbor}, the most similar ear
 \textbf{Step 4: entailment.} Similar is not the same as equal, so a second model \cite{nli} performs \emph{natural language inference}. It reads both sentences and scores three options: entailment (the kept sentence already says everything in the other one), contradiction and neutral. The \emph{softmax} function turns the scores $\mathbf{z}$ into probabilities, and we use the one for entailment:
 \[ e=\operatorname{softmax}(\mathbf{z})_{\text{entailment}}. \]
 
-\textbf{Step 5: the risk of deleting.} \emph{Logistic regression} combines the results into the estimated probability $p$ that a deletion would lose information:
+\textbf{Step 5: the risk of deleting.} \emph{Logistic regression}, the only model that we trained ourselves, combines the results into the estimated probability $p$ that a deletion would lose information:
 \[ p=\sigma\!\left(3.841-2.680\,s-3.961\,e-0.248\,\ell\right), \]
-where $\sigma$ is the \emph{sigmoid} function and $\ell$ is the standardized length of the sentence. We fitted the weights on 2,016 sentence pairs. A sentence may be deleted only if $p\le 0.105$, a cutoff from 1,395 other pairs. The rules would also stop the second pair in Table~1.
+where $\sigma$ is the \emph{sigmoid} function and $\ell$ is the standardized length of the sentence. We trained it on the 980 of our 2,016 training pairs that reach this step. A sentence may be deleted only if $p\le 0.105$, a cutoff from 1,395 other pairs. The rules would also stop the second pair in Table~1.
 
 \begin{center}
 \setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lcccl@{}}
@@ -287,13 +288,13 @@ Here $m^*$ is the \emph{break-even point}. Table~2 shows it for the full check i
 \textbf{Type of prompt} & \textbf{Removed} & \textbf{Break-even} & \textbf{Data center} & \textbf{Check} & \textbf{Net}\\
  & $m$ (tokens) & $m^*$ (tokens) & saves (J) & uses (J) & (J)\\
 \midrule
-Overlapping passages (60) & 1,619 & 19 & 1,295 & 15 & \textbf{+1,280}\\
+Overlapping passages (60) & 1,605 & 19 & 1,284 & 15 & \textbf{+1,269}\\
 Search results (200) & 45 & 18 & 36.2 & 14.5 & \textbf{+21.7}\\
 News articles (80) & 19 & 14 & 14.8 & 11.0 & \textbf{+3.8}\\
 \bottomrule
 \end{tabular}
 
-Table 2: Estimated average per prompt (number of prompts in parentheses). We timed our check on a laptop at an assumed 15~W and show the slowest of four runs.
+Table 2: Estimated average per prompt (number of prompts in parentheses). We timed our check on a laptop at an assumed 15~W and show the slowest of five runs.
 \end{center}
 
 By this estimate, all three types save energy. Most of it comes from exact copies, which cost almost nothing to find. The search for reworded repeats alone did not pay for itself in this run, but the exact copies paid for it. Our first full check was heavier. With a small AI model on our own laptop (Qwen2.5), it saved 11\% of the energy on overlapping passages but used about 10\% more on search results and news. So we added step 2 and replaced MPNet with MiniLM, which cut the checker's energy by 60\%. We chose MiniLM's cutoff after seeing the test results, so we still want to confirm it on new sentences.
@@ -302,11 +303,11 @@ Anthropic does not publish Claude's energy use, but Claude Opus 5.5 did count 29
 
 \textbf{Does the answer stay good?} We compared answers before and after removing repeats on seven sets of prompts with Claude Opus 5.5. Quality held on six of them. On overlapping passages the score fell by 6.6\%, and it fell by the same amount when only exact copies were removed. In the largest drop the needed sentence was still there, so repetition may sometimes help an AI find an answer.
 
-\subsection{3.5 Testing the matching}
+\subsection{3.5 Testing the recommendations}
 
-With sentences written for this purpose, AskWatt matched 8 of 10 new prompts that were similar to a task on the list and none of 10 unrelated prompts. However, it matched 4 of 6 harder questions on the same topics to an easy task. MiniLM recognizes the topic of a question but not its difficulty, so AskWatt also looks at how easy the message is.
+MiniLM recognizes the topic of a question but not its difficulty. So a match with the list counts only if the message is short, plain and looks easy.
 
-\textbf{Judging by examples.} A rule based only on words lowered the level for 10 of 20 hard messages and 8 of 20 sensitive ones (about health, law or safety), such as ``I smell gas in my apartment.'' So MiniLM now compares each sentence with 150 example sentences that are easy, hard or sensitive. AskWatt suggests low if every sentence is clearly closest to an easy example, and medium if that is less clear. On 90 other new messages, it lowered 27 of 30 easy ones (23 to low), 4 of 30 hard ones (1 to low) and 1 of 30 sensitive ones (to medium, Claude's default). Claude wrote these messages, so real ones may be harder.
+\textbf{Judging by examples.} A rule based only on words lowered the level for 10 of 20 hard messages and 8 of 20 sensitive ones (about health, law or safety), such as ``I smell gas in my apartment.'' So MiniLM now compares each sentence with 150 example sentences that are easy, hard or sensitive. AskWatt suggests low if every sentence is clearly closest to an easy example, and medium if that is less clear. We tested this on 240 other messages, 80 of each kind. AskWatt lowered 71 easy ones (63 of them to low), 22 hard ones (1 to low, the rest to medium, Claude's default) and 1 sensitive one (to medium). Claude wrote these messages, and we changed one rule after seeing the results, so real messages may be harder.
 
 \subsection{3.6 The AskWatt side panel}
 
@@ -340,36 +341,34 @@ AskWatt is a free browser extension for Chrome and Edge that opens as a side pan
 \draw[card] (8.70,3.55) rectangle (16.35,6.65);
 \node[anchor=west] at (8.95,6.25) {What is 20\% of 150?};
 \node[anchor=west] at (8.95,5.55) {\textbf{We recommend low effort.}};
-\node[anchor=west, text=black!65] at (8.95,5.02) {1 of 1 shared test was correct};
+\node[anchor=west, text=black!65] at (8.95,5.02) {30 of 30 shared tests were correct};
 \node[pill, draw=teal1, text=teal1, anchor=west] at (8.95,4.12) {Use low effort};
 \node[pill, fill=teal1, text=white, anchor=east] at (16.15,4.12) {Put in chat};
 \node[anchor=west] at (8.75,3.05) {\textbf{Estimated savings}};
 \draw[card] (8.70,0.95) rectangle (12.40,2.70);
 \node[anchor=west, text=black!60] at (8.92,2.35) {Last message};
-\node[anchor=west, text=teal1] at (8.92,1.80) {\textbf{34 tokens}};
-\node[anchor=west] at (8.92,1.27) {0.02 Wh};
+\node[anchor=west, text=teal1] at (8.92,1.80) {\textbf{108 tokens}};
+\node[anchor=west] at (8.92,1.27) {0.06 Wh};
 \draw[card] (12.65,0.95) rectangle (16.35,2.70);
 \node[anchor=west, text=black!60] at (12.87,2.35) {This chat, week};
-\node[anchor=west, text=teal1] at (12.87,1.80) {\textbf{170 tokens}};
-\node[anchor=west] at (12.87,1.27) {0.1 Wh};
+\node[anchor=west, text=teal1] at (12.87,1.80) {\textbf{540 tokens}};
+\node[anchor=west] at (12.87,1.27) {0.3 Wh};
 \node[pill, fill=red1!25, anchor=west] at (8.70,0.47) {Deleted text};
 \end{tikzpicture}
 \caption{The AskWatt side panel next to a Claude chat (redrawn). The two buttons switch Claude to low effort and move the question into its message box, and the user presses Send. The savings are examples.}\label{fig:ui}
 \end{figure}
 
-\textbf{Automatic max.} We do not have enough tests yet to know when a question needs \emph{more} effort. So AskWatt can set Claude to max by itself when a chat opens and after each message, and then recommend less when a message looks easy. The first time, it warns that max uses more electricity and waits for the user to agree. A switch turns it off. Someone who ignores the recommendations could use \emph{more} electricity, so AskWatt counts no effort savings while it is on.
-
-The panel never presses Send or copies Claude's answers. We tested it mostly on a copy of Claude's page, and its main steps also worked on the real site.
+If the user agrees, every message starts from max, and AskWatt then recommends less. The panel never presses Send.
 
 \subsection{3.7 Estimating the savings}
 
-We cannot measure the electricity used by an AI company's servers, so for effort we use a published estimate of about 0.3 Wh for an answer of 500 tokens \cite{epoch}, or 0.0006 Wh per token written. In the pilot, max effort wrote about 61 more tokens per task than low effort, or about 0.04 Wh. If one million people used max effort for 10 simple questions every day, that would be about 130~MWh a year. For reading, Section 3.4 suggests a net saving of about 1,280~J, or 0.36~Wh, for each long overlapping prompt. One million such prompts a day would also save about \textbf{130~MWh a year, as much electricity as about 12 American homes use in a year} \cite{eia}. A hundred million a day would save enough for about 1,200 homes.
+We cannot measure the electricity used by an AI company's servers, so for effort we use a published estimate of about 0.3 Wh for an answer of 500 tokens \cite{epoch}, or 0.0006 Wh per token written. In our test, max wrote about 236 more tokens per answer than low, or about 0.14 Wh. If one million people used max for 10 such questions every day, that would be about \textbf{520~MWh a year, as much as almost 50 American homes use} \cite{eia}. For reading, Section 3.4 suggests a net saving of about 1,270~J, or 0.35~Wh, for each long overlapping prompt. One million such prompts a day would save about \textbf{130~MWh a year, as much as about 12 homes use}. A hundred million a day would save enough for about 1,200 homes.
 
 \section{4. Safety}
 
-\textbf{Wrong answers.} A lower level could give a wrong answer to a question that only looks simple. AskWatt never \emph{lowers} the level unless the user presses a button. Afterwards, automatic max raises it again, or the panel shows a button to go back. Our goal is that a lower level is never suggested for health, legal or safety questions (Section 3.5).
+\textbf{Wrong answers.} A lower level could give a wrong answer to a question that only looks simple. AskWatt never \emph{lowers} the level unless the user presses a button. Afterwards, AskWatt sets it back to max if the user agreed to that, or shows a button to go back. Our goal is that a lower level is never suggested for health, legal or safety questions (Section 3.5).
 
-\textbf{Lost information.} Removing the wrong sentence could change the meaning of a text. The panel deletes only exact copies by itself, always keeps the first one and lists what it deleted. If a message asks to count or compare, it asks first. A deletion can be undone until the text is edited or put in the chat.
+\textbf{Lost information.} Removing the wrong sentence could change the meaning of a text. AskWatt skips code, links, quotations and numbered steps. The panel deletes only exact copies by itself, always keeps the first one and lists what it deleted. If a message asks to count or compare, it asks first. A deletion can be undone until the text is edited or put in the chat.
 
 \textbf{Privacy.} The matching and the removal of repeats run on the user's own computer. Drafts, deletions and savings are saved only in the user's own browser, and we receive nothing. Only what the user sends goes to Claude. The shared list contains only tasks written for testing, and a reviewer would check each new entry.
 
@@ -408,11 +407,11 @@ Browser extensions & Claude Cost Optimiser and Model Router suggest or set a lev
 
 \textbf{What we both learned.} Staying green is important, and it is harder than it looks. We built a tool to save energy, measured it, and found that our first version sometimes used more than it saved, so we redesigned it.
 
-\textbf{Checking AI output.} We compared the pilot answers with known correct answers, and Patrick checked removals by hand as described in Section 3.4. An audit of 150 AI-written practice sentences found that 10--12\% of the ones labeled ``safe'' had changed the meaning, so our 98.8\% may be slightly too high.
+\textbf{Checking AI output.} We compared 450 of the effort answers with results that we computed, and Patrick checked removals by hand as described in Section 3.4. An audit of 150 AI-written practice sentences found that 10--12\% of the ones labeled ``safe'' had changed the meaning, so our 98.8\% may be slightly too high.
 
 \section{7. Next Steps}
 
-With three more weeks, we would first test the two parts together in the side panel. In the second week we would test 29 questions for one type of task, to learn when to lower \emph{and} when to raise the level. In the third week, volunteers of different ages would try it.
+With three more weeks, we would first test the two parts together in the side panel. In the second week we would test harder types of tasks, such as writing and coding, to learn when to \emph{raise} the level. In the third week, volunteers of different ages would try it.
 
 \textbf{A greener AskWatt.} We want to confirm the full check on more naturally reworded sentences, so that it may one day delete them automatically.
 

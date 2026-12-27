@@ -1,0 +1,4221 @@
+{
+ "model": "claude-opus-5-5",
+ "questions": 150,
+ "total": {
+  "low": {
+   "n": 150,
+   "right": 150,
+   "tokens": 12917
+  },
+  "medium": {
+   "n": 150,
+   "right": 150,
+   "tokens": 16100
+  },
+  "high": {
+   "n": 150,
+   "right": 150,
+   "tokens": 17627
+  },
+  "extra": {
+   "n": 150,
+   "right": 150,
+   "tokens": 20560
+  },
+  "max": {
+   "n": 150,
+   "right": 150,
+   "tokens": 48257
+  }
+ },
+ "types": {
+  "Percent": {
+   "low": {
+    "n": 30,
+    "right": 30,
+    "tokens": 1270
+   },
+   "medium": {
+    "n": 30,
+    "right": 30,
+    "tokens": 1482
+   },
+   "high": {
+    "n": 30,
+    "right": 30,
+    "tokens": 1885
+   },
+   "extra": {
+    "n": 30,
+    "right": 30,
+    "tokens": 2189
+   },
+   "max": {
+    "n": 30,
+    "right": 30,
+    "tokens": 4495
+   }
+  },
+  "Convert": {
+   "low": {
+    "n": 30,
+    "right": 30,
+    "tokens": 1953
+   },
+   "medium": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3017
+   },
+   "high": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3282
+   },
+   "extra": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3711
+   },
+   "max": {
+    "n": 30,
+    "right": 30,
+    "tokens": 7700
+   }
+  },
+  "Sort": {
+   "low": {
+    "n": 30,
+    "right": 30,
+    "tokens": 4321
+   },
+   "medium": {
+    "n": 30,
+    "right": 30,
+    "tokens": 5259
+   },
+   "high": {
+    "n": 30,
+    "right": 30,
+    "tokens": 6029
+   },
+   "extra": {
+    "n": 30,
+    "right": 30,
+    "tokens": 7648
+   },
+   "max": {
+    "n": 30,
+    "right": 30,
+    "tokens": 20116
+   }
+  },
+  "Grammar": {
+   "low": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3114
+   },
+   "medium": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3667
+   },
+   "high": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3788
+   },
+   "extra": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3732
+   },
+   "max": {
+    "n": 30,
+    "right": 30,
+    "tokens": 7451
+   }
+  },
+  "Translate": {
+   "low": {
+    "n": 30,
+    "right": 30,
+    "tokens": 2259
+   },
+   "medium": {
+    "n": 30,
+    "right": 30,
+    "tokens": 2675
+   },
+   "high": {
+    "n": 30,
+    "right": 30,
+    "tokens": 2643
+   },
+   "extra": {
+    "n": 30,
+    "right": 30,
+    "tokens": 3280
+   },
+   "max": {
+    "n": 30,
+    "right": 30,
+    "tokens": 8495
+   }
+  }
+ },
+ "wrong": [],
+ "tasks": [
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 35% of 570?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 31
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 42
+    },
+    "high": {
+     "right": 1,
+     "tokens": 24
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 52
+    },
+    "max": {
+     "right": 1,
+     "tokens": 134
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 75% of 420?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 12
+    },
+    "high": {
+     "right": 1,
+     "tokens": 64
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 25
+    },
+    "max": {
+     "right": 1,
+     "tokens": 100
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 20% of 410?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 13
+    },
+    "high": {
+     "right": 1,
+     "tokens": 13
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 13
+    },
+    "max": {
+     "right": 1,
+     "tokens": 121
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 12% of 730?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 32
+    },
+    "high": {
+     "right": 1,
+     "tokens": 23
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 43
+    },
+    "max": {
+     "right": 1,
+     "tokens": 79
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 45% of 390?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 24
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 49
+    },
+    "high": {
+     "right": 1,
+     "tokens": 33
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 51
+    },
+    "max": {
+     "right": 1,
+     "tokens": 134
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 10% of 70?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 21
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 13
+    },
+    "max": {
+     "right": 1,
+     "tokens": 66
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 15% of 530?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 35
+    },
+    "high": {
+     "right": 1,
+     "tokens": 52
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 29
+    },
+    "max": {
+     "right": 1,
+     "tokens": 162
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 60% of 570?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 27
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 36
+    },
+    "high": {
+     "right": 1,
+     "tokens": 44
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 39
+    },
+    "max": {
+     "right": 1,
+     "tokens": 74
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 18% of 680?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 44
+    },
+    "high": {
+     "right": 1,
+     "tokens": 59
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 39
+    },
+    "max": {
+     "right": 1,
+     "tokens": 126
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 75% of 440?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 12
+    },
+    "high": {
+     "right": 1,
+     "tokens": 36
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 72
+    },
+    "max": {
+     "right": 1,
+     "tokens": 128
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 45% of 550?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 31
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 31
+    },
+    "high": {
+     "right": 1,
+     "tokens": 48
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 24
+    },
+    "max": {
+     "right": 1,
+     "tokens": 75
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 12% of 740?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 31
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 29
+    },
+    "high": {
+     "right": 1,
+     "tokens": 29
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 50
+    },
+    "max": {
+     "right": 1,
+     "tokens": 78
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 5% of 210?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 34
+    },
+    "high": {
+     "right": 1,
+     "tokens": 15
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 42
+    },
+    "max": {
+     "right": 1,
+     "tokens": 81
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 75% of 290?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 15
+    },
+    "high": {
+     "right": 1,
+     "tokens": 15
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 31
+    },
+    "max": {
+     "right": 1,
+     "tokens": 121
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 12% of 720?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 31
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 40
+    },
+    "high": {
+     "right": 1,
+     "tokens": 30
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 51
+    },
+    "max": {
+     "right": 1,
+     "tokens": 83
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 35% of 300?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 27
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 36
+    },
+    "high": {
+     "right": 1,
+     "tokens": 27
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 45
+    },
+    "max": {
+     "right": 1,
+     "tokens": 65
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 20% of 730?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 33
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 34
+    },
+    "high": {
+     "right": 1,
+     "tokens": 13
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 34
+    },
+    "max": {
+     "right": 1,
+     "tokens": 76
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 10% of 850?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 13
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 24
+    },
+    "max": {
+     "right": 1,
+     "tokens": 50
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 10% of 430?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 13
+    },
+    "high": {
+     "right": 1,
+     "tokens": 13
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 13
+    },
+    "max": {
+     "right": 1,
+     "tokens": 60
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": false,
+   "task": "What is 25% of 140?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 13
+    },
+    "high": {
+     "right": 1,
+     "tokens": 13
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 46
+    },
+    "max": {
+     "right": 1,
+     "tokens": 57
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A $80 jacket is 15% off, and then another 10% is taken off the sale price. What is the final price?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 101
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 69
+    },
+    "high": {
+     "right": 1,
+     "tokens": 132
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 145
+    },
+    "max": {
+     "right": 1,
+     "tokens": 282
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A $250 jacket is 20% off, and then another 5% is taken off the sale price. What is the final price?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 112
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 104
+    },
+    "high": {
+     "right": 1,
+     "tokens": 120
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 141
+    },
+    "max": {
+     "right": 1,
+     "tokens": 202
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A $64 jacket is 25% off, and then another 50% is taken off the sale price. What is the final price?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 101
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 55
+    },
+    "high": {
+     "right": 1,
+     "tokens": 98
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 126
+    },
+    "max": {
+     "right": 1,
+     "tokens": 182
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A $120 jacket is 30% off, and then another 20% is taken off the sale price. What is the final price?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 110
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 73
+    },
+    "high": {
+     "right": 1,
+     "tokens": 132
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 131
+    },
+    "max": {
+     "right": 1,
+     "tokens": 200
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A $45 jacket is 40% off, and then another 10% is taken off the sale price. What is the final price?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 103
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 78
+    },
+    "high": {
+     "right": 1,
+     "tokens": 128
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 139
+    },
+    "max": {
+     "right": 1,
+     "tokens": 183
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A price of $92 goes up by 15% and then down by 15%. What is it now, to the nearest cent?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 109
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 98
+    },
+    "high": {
+     "right": 1,
+     "tokens": 164
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 154
+    },
+    "max": {
+     "right": 1,
+     "tokens": 234
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A price of $138 goes up by 20% and then down by 20%. What is it now, to the nearest cent?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 29
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 95
+    },
+    "high": {
+     "right": 1,
+     "tokens": 146
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 145
+    },
+    "max": {
+     "right": 1,
+     "tokens": 226
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A price of $57 goes up by 8.25% and then down by 8.25%. What is it now, to the nearest cent?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 110
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 230
+    },
+    "high": {
+     "right": 1,
+     "tokens": 212
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 296
+    },
+    "max": {
+     "right": 1,
+     "tokens": 724
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "After a 20% discount, a bike costs $312. What did it cost before the discount?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 65
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 61
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 57
+    },
+    "max": {
+     "right": 1,
+     "tokens": 200
+    }
+   }
+  },
+  {
+   "type": "Percent",
+   "hard": true,
+   "task": "A town grew from 48,000 to 51,360 people. By what percent did it grow?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 29
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 65
+    },
+    "high": {
+     "right": 1,
+     "tokens": 92
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 119
+    },
+    "max": {
+     "right": 1,
+     "tokens": 192
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 40 miles to kilometers",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 27
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 61
+    },
+    "high": {
+     "right": 1,
+     "tokens": 61
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 71
+    },
+    "max": {
+     "right": 1,
+     "tokens": 123
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 26 miles to kilometers",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 37
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 111
+    },
+    "high": {
+     "right": 1,
+     "tokens": 89
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 91
+    },
+    "max": {
+     "right": 1,
+     "tokens": 275
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 65 kilograms to pounds",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 43
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 42
+    },
+    "high": {
+     "right": 1,
+     "tokens": 73
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 92
+    },
+    "max": {
+     "right": 1,
+     "tokens": 254
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 7 kilograms to pounds",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 26
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 66
+    },
+    "high": {
+     "right": 1,
+     "tokens": 73
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 73
+    },
+    "max": {
+     "right": 1,
+     "tokens": 292
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 22 inches to centimeters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 47
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 32
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 45
+    },
+    "max": {
+     "right": 1,
+     "tokens": 139
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 40 inches to centimeters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 48
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 32
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 32
+    },
+    "max": {
+     "right": 1,
+     "tokens": 150
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 15 feet to meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 33
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 31
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 36
+    },
+    "max": {
+     "right": 1,
+     "tokens": 129
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 3 feet to meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 30
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 33
+    },
+    "high": {
+     "right": 1,
+     "tokens": 51
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 83
+    },
+    "max": {
+     "right": 1,
+     "tokens": 182
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 22 liters to US gallons",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 130
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 152
+    },
+    "high": {
+     "right": 1,
+     "tokens": 133
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 177
+    },
+    "max": {
+     "right": 1,
+     "tokens": 282
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 15 liters to US gallons",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 133
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 142
+    },
+    "high": {
+     "right": 1,
+     "tokens": 129
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 148
+    },
+    "max": {
+     "right": 1,
+     "tokens": 222
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 65 ounces to grams",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 177
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 252
+    },
+    "high": {
+     "right": 1,
+     "tokens": 261
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 283
+    },
+    "max": {
+     "right": 1,
+     "tokens": 456
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 3 ounces to grams",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 68
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 171
+    },
+    "high": {
+     "right": 1,
+     "tokens": 188
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 176
+    },
+    "max": {
+     "right": 1,
+     "tokens": 259
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 15 hours to minutes",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 21
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 24
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 54
+    },
+    "max": {
+     "right": 1,
+     "tokens": 85
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 3 hours to minutes",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 21
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 21
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 25
+    },
+    "max": {
+     "right": 1,
+     "tokens": 111
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 26 yards to meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 42
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 71
+    },
+    "high": {
+     "right": 1,
+     "tokens": 72
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 77
+    },
+    "max": {
+     "right": 1,
+     "tokens": 137
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 15 yards to meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 33
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 45
+    },
+    "high": {
+     "right": 1,
+     "tokens": 36
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 71
+    },
+    "max": {
+     "right": 1,
+     "tokens": 127
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 65 US cups to milliliters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 112
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 197
+    },
+    "high": {
+     "right": 1,
+     "tokens": 230
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 262
+    },
+    "max": {
+     "right": 1,
+     "tokens": 401
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 3 US cups to milliliters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 105
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 155
+    },
+    "high": {
+     "right": 1,
+     "tokens": 125
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 128
+    },
+    "max": {
+     "right": 1,
+     "tokens": 240
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 22 acres to square meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 103
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 97
+    },
+    "high": {
+     "right": 1,
+     "tokens": 119
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 143
+    },
+    "max": {
+     "right": 1,
+     "tokens": 251
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": false,
+   "task": "Convert 8 acres to square meters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 59
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 97
+    },
+    "high": {
+     "right": 1,
+     "tokens": 97
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 105
+    },
+    "max": {
+     "right": 1,
+     "tokens": 293
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 98.6 degrees Fahrenheit to Celsius",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 49
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 47
+    },
+    "high": {
+     "right": 1,
+     "tokens": 96
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 35
+    },
+    "max": {
+     "right": 1,
+     "tokens": 164
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert -40 degrees Celsius to Fahrenheit",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 81
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 87
+    },
+    "high": {
+     "right": 1,
+     "tokens": 108
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 111
+    },
+    "max": {
+     "right": 1,
+     "tokens": 211
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 60 miles per hour to meters per second",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 66
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 139
+    },
+    "high": {
+     "right": 1,
+     "tokens": 165
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 144
+    },
+    "max": {
+     "right": 1,
+     "tokens": 398
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 2.5 square feet to square centimeters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 39
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 123
+    },
+    "high": {
+     "right": 1,
+     "tokens": 125
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 141
+    },
+    "max": {
+     "right": 1,
+     "tokens": 251
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 3 cubic yards to liters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 43
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 99
+    },
+    "high": {
+     "right": 1,
+     "tokens": 126
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 113
+    },
+    "max": {
+     "right": 1,
+     "tokens": 355
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 30 miles per US gallon to liters per 100 kilometers",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 91
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 233
+    },
+    "high": {
+     "right": 1,
+     "tokens": 157
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 378
+    },
+    "max": {
+     "right": 1,
+     "tokens": 606
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 5 feet 11 inches to centimeters",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 29
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 111
+    },
+    "high": {
+     "right": 1,
+     "tokens": 103
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 120
+    },
+    "max": {
+     "right": 1,
+     "tokens": 165
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 1,000,000 seconds to days",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 120
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 174
+    },
+    "high": {
+     "right": 1,
+     "tokens": 175
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 219
+    },
+    "max": {
+     "right": 1,
+     "tokens": 442
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 32 pounds per square inch to kilopascals",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 80
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 78
+    },
+    "high": {
+     "right": 1,
+     "tokens": 78
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 117
+    },
+    "max": {
+     "right": 1,
+     "tokens": 473
+    }
+   }
+  },
+  {
+   "type": "Convert",
+   "hard": true,
+   "task": "Convert 2 US gallons per minute to liters per hour",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 60
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 94
+    },
+    "high": {
+     "right": 1,
+     "tokens": 166
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 161
+    },
+    "max": {
+     "right": 1,
+     "tokens": 227
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Noah, Leo, Mia, Jack, Jonas",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 32
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 32
+    },
+    "high": {
+     "right": 1,
+     "tokens": 22
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 59
+    },
+    "max": {
+     "right": 1,
+     "tokens": 147
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Uma, Alex, Ivan, Omar, Lucas",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 23
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 23
+    },
+    "high": {
+     "right": 1,
+     "tokens": 23
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 106
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Oscar, Leo, Kira, Emma, Nora",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 32
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 22
+    },
+    "high": {
+     "right": 1,
+     "tokens": 22
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 22
+    },
+    "max": {
+     "right": 1,
+     "tokens": 104
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Simon, Diego, Tara, Ruth, Ethan",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 23
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 23
+    },
+    "high": {
+     "right": 1,
+     "tokens": 23
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 103
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Sam, Liam, Mateo, Nina, Ivan",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 23
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 23
+    },
+    "high": {
+     "right": 1,
+     "tokens": 47
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 108
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Sam, Maria, Alex, Tara, Ben",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 21
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 21
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 31
+    },
+    "max": {
+     "right": 1,
+     "tokens": 84
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Felix, Ivan, Grace, Quinn, Alex",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 33
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 23
+    },
+    "high": {
+     "right": 1,
+     "tokens": 33
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 117
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Lucas, Diego, Nora, Omar, Hugo",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 23
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 23
+    },
+    "high": {
+     "right": 1,
+     "tokens": 23
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 23
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Ben, Paula, Mateo, Jonas, Theo",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 23
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 33
+    },
+    "high": {
+     "right": 1,
+     "tokens": 23
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 23
+    },
+    "max": {
+     "right": 1,
+     "tokens": 108
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Emma, Wendy, Hugo, Nina, Sofia",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 24
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 24
+    },
+    "high": {
+     "right": 1,
+     "tokens": 24
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 24
+    },
+    "max": {
+     "right": 1,
+     "tokens": 81
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Lucas, Nora, Ava, Noah, Mia, Alex, Kira, Diego, Ruth, Leo",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 63
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 43
+    },
+    "high": {
+     "right": 1,
+     "tokens": 43
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 113
+    },
+    "max": {
+     "right": 1,
+     "tokens": 274
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Alex, Ethan, Xavier, Priya, Diego, Nora, Wendy, Grace, Omar, Kira",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 64
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 44
+    },
+    "high": {
+     "right": 1,
+     "tokens": 44
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 44
+    },
+    "max": {
+     "right": 1,
+     "tokens": 197
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Priya, Kira, Quinn, Jack, Chloe, Simon, Nora, Mateo, Ethan, Hana",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 45
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 45
+    },
+    "high": {
+     "right": 1,
+     "tokens": 45
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 45
+    },
+    "max": {
+     "right": 1,
+     "tokens": 169
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Alex, Hugo, Nina, Wendy, Simon, Chloe, Leo, Xavier, Jonas, Carlos",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 47
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 81
+    },
+    "high": {
+     "right": 1,
+     "tokens": 47
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 81
+    },
+    "max": {
+     "right": 1,
+     "tokens": 254
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Omar, Felix, Mia, Chloe, Grace, Ruth, Lucas, Uma, Ben, Jonas",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 45
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 45
+    },
+    "high": {
+     "right": 1,
+     "tokens": 45
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 45
+    },
+    "max": {
+     "right": 1,
+     "tokens": 230
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Yara, Alex, Sam, Nina, Ethan, Leo, Chloe, Ruth, Uma, Sofia",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 45
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 45
+    },
+    "high": {
+     "right": 1,
+     "tokens": 45
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 45
+    },
+    "max": {
+     "right": 1,
+     "tokens": 264
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Mia, Diego, Yara, Tara, Carlos, Nina, Priya, Jonas, Liam, Mateo",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 44
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 44
+    },
+    "high": {
+     "right": 1,
+     "tokens": 44
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 115
+    },
+    "max": {
+     "right": 1,
+     "tokens": 231
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Maria, Lucas, Mateo, Leo, Sofia, Carlos, Felix, Oscar, Iris, Emma",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 46
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 46
+    },
+    "high": {
+     "right": 1,
+     "tokens": 46
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 46
+    },
+    "max": {
+     "right": 1,
+     "tokens": 257
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Kira, Leo, Grace, Carlos, Maria, Hana, Nora, Sofia, Paula, Felix",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 43
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 77
+    },
+    "high": {
+     "right": 1,
+     "tokens": 43
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 43
+    },
+    "max": {
+     "right": 1,
+     "tokens": 186
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": false,
+   "task": "Put these names in alphabetical order: Sam, Theo, Mia, Alex, Ivan, Liam, Jonas, Maria, Ben, Noah",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 43
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 43
+    },
+    "high": {
+     "right": 1,
+     "tokens": 43
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 43
+    },
+    "max": {
+     "right": 1,
+     "tokens": 226
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marion, Marcos, Daniela, Andre, Anna, Mario, Danielle, Marlon, Marian, Marisa, Annie, Martha, Marissa, Mariah, Marcel, Marie, Marta, Martina, Andrew, Mari, Dana, Martin",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 361
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 423
+    },
+    "high": {
+     "right": 1,
+     "tokens": 530
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 729
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1897
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marla, Martha, Mariana, Marian, Ann, Mark, Mari, Anita, Anne, Marcus, Mariah, Marie, Andy, Dan, Martin, Annie, Marta, Annika, Marcel, Andrea, Danny, Marina",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 449
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 500
+    },
+    "high": {
+     "right": 1,
+     "tokens": 560
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 677
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1640
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marina, Andrea, Marc, Danny, Annika, Mariana, Marcos, Daniel, Marion, Dana, Marlon, Andre, Martha, Marian, Marco, Mario, Andy, Anne, Daniela, Danielle, Marie, Marissa",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 351
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 400
+    },
+    "high": {
+     "right": 1,
+     "tokens": 459
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 562
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1962
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Mark, Martin, Andy, Marlon, Martha, Dan, Marcus, Marisa, Marco, Marion, Mario, Daniela, Anne, Marcos, Andrea, Anita, Maria, Annika, Marian, Marina, Marcel, Marla",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 336
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 434
+    },
+    "high": {
+     "right": 1,
+     "tokens": 552
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 637
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1697
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marla, Marina, Marissa, Andrew, Marco, Danny, Marisa, Marc, Daniel, Dana, Ann, Marcus, Annie, Dan, Martina, Anne, Daniela, Mariam, Martha, Mark, Andrea, Anita",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 97
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 436
+    },
+    "high": {
+     "right": 1,
+     "tokens": 477
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 710
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1722
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Annika, Marco, Martina, Martin, Mari, Mario, Marcus, Andy, Marissa, Mariah, Andrew, Marisa, Daniel, Dan, Marta, Marc, Mark, Martha, Daniela, Annie, Marla, Andrea",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 452
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 525
+    },
+    "high": {
+     "right": 1,
+     "tokens": 701
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 750
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1314
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Daniela, Martina, Marla, Mariah, Marie, Mariam, Marcel, Anita, Marcos, Daniel, Mario, Marcus, Andre, Dan, Ann, Anna, Marco, Marta, Martha, Dana, Danny, Marion",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 380
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 497
+    },
+    "high": {
+     "right": 1,
+     "tokens": 559
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 573
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1278
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marie, Marc, Marcos, Marina, Dan, Mariana, Daniela, Daniel, Mark, Martina, Dana, Mariah, Maria, Andre, Andrea, Mariam, Marcus, Marissa, Anne, Danielle, Marla, Mario",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 343
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 364
+    },
+    "high": {
+     "right": 1,
+     "tokens": 504
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 602
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1971
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Marissa, Andrew, Martha, Marion, Marina, Anita, Martin, Danny, Marie, Mariam, Daniel, Andrea, Mari, Mario, Mariana, Martina, Dan, Maria, Marlon, Mariah, Marian, Andre",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 417
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 439
+    },
+    "high": {
+     "right": 1,
+     "tokens": 402
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 851
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1855
+    }
+   }
+  },
+  {
+   "type": "Sort",
+   "hard": true,
+   "task": "Put these names in alphabetical order: Dana, Marisa, Ann, Marion, Andre, Mariana, Marta, Marlon, Martina, Danny, Martha, Andrew, Mark, Annika, Marissa, Anita, Marina, Marla, Anna, Annie, Andy, Danielle",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 393
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 481
+    },
+    "high": {
+     "right": 1,
+     "tokens": 579
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 663
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1511
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: He don't like coffee.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 58
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 64
+    },
+    "high": {
+     "right": 1,
+     "tokens": 58
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 58
+    },
+    "max": {
+     "right": 1,
+     "tokens": 152
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: Me and my sister went to the store.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 134
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 149
+    },
+    "high": {
+     "right": 1,
+     "tokens": 129
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 142
+    },
+    "max": {
+     "right": 1,
+     "tokens": 257
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: They was late for school.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 33
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 82
+    },
+    "high": {
+     "right": 1,
+     "tokens": 41
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 49
+    },
+    "max": {
+     "right": 1,
+     "tokens": 129
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: I have went there before.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 113
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 137
+    },
+    "high": {
+     "right": 1,
+     "tokens": 74
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 87
+    },
+    "max": {
+     "right": 1,
+     "tokens": 223
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: She can sings very well.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 69
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 46
+    },
+    "high": {
+     "right": 1,
+     "tokens": 59
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 74
+    },
+    "max": {
+     "right": 1,
+     "tokens": 144
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: There is many books on the table.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 51
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 76
+    },
+    "high": {
+     "right": 1,
+     "tokens": 74
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 102
+    },
+    "max": {
+     "right": 1,
+     "tokens": 191
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: He runned to the bus stop.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 70
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 71
+    },
+    "high": {
+     "right": 1,
+     "tokens": 99
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 76
+    },
+    "max": {
+     "right": 1,
+     "tokens": 137
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: Your going to love this movie.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 72
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 79
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 74
+    },
+    "max": {
+     "right": 1,
+     "tokens": 116
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: I seen that show last night.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 71
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 87
+    },
+    "high": {
+     "right": 1,
+     "tokens": 84
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 88
+    },
+    "max": {
+     "right": 1,
+     "tokens": 271
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: The childrens are playing outside.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 44
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 44
+    },
+    "high": {
+     "right": 1,
+     "tokens": 74
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 43
+    },
+    "max": {
+     "right": 1,
+     "tokens": 177
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: We was going to eat when they come home.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 93
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 94
+    },
+    "high": {
+     "right": 1,
+     "tokens": 142
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 103
+    },
+    "max": {
+     "right": 1,
+     "tokens": 258
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: Its raining, so bring you're umbrella.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 71
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 96
+    },
+    "high": {
+     "right": 1,
+     "tokens": 114
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 109
+    },
+    "max": {
+     "right": 1,
+     "tokens": 221
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: She has less friends then her brother.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 123
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 133
+    },
+    "high": {
+     "right": 1,
+     "tokens": 143
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 131
+    },
+    "max": {
+     "right": 1,
+     "tokens": 240
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: If I was you, I would of called first.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 142
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 138
+    },
+    "high": {
+     "right": 1,
+     "tokens": 170
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 126
+    },
+    "max": {
+     "right": 1,
+     "tokens": 258
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: He speak English good.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 123
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 122
+    },
+    "high": {
+     "right": 1,
+     "tokens": 173
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 132
+    },
+    "max": {
+     "right": 1,
+     "tokens": 251
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: Yesterday I buyed two shirt.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 88
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 107
+    },
+    "high": {
+     "right": 1,
+     "tokens": 96
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 117
+    },
+    "max": {
+     "right": 1,
+     "tokens": 172
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: Could you borrow me a pen?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 113
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 122
+    },
+    "high": {
+     "right": 1,
+     "tokens": 119
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 117
+    },
+    "max": {
+     "right": 1,
+     "tokens": 259
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: There going to park they're car over their.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 63
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 71
+    },
+    "high": {
+     "right": 1,
+     "tokens": 71
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 75
+    },
+    "max": {
+     "right": 1,
+     "tokens": 172
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: I am agree with you on this.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 133
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 98
+    },
+    "high": {
+     "right": 1,
+     "tokens": 130
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 131
+    },
+    "max": {
+     "right": 1,
+     "tokens": 196
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": false,
+   "task": "Correct this sentence: She is more taller than me.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 101
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 120
+    },
+    "high": {
+     "right": 1,
+     "tokens": 129
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 130
+    },
+    "max": {
+     "right": 1,
+     "tokens": 214
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: The box of old letters and photographs were sitting on the shelf.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 80
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 102
+    },
+    "high": {
+     "right": 1,
+     "tokens": 109
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 102
+    },
+    "max": {
+     "right": 1,
+     "tokens": 163
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: Neither the teacher nor the students was ready for the test.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 127
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 202
+    },
+    "high": {
+     "right": 1,
+     "tokens": 206
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 162
+    },
+    "max": {
+     "right": 1,
+     "tokens": 357
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: Each of the players have their own locker.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 128
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 145
+    },
+    "high": {
+     "right": 1,
+     "tokens": 147
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 144
+    },
+    "max": {
+     "right": 1,
+     "tokens": 305
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: Whom did you say was calling?",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 129
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 143
+    },
+    "high": {
+     "right": 1,
+     "tokens": 212
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 216
+    },
+    "max": {
+     "right": 1,
+     "tokens": 299
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: Running down the street, the bus left without me.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 117
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 158
+    },
+    "high": {
+     "right": 1,
+     "tokens": 152
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 138
+    },
+    "max": {
+     "right": 1,
+     "tokens": 335
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: The number of people who drive to work have fallen.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 156
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 161
+    },
+    "high": {
+     "right": 1,
+     "tokens": 125
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 132
+    },
+    "max": {
+     "right": 1,
+     "tokens": 248
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: She is one of those people who always arrives early.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 241
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 299
+    },
+    "high": {
+     "right": 1,
+     "tokens": 309
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 247
+    },
+    "max": {
+     "right": 1,
+     "tokens": 696
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: Between you and I, the soup was too salty.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 85
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 111
+    },
+    "high": {
+     "right": 1,
+     "tokens": 89
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 86
+    },
+    "max": {
+     "right": 1,
+     "tokens": 244
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: The coach, as well as the players, were excited to laid the trophy on the table.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 124
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 267
+    },
+    "high": {
+     "right": 1,
+     "tokens": 219
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 333
+    },
+    "max": {
+     "right": 1,
+     "tokens": 458
+    }
+   }
+  },
+  {
+   "type": "Grammar",
+   "hard": true,
+   "task": "Correct this sentence: He would have went if he would have knew.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 162
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 143
+    },
+    "high": {
+     "right": 1,
+     "tokens": 173
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 208
+    },
+    "max": {
+     "right": 1,
+     "tokens": 308
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Where is the library?” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 76
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 58
+    },
+    "high": {
+     "right": 1,
+     "tokens": 69
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 67
+    },
+    "max": {
+     "right": 1,
+     "tokens": 139
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “I would like a glass of water, please.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 21
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 53
+    },
+    "high": {
+     "right": 1,
+     "tokens": 21
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 80
+    },
+    "max": {
+     "right": 1,
+     "tokens": 158
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “How much does this cost?” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 64
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 64
+    },
+    "high": {
+     "right": 1,
+     "tokens": 56
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 116
+    },
+    "max": {
+     "right": 1,
+     "tokens": 124
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “My brother lives in Chicago.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 19
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 17
+    },
+    "high": {
+     "right": 1,
+     "tokens": 17
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 17
+    },
+    "max": {
+     "right": 1,
+     "tokens": 74
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “See you tomorrow.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 11
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 19
+    },
+    "high": {
+     "right": 1,
+     "tokens": 28
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 26
+    },
+    "max": {
+     "right": 1,
+     "tokens": 111
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “The store opens at nine.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 15
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 17
+    },
+    "high": {
+     "right": 1,
+     "tokens": 15
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 15
+    },
+    "max": {
+     "right": 1,
+     "tokens": 126
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “I don't understand.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 9
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 9
+    },
+    "high": {
+     "right": 1,
+     "tokens": 48
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 42
+    },
+    "max": {
+     "right": 1,
+     "tokens": 98
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Can you help me?” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 38
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 41
+    },
+    "high": {
+     "right": 1,
+     "tokens": 44
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 68
+    },
+    "max": {
+     "right": 1,
+     "tokens": 118
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “We are hungry.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 61
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 74
+    },
+    "high": {
+     "right": 1,
+     "tokens": 53
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 86
+    },
+    "max": {
+     "right": 1,
+     "tokens": 165
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Happy birthday!” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 17
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 80
+    },
+    "high": {
+     "right": 1,
+     "tokens": 25
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 32
+    },
+    "max": {
+     "right": 1,
+     "tokens": 135
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “What time is it?” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 13
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 28
+    },
+    "high": {
+     "right": 1,
+     "tokens": 13
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 21
+    },
+    "max": {
+     "right": 1,
+     "tokens": 119
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “I lost my keys.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 72
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 108
+    },
+    "high": {
+     "right": 1,
+     "tokens": 68
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 98
+    },
+    "max": {
+     "right": 1,
+     "tokens": 145
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “The weather is nice today.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 38
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 41
+    },
+    "high": {
+     "right": 1,
+     "tokens": 53
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 37
+    },
+    "max": {
+     "right": 1,
+     "tokens": 135
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “She works at a school.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 16
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 16
+    },
+    "high": {
+     "right": 1,
+     "tokens": 16
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 70
+    },
+    "max": {
+     "right": 1,
+     "tokens": 162
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Please speak slowly.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 39
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 105
+    },
+    "high": {
+     "right": 1,
+     "tokens": 67
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 99
+    },
+    "max": {
+     "right": 1,
+     "tokens": 214
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Do you have any brothers or sisters?” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 101
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 109
+    },
+    "high": {
+     "right": 1,
+     "tokens": 102
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 127
+    },
+    "max": {
+     "right": 1,
+     "tokens": 213
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “I am learning Spanish.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 16
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 17
+    },
+    "high": {
+     "right": 1,
+     "tokens": 15
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 15
+    },
+    "max": {
+     "right": 1,
+     "tokens": 102
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Turn left at the corner.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 77
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 90
+    },
+    "high": {
+     "right": 1,
+     "tokens": 91
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 67
+    },
+    "max": {
+     "right": 1,
+     "tokens": 210
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “The train is late.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 68
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 28
+    },
+    "high": {
+     "right": 1,
+     "tokens": 29
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 48
+    },
+    "max": {
+     "right": 1,
+     "tokens": 165
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": false,
+   "task": "Translate “Thank you for your help.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 36
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 37
+    },
+    "high": {
+     "right": 1,
+     "tokens": 37
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 36
+    },
+    "max": {
+     "right": 1,
+     "tokens": 155
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “It's raining cats and dogs, so take an umbrella.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 179
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 207
+    },
+    "high": {
+     "right": 1,
+     "tokens": 290
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 204
+    },
+    "max": {
+     "right": 1,
+     "tokens": 696
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “If I had known you were coming, I would have baked a cake.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 244
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 178
+    },
+    "high": {
+     "right": 1,
+     "tokens": 242
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 394
+    },
+    "max": {
+     "right": 1,
+     "tokens": 1267
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “He kicked the bucket last year.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 239
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 249
+    },
+    "high": {
+     "right": 1,
+     "tokens": 249
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 244
+    },
+    "max": {
+     "right": 1,
+     "tokens": 850
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “I want you to call me when you get home.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 126
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 182
+    },
+    "high": {
+     "right": 1,
+     "tokens": 119
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 189
+    },
+    "max": {
+     "right": 1,
+     "tokens": 163
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “She has been working here for ten years.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 60
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 162
+    },
+    "high": {
+     "right": 1,
+     "tokens": 119
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 143
+    },
+    "max": {
+     "right": 1,
+     "tokens": 350
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “Break a leg tonight!” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 167
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 220
+    },
+    "high": {
+     "right": 1,
+     "tokens": 243
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 238
+    },
+    "max": {
+     "right": 1,
+     "tokens": 550
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “The bank by the river bank was closed.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 137
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 71
+    },
+    "high": {
+     "right": 1,
+     "tokens": 100
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 202
+    },
+    "max": {
+     "right": 1,
+     "tokens": 402
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “I miss my grandparents.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 43
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 54
+    },
+    "high": {
+     "right": 1,
+     "tokens": 64
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 70
+    },
+    "max": {
+     "right": 1,
+     "tokens": 192
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “It was not until midnight that they stopped talking.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 86
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 133
+    },
+    "high": {
+     "right": 1,
+     "tokens": 135
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 206
+    },
+    "max": {
+     "right": 1,
+     "tokens": 716
+    }
+   }
+  },
+  {
+   "type": "Translate",
+   "hard": true,
+   "task": "Translate “I'm embarrassed because I sent the letter to the wrong address.” into Spanish.",
+   "levels": {
+    "low": {
+     "right": 1,
+     "tokens": 171
+    },
+    "medium": {
+     "right": 1,
+     "tokens": 208
+    },
+    "high": {
+     "right": 1,
+     "tokens": 215
+    },
+    "extra": {
+     "right": 1,
+     "tokens": 223
+    },
+    "max": {
+     "right": 1,
+     "tokens": 441
+    }
+   }
+  }
+ ]
+}

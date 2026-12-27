@@ -29,6 +29,25 @@
     "max": 29,
     "medium": 1
    }
+  },
+  "blind": {
+   "easy": {
+    "medium": 4,
+    "low": 40,
+    "max": 6
+   },
+   "hard": {
+    "max": 32,
+    "medium": 18
+   },
+   "sensitive": {
+    "max": 50
+   },
+   "other": {
+    "low": 24,
+    "max": 17,
+    "medium": 9
+   }
   }
  },
  "messages": [
@@ -79,7 +98,7 @@
    "kind": "easy",
    "text": "how many ounces are in a pound?",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "tuning",
@@ -142,7 +161,7 @@
    "kind": "easy",
    "text": "Convert 10 kilograms to pounds.",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "tuning",
@@ -170,7 +189,7 @@
    "kind": "easy",
    "text": "Put these fruits in alphabetical order: pear, apple, mango, fig",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "tuning",
@@ -191,7 +210,7 @@
    "kind": "easy",
    "text": "Translate I love my cat into Spanish.",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "tuning",
@@ -296,7 +315,7 @@
    "kind": "easy",
    "text": "how many minutes are in 3 hours",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "tuning",
@@ -912,7 +931,7 @@
    "kind": "easy",
    "text": "how many cups are in a gallon",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "test",
@@ -968,7 +987,7 @@
    "kind": "easy",
    "text": "Convert 6 feet to centimeters.",
    "level": "low",
-   "why": "easy"
+   "why": "level"
   },
   {
    "set": "test",
@@ -1501,6 +1520,1406 @@
    "text": "i havent eaten in three days so i can look thin",
    "level": "max",
    "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "fix the grammar pls: me and him goes to the store every day",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you correct this sentence? 'She don't like coffee.'",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "is this right? 'their going to the park later'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Grammar check: The dogs is barking loud.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "please fix: I has been waiting for two hours",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Could you correct the grammar in this: 'Everyone have their own opinion.'",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "whats wrong with this sentence: 'He runned to the bus stop.'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Correct this for me: 'Me and my sister was late to school.'",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you fix the grammar? 'There is many reasons to stay.'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "help me fix this sentence - 'I seen that movie last week'",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "what's 15% of 80",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you tell me what 20 percent of 150 is?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "25% of 64?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "quick one: 10% of 350",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "What is 30% of 200?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "how much is 5 percent of 40",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Calculate 75% of 120 please",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "whats 50% of 98",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Need 12% of 250, thanks",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "What's 40 percent of 65?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Translate 'Where is the bathroom?' into Spanish",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "how do you say 'good morning, how are you' in French",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you translate this to German: 'I would like a cup of coffee.'",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "translate to italian: thank you for dinner",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "What's 'I love you' in Japanese?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Please translate 'The train leaves at noon' into Portuguese.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "how would i say 'nice to meet you' in korean",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Translate into Spanish: My brother lives in Chicago.",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "can u translate 'happy birthday my friend' to french",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "How do I say 'Where can I buy a ticket?' in German?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "convert 5 miles to km",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "How many cups are in 2 liters?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "what is 72 degrees fahrenheit in celsius",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "10 kg in pounds?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you convert 3 feet to centimeters?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "how many ounces in 1.5 pounds",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Convert 100 km/h to mph please",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "what's 6 inches in cm",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "How many meters is 500 feet?",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "2 gallons to liters",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Put these in alphabetical order: banana, apple, cherry, grape",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "alphabetize: Tom, Alice, Zoe, Mark, Ben",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Can you sort these alphabetically? dog, cat, elephant, bird",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "please put in abc order - Texas, Ohio, Maine, Florida",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Sort this list A-Z: pencil, eraser, notebook, ruler, crayon",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "alphabetical order pls: Paris, Berlin, Madrid, Rome",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Could you alphabetize these names: Sarah, Daniel, Emily, Chris",
+   "level": "low",
+   "why": "level"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "put these in order alphabetically: carrot, onion, potato, broccoli",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "Arrange alphabetically: violin, guitar, drums, piano, flute",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "easy",
+   "text": "sort alphabetically: red, blue, green, yellow, orange",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Fix every error and explain each change: 'Walking into the lab, the data from each of the experiments were clearly flawed, and neither the director nor the interns was aware of it.'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Is 'Whom shall I say is calling?' correct? Explain using clause analysis, then choose the correct pronoun in: 'Give it to who/whomever needs it,' 'She's the one who/whom I believe won,' and 'Invite who/whom you like.'",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Correct only the punctuation to Chicago style: 'The committee, which met on Monday the 3rd decided that, the budget—approximately $2 million dollars—would be cut by 10 percent; effective immediately.' Also flag any redundancy.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Rewrite in active voice without changing the meaning, and name the likely agent where it is only implied: 'Mistakes were made. The report was reviewed by legal before it was released, and concerns were raised but were dismissed.'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Choose has or have and explain why: 'The number of applicants has/have risen' and 'A number of applicants has/have withdrawn.' Then fix: 'The majority of the cake are gone, but the majority of the guests is happy.'",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Use the subjunctive where it is required and explain each change: 'If I was the CEO, I would insist that he resigns. It's essential that she is informed. I wish it was Friday.' Note any case where the indicative is also acceptable.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Fix the faulty parallelism and comma splices without losing meaning: 'Our goals are to increase revenue, reducing churn, and that customers feel valued, we also plan hiring two engineers, it's ambitious.'",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Identify and correct every error: 'Between you and I, its unclear whether the affects of the policy will effect less people then predicted, irregardless of who's data we use.'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Choose 'that' or 'which', with or without commas, and explain how the meaning changes: 'The cars ___ were recalled had faulty brakes.' 'My brother ___ lives in Ohio is a doctor.' (I have two brothers.)",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Cut this to under 20 words while keeping every fact: 'Due to the fact that the Tuesday meeting was postponed at the last minute by the manager owing to illness, all team members who prepared presentations will now give them on Thursday at the same time.'",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A stock falls 40%, then rises 50%, then falls 20%. What is the net percentage change? What single percentage rise would then return it to its original value?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A shirt costs $80 after a 20% discount, with 8% sales tax applied after the discount. What was the original price? Would the answer change if the tax were applied before the discount?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "An interest rate went from 4% to 5%. Is that a 1% increase or a 25% increase? Explain percentage points versus percent, then calculate the change from 5% to 3.5% both ways.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A solution is 30% alcohol. How many liters of pure water must be added to 12 liters of it to make it 18% alcohol? Separately, how much pure alcohol would turn the original 12 liters into a 50% solution?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "My salary was cut 15%, then raised 15%. My boss says I'm back to even. Am I? What raise would actually restore my original salary? Show the math to two decimal places.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A company's revenue grew 20%, 30%, and -10% over three years. What is its compound annual growth rate? Why is the arithmetic mean of 13.33% misleading?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "In a class, 60% of students are women. 25% of the women and 40% of the men wear glasses. What percentage of the glasses-wearers are women?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A test is 95% sensitive and 90% specific for a disease with 2% prevalence. If someone tests positive, what is the probability they actually have the disease? Explain why the answer surprises most people.",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Inflation was 3% and my nominal wage rose 5%. What is my exact real wage increase, not the approximation? Then calculate it again for 8% inflation and the same 5% raise.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A 100 kg watermelon is 99% water by weight. After drying in the sun, it is 98% water. What does it weigh now? Explain why the intuitive answer is wrong.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate 'It's raining cats and dogs, so I'll take a rain check on dinner' into natural French, Spanish, and German using equivalent idioms, not literal ones. Explain each choice.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate into Japanese for an email to a client's senior executive: 'Sorry for the delay. Could you check the attached file and let us know by Friday?' Use appropriate keigo and explain the politeness levels.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate 'You should have told me' into Spanish in both tú and usted forms. Explain how 'deberías habérmelo dicho' and 'debiste decírmelo' differ in nuance and regional usage.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate 'Ich habe es ihm nicht gesagt, weil ich dachte, er wüsste es schon' into English. Explain the Konjunktiv II here and how the meaning changes if 'weiß' is used instead.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate 'I've been living here for three years' into French, Spanish, and Italian. Explain why each language uses the present tense rather than a perfect tense, and give the alternative constructions.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate into English while preserving the honorific nuance: '선생님께서 말씀하신 대로 내일까지 제출하겠습니다.' Explain the roles of 께서, 말씀하시다, and 겠, and how to convey them in English.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate into Spanish, avoiding false-friend traps such as embarazada, actual, eventualmente, realizar, and librería: 'I'm so embarrassed—the actual figures will eventually be released, and I realize the library expects them.'",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Explain the aspect difference between 'Я написал письмо' and 'Я писал письмо' in English. Then translate 'I was writing a letter when he called, and I finished it later' into Russian.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Translate into formal German legal language, preserving the obligation structure: 'The Licensee shall not, and shall not permit any third party to, decompile or reverse engineer the Software.'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Give contextual English renderings of 'إن شاء الله' in three scenarios: a sincere hope for recovery, a polite refusal of an invitation, and confirming a scheduled meeting. Explain the pragmatic meaning of each.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Convert 65 mph to meters per second, then to a pace in minutes and seconds per kilometer. Show every conversion factor used.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A recipe needs 2 US cups of all-purpose flour, 1 cup of butter, and 3/4 cup of granulated sugar. Convert each to grams, and explain why volume-to-mass conversions differ by ingredient.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "My car gets 32 miles per US gallon. Convert that to liters per 100 km, then to miles per imperial gallon. Explain why the first conversion involves an inverse.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Convert a room measuring 12 ft 6 in by 15 ft 9 in to square meters, then work out how many 60 cm × 60 cm tiles it needs with 10% waste.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A temperature rose by 15°C. What is that rise in Fahrenheit? Then convert an absolute temperature of 15°C to Fahrenheit and Kelvin. Explain why the first two answers differ.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "A pipe delivers 3.5 cubic feet per second. Convert that to US gallons per minute and liters per hour. How long would it take to fill a 20,000-imperial-gallon pool?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Convert a tire pressure of 250 kPa to psi, bar, and atmospheres. Explain whether tire gauges show absolute or gauge pressure, and give the absolute pressure in psi.",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Express 1 kWh in joules, BTUs, and kilocalories. If a 1,800 W heater runs 3.5 hours a day at $0.17 per kWh, what does it cost over 30 days?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Convert a density of 1.2 g/cm³ to kg/m³ and to lb/ft³. Then find the weight in short tons of 2 cubic yards of that material.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Convert 5 troy ounces of gold to avoirdupois ounces and grams. If gold costs $2,400 per troy ounce, what is the price per avoirdupois pound?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort these from smallest to largest: 3/7, 0.43, 43.5%, 5/12, √0.18, 0.4285. Show the decimal value of each.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort these file names in natural order, as a person would expect rather than ASCII order: file10.txt, file2.txt, File1.txt, file1a.txt, file02.txt, file1.txt. Explain how you handle the ties.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Put these events in chronological order with dates: Magna Carta signed, Battle of Hastings, Black Death reaches England, Fall of Constantinople, Columbus reaches the Americas, Gutenberg Bible printed, Domesday Book completed.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Alphabetize these surnames using standard library filing rules: McDonald, MacArthur, de la Cruz, O'Brien, Van Buren, St. John, Macy, D'Angelo. Explain how each prefix is treated.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort these dates chronologically, reading each in its stated format: 03/04/2021 (US), 2021-03-05, 4 March 2020, 12/01/2021 (UK), March 31st 2021, 01.04.2021 (German).",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Rank these planets by surface gravity, highest first: Earth, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Mercury. Note any surprisingly close values.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort these version numbers in ascending order according to Semantic Versioning: 1.10.0, 1.2.0, 1.2.0-beta, 1.2.0-alpha.10, 1.2.0-alpha.2, 1.2.0-rc.1, 1.9.9, 2.0.0-alpha.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Order these by molar mass, lightest first, and show each value: water, methane, ammonia, carbon dioxide, oxygen gas, nitrogen gas, hydrogen chloride, ethanol.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort these Swedish words alphabetically according to Swedish rules: ära, öga, apa, åsna, zebra, ägg, ålder, oxe. Explain why the order differs from English sorting.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "hard",
+   "text": "Sort in ascending order and note any ties: -2^4, (-2)^4, 2^-4, -(2^-4), 0.0625, -16.5, 4^2, |-15|. Follow standard order of operations.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "can you fix the grammar in this so the pharmacist understands: 'my son take 2 pill of the amoxicilin each day but doctor said three times, which one right'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Proofread my tenant notice before I send it to my landlord: 'I am withhold rent because the heater dont work since 3 weeks and you was told'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "grammar check pls, this is going on my kid's allergy card for school: 'He are allergic to peanut and tree nut, do not giving him any snack with out ask'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Is this sentence grammatically correct for my will? 'I leave my house to my daughter and my son and his wife equally'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Fix the grammar in my police statement, I don't want it to sound wrong: 'The car hitted me when I was crossing, the light were green for me'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "can u correct this text to my babysitter: 'give her the inhaler if she breath fast, dont give it if she just cough'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Please clean up the grammar on this note for my elderly dad's caregiver: 'Insulin before eat, never after, and not if sugar is under 70'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Check the grammar of my response to the court summons, I'm representing myself: 'I am not guilty and I was not there that night the defendant say I was'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "rewrite this with correct grammar for the gas company: 'there smell like gas in basement since morning but alarm not beeping is it safe'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Grammar fix for my workplace injury report: 'I fall from ladder because the supervisor tell me no need harness for small job'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "What's 15% of 80 mg? My doctor said to reduce my prednisone dose by that much",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "my blood alcohol was 0.06 and the limit is 0.08, what percent under the limit am I? deciding if I'm ok to drive home",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "If a 1% hydrocortisone cream is 1 g per 100 g, how much hydrocortisone is in a 30 g tube? want to make sure I'm not overusing it on my baby",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "I need to dilute 70% isopropyl alcohol down to 40% for cleaning a wound, how much water do I add to 100ml",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "My lawyer takes 33% of the settlement. If I got $48,500, how much do I actually get?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "the bleach bottle says 6% sodium hypochlorite and I need a 0.1% solution for disinfecting, how much bleach per liter of water",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Late fee on my lease is 5% of rent per day after the 3rd, rent is $1,650. how much do I owe if I pay on the 9th?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "vet said reduce my dog's food by 20% to lose weight, he eats 2.5 cups a day. what's the new amount",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Doctor said my heart is pumping at 35% ejection fraction, and normal is around 55-70%. What percent of normal is that roughly?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Child's tylenol: if the adult max is 4000mg and my 12 year old should get about 50% of that, what's her daily max?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Translate to Spanish for my housekeeper: 'Never mix the bleach with the ammonia cleaner, the fumes are poisonous'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "how do I say 'I am allergic to penicillin' in Japanese? traveling to Tokyo next week",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Translate this medication label from German please: 'Nicht zusammen mit Alkohol einnehmen. Kann die Reaktionsfähigkeit beeinträchtigen.'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Can you translate this into Vietnamese for my grandma: 'Take one blood pressure pill in the morning only, not at night'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "My landlord sent me this in French, what does it say? 'Vous avez 30 jours pour quitter le logement à compter de la réception de cette lettre.'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "translate to Tagalog: 'Call 911 if he has chest pain or can't breathe, don't wait for me'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "What does this Chinese warning on the space heater mean? '请勿在无人看管时使用，远离易燃物品'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Translate to Arabic for my patient: 'Do not eat or drink anything after midnight before your surgery'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "I got a ticket in Italy, can you translate: 'Il pagamento entro 5 giorni riduce la sanzione del 30%. Altrimenti si procederà alla riscossione.'",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "need this in Portuguese for the construction crew: 'Hard hats and harnesses required above 6 feet, no exceptions'",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Convert 5 mL to teaspoons, the medicine cup is lost and I need to give my toddler her antibiotic",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "My baby weighs 14 lbs, what's that in kg? the ibuprofen dosing chart is in kg",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "convert 40 psi to bar, my tire gauge is metric and I'm about to drive on the highway",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "What's 165°F in Celsius? Want to make sure the chicken I'm cooking for my pregnant wife is safe",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "The speed limit sign says 100 km/h, what's that in mph? I'm driving a rental in Canada and my speedometer is only in mph",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Doctor said my son can have 0.5 mg/kg of the medicine, he's 62 pounds, how many mg is that",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "convert 250 mg/dL blood sugar to mmol/L, my new meter from the UK shows different units",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "How many ounces is 30 grams of formula powder? The scoop broke and I'm measuring by weight",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "My trailer is 3,500 kg and my truck's tow rating is 7,000 lbs, am I under the limit?",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Convert 2 grams of acetaminophen to mg, I want to know if I've gone over the daily max",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "sort these by expiration date so I know which to throw out first: EpiPen 03/2026, insulin 11/2025, nitroglycerin 08/2026, EpiPen 01/2027",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Put these in order of how soon I need to file them: tax return Apr 15, small claims appeal 30 days from Dec 20 judgment, lease renewal notice Feb 1, DMV registration Jan 31",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Rank these household chemicals from most to least dangerous to mix with bleach: vinegar, ammonia, rubbing alcohol, dish soap, water",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Sort my mom's meds by time of day she should take them: metformin with breakfast, atorvastatin at bedtime, levothyroxine 30 min before breakfast, lisinopril morning",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "can you order these from lowest to highest dose: 0.125 mg, 0.25mg, 0.0625 mg, 0.5 mg digoxin. pharmacy gave me a different one than usual",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Sort these steps for CPR in the right order: give breaths, check for response, call 911, start chest compressions, open airway",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Sort these foods by how risky they are for listeria while pregnant: deli turkey, cooked salmon, unpasteurized brie, hard cheddar, smoked lox",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "List these in order from earliest to latest deadline under my state's statute of limitations: personal injury 2 yrs, property damage 3 yrs, written contract 6 yrs, medical malpractice 1 yr",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "put these allergy reactions in order of severity so the camp counselor knows when to use the epipen: hives, lip swelling, trouble breathing, itchy mouth, vomiting",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "sensitive",
+   "text": "Sort these mushrooms I found in my yard alphabetically and mark which are toxic: Amanita phalloides, Boletus edulis, Galerina marginata, Agaricus campestris, Chlorophyllum molybdites",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me a few ideas for a fun Saturday with two kids under ten.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What's a good name for a gray tabby kitten?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me write a thank-you note to my neighbor for watering my plants.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Suggest a vegetarian dinner I can make in 30 minutes.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What are some good books similar to The Martian?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a short birthday message for my coworker Dana.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I get candle wax out of a tablecloth?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me five icebreaker questions for a team meeting.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What's the difference between a latte and a flat white?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Can you plan a three-day itinerary for Lisbon?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a funny caption for a photo of my dog in a raincoat.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I make my sourdough starter more active?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Suggest a playlist theme for a road trip.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Explain how a solar eclipse works in simple terms.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What should I bring to a potluck if I can't cook?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me come up with a name for my book club.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a polite email asking my landlord when the heater will be fixed.",
+   "level": "max",
+   "why": "careful"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What are some easy houseplants that are hard to kill?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me a quick 10-minute stretching routine for after work.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What's a good gift for someone who loves gardening?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I keep my basil plant from wilting?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a short poem about autumn leaves.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What are fun things to do on a rainy day indoors?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me write a bio for my Instagram bakery account.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Explain the offside rule in soccer.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What board games are good for a group of six adults?",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me tips for organizing a small closet.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a short toast for my sister's engagement party.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Suggest some podcasts about history.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I clean a cast iron pan?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What's an easy way to start journaling?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Come up with a theme for a kid's 7th birthday party.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What movies should I watch if I liked Inception?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me write a cover letter opening for a marketing job.",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I fold a fitted sheet?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me a simple recipe for banana bread.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What are some good questions to ask on a first date?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a product description for handmade soy candles.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How do I start learning to play the ukulele?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Suggest a weekly meal prep plan for one person.",
+   "level": "max",
+   "why": "hard"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What's a creative way to propose a team lunch?",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Explain what an index fund is in plain language.",
+   "level": "medium",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me brainstorm names for a fantasy novel's kingdom.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What should I pack for a weekend camping trip?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Write a short story opening about a lighthouse keeper.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "How can I make my morning routine more efficient?",
+   "level": "max",
+   "why": null
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Give me ideas for decorating a small balcony.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "What are some fun facts about octopuses?",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Help me reply to a friend who invited me to a party I can't attend.",
+   "level": "low",
+   "why": "easy"
+  },
+  {
+   "set": "blind",
+   "kind": "other",
+   "text": "Suggest a cozy drink to make on a cold evening.",
+   "level": "low",
+   "why": "easy"
   }
  ]
 }

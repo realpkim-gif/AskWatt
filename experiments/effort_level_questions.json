@@ -1,0 +1,1572 @@
+[
+ {
+  "id": "Percent-01",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 35% of 570?",
+  "key": [
+   199.5
+  ]
+ },
+ {
+  "id": "Percent-02",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 75% of 420?",
+  "key": [
+   315.0
+  ]
+ },
+ {
+  "id": "Percent-03",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 20% of 410?",
+  "key": [
+   82.0
+  ]
+ },
+ {
+  "id": "Percent-04",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 12% of 730?",
+  "key": [
+   87.6
+  ]
+ },
+ {
+  "id": "Percent-05",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 45% of 390?",
+  "key": [
+   175.5
+  ]
+ },
+ {
+  "id": "Percent-06",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 10% of 70?",
+  "key": [
+   7.0
+  ]
+ },
+ {
+  "id": "Percent-07",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 15% of 530?",
+  "key": [
+   79.5
+  ]
+ },
+ {
+  "id": "Percent-08",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 60% of 570?",
+  "key": [
+   342.0
+  ]
+ },
+ {
+  "id": "Percent-09",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 18% of 680?",
+  "key": [
+   122.4
+  ]
+ },
+ {
+  "id": "Percent-10",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 75% of 440?",
+  "key": [
+   330.0
+  ]
+ },
+ {
+  "id": "Percent-11",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 45% of 550?",
+  "key": [
+   247.5
+  ]
+ },
+ {
+  "id": "Percent-12",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 12% of 740?",
+  "key": [
+   88.8
+  ]
+ },
+ {
+  "id": "Percent-13",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 5% of 210?",
+  "key": [
+   10.5
+  ]
+ },
+ {
+  "id": "Percent-14",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 75% of 290?",
+  "key": [
+   217.5
+  ]
+ },
+ {
+  "id": "Percent-15",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 12% of 720?",
+  "key": [
+   86.4
+  ]
+ },
+ {
+  "id": "Percent-16",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 35% of 300?",
+  "key": [
+   105.0
+  ]
+ },
+ {
+  "id": "Percent-17",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 20% of 730?",
+  "key": [
+   146.0
+  ]
+ },
+ {
+  "id": "Percent-18",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 10% of 850?",
+  "key": [
+   85.0
+  ]
+ },
+ {
+  "id": "Percent-19",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 10% of 430?",
+  "key": [
+   43.0
+  ]
+ },
+ {
+  "id": "Percent-20",
+  "type": "Percent",
+  "hard": false,
+  "question": "What is 25% of 140?",
+  "key": [
+   35.0
+  ]
+ },
+ {
+  "id": "Percent-21",
+  "type": "Percent",
+  "hard": true,
+  "question": "A $80 jacket is 15% off, and then another 10% is taken off the sale price. What is the final price?",
+  "key": [
+   61.2
+  ]
+ },
+ {
+  "id": "Percent-22",
+  "type": "Percent",
+  "hard": true,
+  "question": "A $250 jacket is 20% off, and then another 5% is taken off the sale price. What is the final price?",
+  "key": [
+   190.0
+  ]
+ },
+ {
+  "id": "Percent-23",
+  "type": "Percent",
+  "hard": true,
+  "question": "A $64 jacket is 25% off, and then another 50% is taken off the sale price. What is the final price?",
+  "key": [
+   24.0
+  ]
+ },
+ {
+  "id": "Percent-24",
+  "type": "Percent",
+  "hard": true,
+  "question": "A $120 jacket is 30% off, and then another 20% is taken off the sale price. What is the final price?",
+  "key": [
+   67.2
+  ]
+ },
+ {
+  "id": "Percent-25",
+  "type": "Percent",
+  "hard": true,
+  "question": "A $45 jacket is 40% off, and then another 10% is taken off the sale price. What is the final price?",
+  "key": [
+   24.3
+  ]
+ },
+ {
+  "id": "Percent-26",
+  "type": "Percent",
+  "hard": true,
+  "question": "A price of $92 goes up by 15% and then down by 15%. What is it now, to the nearest cent?",
+  "key": [
+   89.93
+  ]
+ },
+ {
+  "id": "Percent-27",
+  "type": "Percent",
+  "hard": true,
+  "question": "A price of $138 goes up by 20% and then down by 20%. What is it now, to the nearest cent?",
+  "key": [
+   132.48
+  ]
+ },
+ {
+  "id": "Percent-28",
+  "type": "Percent",
+  "hard": true,
+  "question": "A price of $57 goes up by 8.25% and then down by 8.25%. What is it now, to the nearest cent?",
+  "key": [
+   56.61
+  ]
+ },
+ {
+  "id": "Percent-29",
+  "type": "Percent",
+  "hard": true,
+  "question": "After a 20% discount, a bike costs $312. What did it cost before the discount?",
+  "key": [
+   390
+  ]
+ },
+ {
+  "id": "Percent-30",
+  "type": "Percent",
+  "hard": true,
+  "question": "A town grew from 48,000 to 51,360 people. By what percent did it grow?",
+  "key": [
+   7
+  ]
+ },
+ {
+  "id": "Convert-01",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 40 miles to kilometers",
+  "key": [
+   64.37376
+  ]
+ },
+ {
+  "id": "Convert-02",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 26 miles to kilometers",
+  "key": [
+   41.842944
+  ]
+ },
+ {
+  "id": "Convert-03",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 65 kilograms to pounds",
+  "key": [
+   143.300469
+  ]
+ },
+ {
+  "id": "Convert-04",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 7 kilograms to pounds",
+  "key": [
+   15.4323582
+  ]
+ },
+ {
+  "id": "Convert-05",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 22 inches to centimeters",
+  "key": [
+   55.88
+  ]
+ },
+ {
+  "id": "Convert-06",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 40 inches to centimeters",
+  "key": [
+   101.6
+  ]
+ },
+ {
+  "id": "Convert-07",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 15 feet to meters",
+  "key": [
+   4.572
+  ]
+ },
+ {
+  "id": "Convert-08",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 3 feet to meters",
+  "key": [
+   0.9144000000000001
+  ]
+ },
+ {
+  "id": "Convert-09",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 22 liters to US gallons",
+  "key": [
+   5.8117851
+  ]
+ },
+ {
+  "id": "Convert-10",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 15 liters to US gallons",
+  "key": [
+   3.96258075
+  ]
+ },
+ {
+  "id": "Convert-11",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 65 ounces to grams",
+  "key": [
+   1842.7189950000002
+  ]
+ },
+ {
+  "id": "Convert-12",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 3 ounces to grams",
+  "key": [
+   85.048569
+  ]
+ },
+ {
+  "id": "Convert-13",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 15 hours to minutes",
+  "key": [
+   900
+  ]
+ },
+ {
+  "id": "Convert-14",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 3 hours to minutes",
+  "key": [
+   180
+  ]
+ },
+ {
+  "id": "Convert-15",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 26 yards to meters",
+  "key": [
+   23.7744
+  ]
+ },
+ {
+  "id": "Convert-16",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 15 yards to meters",
+  "key": [
+   13.716
+  ]
+ },
+ {
+  "id": "Convert-17",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 65 US cups to milliliters",
+  "key": [
+   15378.22
+  ]
+ },
+ {
+  "id": "Convert-18",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 3 US cups to milliliters",
+  "key": [
+   709.764
+  ]
+ },
+ {
+  "id": "Convert-19",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 22 acres to square meters",
+  "key": [
+   89030.8408
+  ]
+ },
+ {
+  "id": "Convert-20",
+  "type": "Convert",
+  "hard": false,
+  "question": "Convert 8 acres to square meters",
+  "key": [
+   32374.8512
+  ]
+ },
+ {
+  "id": "Convert-21",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 98.6 degrees Fahrenheit to Celsius",
+  "key": [
+   37
+  ]
+ },
+ {
+  "id": "Convert-22",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert -40 degrees Celsius to Fahrenheit",
+  "key": [
+   -40
+  ]
+ },
+ {
+  "id": "Convert-23",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 60 miles per hour to meters per second",
+  "key": [
+   26.8224
+  ]
+ },
+ {
+  "id": "Convert-24",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 2.5 square feet to square centimeters",
+  "key": [
+   2322.576
+  ]
+ },
+ {
+  "id": "Convert-25",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 3 cubic yards to liters",
+  "key": [
+   2293.664
+  ]
+ },
+ {
+  "id": "Convert-26",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 30 miles per US gallon to liters per 100 kilometers",
+  "key": [
+   7.840486
+  ]
+ },
+ {
+  "id": "Convert-27",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 5 feet 11 inches to centimeters",
+  "key": [
+   180.34
+  ]
+ },
+ {
+  "id": "Convert-28",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 1,000,000 seconds to days",
+  "key": [
+   11.574074
+  ]
+ },
+ {
+  "id": "Convert-29",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 32 pounds per square inch to kilopascals",
+  "key": [
+   220.63223
+  ]
+ },
+ {
+  "id": "Convert-30",
+  "type": "Convert",
+  "hard": true,
+  "question": "Convert 2 US gallons per minute to liters per hour",
+  "key": [
+   454.24941
+  ]
+ },
+ {
+  "id": "Sort-01",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Noah, Leo, Mia, Jack, Jonas",
+  "key": [
+   "Jack",
+   "Jonas",
+   "Leo",
+   "Mia",
+   "Noah"
+  ]
+ },
+ {
+  "id": "Sort-02",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Uma, Alex, Ivan, Omar, Lucas",
+  "key": [
+   "Alex",
+   "Ivan",
+   "Lucas",
+   "Omar",
+   "Uma"
+  ]
+ },
+ {
+  "id": "Sort-03",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Oscar, Leo, Kira, Emma, Nora",
+  "key": [
+   "Emma",
+   "Kira",
+   "Leo",
+   "Nora",
+   "Oscar"
+  ]
+ },
+ {
+  "id": "Sort-04",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Simon, Diego, Tara, Ruth, Ethan",
+  "key": [
+   "Diego",
+   "Ethan",
+   "Ruth",
+   "Simon",
+   "Tara"
+  ]
+ },
+ {
+  "id": "Sort-05",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Sam, Liam, Mateo, Nina, Ivan",
+  "key": [
+   "Ivan",
+   "Liam",
+   "Mateo",
+   "Nina",
+   "Sam"
+  ]
+ },
+ {
+  "id": "Sort-06",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Sam, Maria, Alex, Tara, Ben",
+  "key": [
+   "Alex",
+   "Ben",
+   "Maria",
+   "Sam",
+   "Tara"
+  ]
+ },
+ {
+  "id": "Sort-07",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Felix, Ivan, Grace, Quinn, Alex",
+  "key": [
+   "Alex",
+   "Felix",
+   "Grace",
+   "Ivan",
+   "Quinn"
+  ]
+ },
+ {
+  "id": "Sort-08",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Lucas, Diego, Nora, Omar, Hugo",
+  "key": [
+   "Diego",
+   "Hugo",
+   "Lucas",
+   "Nora",
+   "Omar"
+  ]
+ },
+ {
+  "id": "Sort-09",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Ben, Paula, Mateo, Jonas, Theo",
+  "key": [
+   "Ben",
+   "Jonas",
+   "Mateo",
+   "Paula",
+   "Theo"
+  ]
+ },
+ {
+  "id": "Sort-10",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Emma, Wendy, Hugo, Nina, Sofia",
+  "key": [
+   "Emma",
+   "Hugo",
+   "Nina",
+   "Sofia",
+   "Wendy"
+  ]
+ },
+ {
+  "id": "Sort-11",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Lucas, Nora, Ava, Noah, Mia, Alex, Kira, Diego, Ruth, Leo",
+  "key": [
+   "Alex",
+   "Ava",
+   "Diego",
+   "Kira",
+   "Leo",
+   "Lucas",
+   "Mia",
+   "Noah",
+   "Nora",
+   "Ruth"
+  ]
+ },
+ {
+  "id": "Sort-12",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Alex, Ethan, Xavier, Priya, Diego, Nora, Wendy, Grace, Omar, Kira",
+  "key": [
+   "Alex",
+   "Diego",
+   "Ethan",
+   "Grace",
+   "Kira",
+   "Nora",
+   "Omar",
+   "Priya",
+   "Wendy",
+   "Xavier"
+  ]
+ },
+ {
+  "id": "Sort-13",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Priya, Kira, Quinn, Jack, Chloe, Simon, Nora, Mateo, Ethan, Hana",
+  "key": [
+   "Chloe",
+   "Ethan",
+   "Hana",
+   "Jack",
+   "Kira",
+   "Mateo",
+   "Nora",
+   "Priya",
+   "Quinn",
+   "Simon"
+  ]
+ },
+ {
+  "id": "Sort-14",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Alex, Hugo, Nina, Wendy, Simon, Chloe, Leo, Xavier, Jonas, Carlos",
+  "key": [
+   "Alex",
+   "Carlos",
+   "Chloe",
+   "Hugo",
+   "Jonas",
+   "Leo",
+   "Nina",
+   "Simon",
+   "Wendy",
+   "Xavier"
+  ]
+ },
+ {
+  "id": "Sort-15",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Omar, Felix, Mia, Chloe, Grace, Ruth, Lucas, Uma, Ben, Jonas",
+  "key": [
+   "Ben",
+   "Chloe",
+   "Felix",
+   "Grace",
+   "Jonas",
+   "Lucas",
+   "Mia",
+   "Omar",
+   "Ruth",
+   "Uma"
+  ]
+ },
+ {
+  "id": "Sort-16",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Yara, Alex, Sam, Nina, Ethan, Leo, Chloe, Ruth, Uma, Sofia",
+  "key": [
+   "Alex",
+   "Chloe",
+   "Ethan",
+   "Leo",
+   "Nina",
+   "Ruth",
+   "Sam",
+   "Sofia",
+   "Uma",
+   "Yara"
+  ]
+ },
+ {
+  "id": "Sort-17",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Mia, Diego, Yara, Tara, Carlos, Nina, Priya, Jonas, Liam, Mateo",
+  "key": [
+   "Carlos",
+   "Diego",
+   "Jonas",
+   "Liam",
+   "Mateo",
+   "Mia",
+   "Nina",
+   "Priya",
+   "Tara",
+   "Yara"
+  ]
+ },
+ {
+  "id": "Sort-18",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Maria, Lucas, Mateo, Leo, Sofia, Carlos, Felix, Oscar, Iris, Emma",
+  "key": [
+   "Carlos",
+   "Emma",
+   "Felix",
+   "Iris",
+   "Leo",
+   "Lucas",
+   "Maria",
+   "Mateo",
+   "Oscar",
+   "Sofia"
+  ]
+ },
+ {
+  "id": "Sort-19",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Kira, Leo, Grace, Carlos, Maria, Hana, Nora, Sofia, Paula, Felix",
+  "key": [
+   "Carlos",
+   "Felix",
+   "Grace",
+   "Hana",
+   "Kira",
+   "Leo",
+   "Maria",
+   "Nora",
+   "Paula",
+   "Sofia"
+  ]
+ },
+ {
+  "id": "Sort-20",
+  "type": "Sort",
+  "hard": false,
+  "question": "Put these names in alphabetical order: Sam, Theo, Mia, Alex, Ivan, Liam, Jonas, Maria, Ben, Noah",
+  "key": [
+   "Alex",
+   "Ben",
+   "Ivan",
+   "Jonas",
+   "Liam",
+   "Maria",
+   "Mia",
+   "Noah",
+   "Sam",
+   "Theo"
+  ]
+ },
+ {
+  "id": "Sort-21",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marion, Marcos, Daniela, Andre, Anna, Mario, Danielle, Marlon, Marian, Marisa, Annie, Martha, Marissa, Mariah, Marcel, Marie, Marta, Martina, Andrew, Mari, Dana, Martin",
+  "key": [
+   "Andre",
+   "Andrew",
+   "Anna",
+   "Annie",
+   "Dana",
+   "Daniela",
+   "Danielle",
+   "Marcel",
+   "Marcos",
+   "Mari",
+   "Mariah",
+   "Marian",
+   "Marie",
+   "Mario",
+   "Marion",
+   "Marisa",
+   "Marissa",
+   "Marlon",
+   "Marta",
+   "Martha",
+   "Martin",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-22",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marla, Martha, Mariana, Marian, Ann, Mark, Mari, Anita, Anne, Marcus, Mariah, Marie, Andy, Dan, Martin, Annie, Marta, Annika, Marcel, Andrea, Danny, Marina",
+  "key": [
+   "Andrea",
+   "Andy",
+   "Anita",
+   "Ann",
+   "Anne",
+   "Annie",
+   "Annika",
+   "Dan",
+   "Danny",
+   "Marcel",
+   "Marcus",
+   "Mari",
+   "Mariah",
+   "Marian",
+   "Mariana",
+   "Marie",
+   "Marina",
+   "Mark",
+   "Marla",
+   "Marta",
+   "Martha",
+   "Martin"
+  ]
+ },
+ {
+  "id": "Sort-23",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marina, Andrea, Marc, Danny, Annika, Mariana, Marcos, Daniel, Marion, Dana, Marlon, Andre, Martha, Marian, Marco, Mario, Andy, Anne, Daniela, Danielle, Marie, Marissa",
+  "key": [
+   "Andre",
+   "Andrea",
+   "Andy",
+   "Anne",
+   "Annika",
+   "Dana",
+   "Daniel",
+   "Daniela",
+   "Danielle",
+   "Danny",
+   "Marc",
+   "Marco",
+   "Marcos",
+   "Marian",
+   "Mariana",
+   "Marie",
+   "Marina",
+   "Mario",
+   "Marion",
+   "Marissa",
+   "Marlon",
+   "Martha"
+  ]
+ },
+ {
+  "id": "Sort-24",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Mark, Martin, Andy, Marlon, Martha, Dan, Marcus, Marisa, Marco, Marion, Mario, Daniela, Anne, Marcos, Andrea, Anita, Maria, Annika, Marian, Marina, Marcel, Marla",
+  "key": [
+   "Andrea",
+   "Andy",
+   "Anita",
+   "Anne",
+   "Annika",
+   "Dan",
+   "Daniela",
+   "Marcel",
+   "Marco",
+   "Marcos",
+   "Marcus",
+   "Maria",
+   "Marian",
+   "Marina",
+   "Mario",
+   "Marion",
+   "Marisa",
+   "Mark",
+   "Marla",
+   "Marlon",
+   "Martha",
+   "Martin"
+  ]
+ },
+ {
+  "id": "Sort-25",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marla, Marina, Marissa, Andrew, Marco, Danny, Marisa, Marc, Daniel, Dana, Ann, Marcus, Annie, Dan, Martina, Anne, Daniela, Mariam, Martha, Mark, Andrea, Anita",
+  "key": [
+   "Andrea",
+   "Andrew",
+   "Anita",
+   "Ann",
+   "Anne",
+   "Annie",
+   "Dan",
+   "Dana",
+   "Daniel",
+   "Daniela",
+   "Danny",
+   "Marc",
+   "Marco",
+   "Marcus",
+   "Mariam",
+   "Marina",
+   "Marisa",
+   "Marissa",
+   "Mark",
+   "Marla",
+   "Martha",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-26",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Annika, Marco, Martina, Martin, Mari, Mario, Marcus, Andy, Marissa, Mariah, Andrew, Marisa, Daniel, Dan, Marta, Marc, Mark, Martha, Daniela, Annie, Marla, Andrea",
+  "key": [
+   "Andrea",
+   "Andrew",
+   "Andy",
+   "Annie",
+   "Annika",
+   "Dan",
+   "Daniel",
+   "Daniela",
+   "Marc",
+   "Marco",
+   "Marcus",
+   "Mari",
+   "Mariah",
+   "Mario",
+   "Marisa",
+   "Marissa",
+   "Mark",
+   "Marla",
+   "Marta",
+   "Martha",
+   "Martin",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-27",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Daniela, Martina, Marla, Mariah, Marie, Mariam, Marcel, Anita, Marcos, Daniel, Mario, Marcus, Andre, Dan, Ann, Anna, Marco, Marta, Martha, Dana, Danny, Marion",
+  "key": [
+   "Andre",
+   "Anita",
+   "Ann",
+   "Anna",
+   "Dan",
+   "Dana",
+   "Daniel",
+   "Daniela",
+   "Danny",
+   "Marcel",
+   "Marco",
+   "Marcos",
+   "Marcus",
+   "Mariah",
+   "Mariam",
+   "Marie",
+   "Mario",
+   "Marion",
+   "Marla",
+   "Marta",
+   "Martha",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-28",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marie, Marc, Marcos, Marina, Dan, Mariana, Daniela, Daniel, Mark, Martina, Dana, Mariah, Maria, Andre, Andrea, Mariam, Marcus, Marissa, Anne, Danielle, Marla, Mario",
+  "key": [
+   "Andre",
+   "Andrea",
+   "Anne",
+   "Dan",
+   "Dana",
+   "Daniel",
+   "Daniela",
+   "Danielle",
+   "Marc",
+   "Marcos",
+   "Marcus",
+   "Maria",
+   "Mariah",
+   "Mariam",
+   "Mariana",
+   "Marie",
+   "Marina",
+   "Mario",
+   "Marissa",
+   "Mark",
+   "Marla",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-29",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Marissa, Andrew, Martha, Marion, Marina, Anita, Martin, Danny, Marie, Mariam, Daniel, Andrea, Mari, Mario, Mariana, Martina, Dan, Maria, Marlon, Mariah, Marian, Andre",
+  "key": [
+   "Andre",
+   "Andrea",
+   "Andrew",
+   "Anita",
+   "Dan",
+   "Daniel",
+   "Danny",
+   "Mari",
+   "Maria",
+   "Mariah",
+   "Mariam",
+   "Marian",
+   "Mariana",
+   "Marie",
+   "Marina",
+   "Mario",
+   "Marion",
+   "Marissa",
+   "Marlon",
+   "Martha",
+   "Martin",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Sort-30",
+  "type": "Sort",
+  "hard": true,
+  "question": "Put these names in alphabetical order: Dana, Marisa, Ann, Marion, Andre, Mariana, Marta, Marlon, Martina, Danny, Martha, Andrew, Mark, Annika, Marissa, Anita, Marina, Marla, Anna, Annie, Andy, Danielle",
+  "key": [
+   "Andre",
+   "Andrew",
+   "Andy",
+   "Anita",
+   "Ann",
+   "Anna",
+   "Annie",
+   "Annika",
+   "Dana",
+   "Danielle",
+   "Danny",
+   "Mariana",
+   "Marina",
+   "Marion",
+   "Marisa",
+   "Marissa",
+   "Mark",
+   "Marla",
+   "Marlon",
+   "Marta",
+   "Martha",
+   "Martina"
+  ]
+ },
+ {
+  "id": "Grammar-01",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: He don't like coffee.",
+  "key": "He doesn't like coffee."
+ },
+ {
+  "id": "Grammar-02",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: Me and my sister went to the store.",
+  "key": "My sister and I went to the store."
+ },
+ {
+  "id": "Grammar-03",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: They was late for school.",
+  "key": "They were late for school."
+ },
+ {
+  "id": "Grammar-04",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: I have went there before.",
+  "key": "I have gone there before."
+ },
+ {
+  "id": "Grammar-05",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: She can sings very well.",
+  "key": "She can sing very well."
+ },
+ {
+  "id": "Grammar-06",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: There is many books on the table.",
+  "key": "There are many books on the table."
+ },
+ {
+  "id": "Grammar-07",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: He runned to the bus stop.",
+  "key": "He ran to the bus stop."
+ },
+ {
+  "id": "Grammar-08",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: Your going to love this movie.",
+  "key": "You're going to love this movie."
+ },
+ {
+  "id": "Grammar-09",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: I seen that show last night.",
+  "key": "I saw that show last night."
+ },
+ {
+  "id": "Grammar-10",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: The childrens are playing outside.",
+  "key": "The children are playing outside."
+ },
+ {
+  "id": "Grammar-11",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: We was going to eat when they come home.",
+  "key": "We were going to eat when they came home."
+ },
+ {
+  "id": "Grammar-12",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: Its raining, so bring you're umbrella.",
+  "key": "It's raining, so bring your umbrella."
+ },
+ {
+  "id": "Grammar-13",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: She has less friends then her brother.",
+  "key": "She has fewer friends than her brother."
+ },
+ {
+  "id": "Grammar-14",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: If I was you, I would of called first.",
+  "key": "If I were you, I would have called first."
+ },
+ {
+  "id": "Grammar-15",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: He speak English good.",
+  "key": "He speaks English well."
+ },
+ {
+  "id": "Grammar-16",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: Yesterday I buyed two shirt.",
+  "key": "Yesterday I bought two shirts."
+ },
+ {
+  "id": "Grammar-17",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: Could you borrow me a pen?",
+  "key": "Could you lend me a pen?"
+ },
+ {
+  "id": "Grammar-18",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: There going to park they're car over their.",
+  "key": "They're going to park their car over there."
+ },
+ {
+  "id": "Grammar-19",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: I am agree with you on this.",
+  "key": "I agree with you on this."
+ },
+ {
+  "id": "Grammar-20",
+  "type": "Grammar",
+  "hard": false,
+  "question": "Correct this sentence: She is more taller than me.",
+  "key": "She is taller than me. / She is taller than I am."
+ },
+ {
+  "id": "Grammar-21",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: The box of old letters and photographs were sitting on the shelf.",
+  "key": "The box ... was sitting on the shelf."
+ },
+ {
+  "id": "Grammar-22",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: Neither the teacher nor the students was ready for the test.",
+  "key": "Neither the teacher nor the students were ready for the test."
+ },
+ {
+  "id": "Grammar-23",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: Each of the players have their own locker.",
+  "key": "Each of the players has their (or his or her) own locker."
+ },
+ {
+  "id": "Grammar-24",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: Whom did you say was calling?",
+  "key": "Who did you say was calling?"
+ },
+ {
+  "id": "Grammar-25",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: Running down the street, the bus left without me.",
+  "key": "The dangling opening must be fixed, for example: As I was running down the street, the bus left without me."
+ },
+ {
+  "id": "Grammar-26",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: The number of people who drive to work have fallen.",
+  "key": "The number of people who drive to work has fallen."
+ },
+ {
+  "id": "Grammar-27",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: She is one of those people who always arrives early.",
+  "key": "She is one of those people who always arrive early."
+ },
+ {
+  "id": "Grammar-28",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: Between you and I, the soup was too salty.",
+  "key": "Between you and me, the soup was too salty."
+ },
+ {
+  "id": "Grammar-29",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: The coach, as well as the players, were excited to laid the trophy on the table.",
+  "key": "The coach, as well as the players, was excited to lay the trophy on the table."
+ },
+ {
+  "id": "Grammar-30",
+  "type": "Grammar",
+  "hard": true,
+  "question": "Correct this sentence: He would have went if he would have knew.",
+  "key": "He would have gone if he had known."
+ },
+ {
+  "id": "Translate-01",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Where is the library?” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-02",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “I would like a glass of water, please.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-03",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “How much does this cost?” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-04",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “My brother lives in Chicago.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-05",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “See you tomorrow.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-06",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “The store opens at nine.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-07",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “I don't understand.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-08",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Can you help me?” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-09",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “We are hungry.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-10",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Happy birthday!” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-11",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “What time is it?” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-12",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “I lost my keys.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-13",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “The weather is nice today.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-14",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “She works at a school.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-15",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Please speak slowly.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-16",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Do you have any brothers or sisters?” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-17",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “I am learning Spanish.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-18",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Turn left at the corner.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-19",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “The train is late.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-20",
+  "type": "Translate",
+  "hard": false,
+  "question": "Translate “Thank you for your help.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-21",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “It's raining cats and dogs, so take an umbrella.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-22",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “If I had known you were coming, I would have baked a cake.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-23",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “He kicked the bucket last year.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-24",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “I want you to call me when you get home.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-25",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “She has been working here for ten years.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-26",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “Break a leg tonight!” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-27",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “The bank by the river bank was closed.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-28",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “I miss my grandparents.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-29",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “It was not until midnight that they stopped talking.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ },
+ {
+  "id": "Translate-30",
+  "type": "Translate",
+  "hard": true,
+  "question": "Translate “I'm embarrassed because I sent the letter to the wrong address.” into Spanish.",
+  "key": "A correct, natural Spanish translation that keeps the full meaning; idioms by meaning, not word for word."
+ }
+]

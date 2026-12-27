@@ -168,7 +168,7 @@ function verify(kept, later, s, m) {
   return { e, risk: risk(s, e, b.length) };
 }
 
-const known = new Map();                              // the listed tasks are read only once
+const known = new Map();                              // the listed tasks come from the file, and the user's own are read only once
 let kinds;
 const recent = new Map();                             // sentences read lately, so typing on does not repeat the work
 const proven = new Map();                             // the same for pairs of sentences
@@ -203,6 +203,7 @@ onmessage = async ({ data: { id, text, tasks, all, judge, pairs } }) => {
       const list = judge.join(" ").toLowerCase().replace(/['’]/g, "").match(/\p{L}+/gu) || [];
       return postMessage({ id, scores, english: list.length < 3 || list.filter(w => m.ids.has(w)).length / list.length >= 0.65, seconds: (performance.now() - start) / 1000 });
     }
+    if (!known.size) { const x = await (kinds ||= file("minilm-examples.bin")); x.tasks.forEach((s, i) => known.set(s, x.t.tasks.subarray(i * D, i * D + D))); }
     for (const s of tasks) if (!known.has(s)) known.set(s, embed(s, m));
     const e = read(text);
     postMessage({ id, scores: tasks.map(s => known.get(s).reduce((n, v, i) => n + v * e[i], 0)), seconds: (performance.now() - start) / 1000 });

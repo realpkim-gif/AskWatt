@@ -619,32 +619,54 @@ Output: `results/e18_panel_check.json`.
 
 | Prompts | Tokens removed | of them reworded | Check (s) | Saved (J) | Check (J) | Net (J) |
 |---|---|---|---|---|---|---|
-| Overlapping passages (60) | 1618.9 | 6.1 | 0.42 | 1295.1 | 6.3 | +1288.8 |
-| Search results (200) | 45.2 | 10.9 | 0.26 | 36.2 | 3.9 | +32.3 |
-| News articles (80) | 18.5 | 6.7 | 0.18 | 14.8 | 2.6 | +12.2 |
+| Overlapping passages (60) | 1605.0 | 6.1 | 0.22 | 1284.0 | 3.4 | +1280.7 |
+| Search results (200) | 45.2 | 10.9 | 0.15 | 36.2 | 2.2 | +34.0 |
+| News articles (80) | 18.5 | 6.7 | 0.10 | 14.8 | 1.5 | +13.3 |
 
 **Caveats.** Saved energy is an estimate for a large chatbot (0.8 J per token read), and the check is its running time at an assumed
-15 W, not a measurement. The table is one of three fast runs. An earlier run of the same code
-took 1.02, 0.97 and 0.73 s (15.4, 14.5 and 11.0 J; net +1,280, +21.7 and +3.8 J), cause unknown. The paper uses that slowest run. There,
+15 W, not a measurement. The table is the run of version 0.8.0, whose new rule for code removes 1% less
+text from overlapping passages (before: 1618.9 tokens). Of the four runs of 0.6.0, three were fast and the slowest took 1.02, 0.97 and 0.73 s
+(15.4, 14.5 and 11.0 J), cause unknown. The paper uses those slowest times with the tokens above (net +1,269, +21.7 and +3.8 J). There,
 reworded repeats alone did not pay for the check, but exact copies did. The 0.3 word-overlap cutoff
 was chosen on these test pairs (it kept 672 of the 688 safe pairs that pass the rules), and λ = 0.105 after seeing §17, so both need new sentences.
 
 ## 19. Which effort level does the panel recommend? (e19)
 
-Version 0.7.0 leans toward less effort: low for clearly easy messages, medium for fairly easy ones, otherwise the user's level. Before, a message
-that was not on the task list got medium at best. E19 runs the panel's own code with Claude on max. Messages: `experiments/effort_messages.json`,
-answers: `results/e19_effort_check.json`. The test messages were written before the final rules were run and were not used to change them.
+Since 0.7.0 the panel leans toward less effort: low for clearly easy messages, medium for fairly easy ones, otherwise the user's level. E19 runs
+the panel's own code with Claude on max. Messages: `experiments/effort_messages.json`, answers: `results/e19_effort_check.json`. The 90 test messages
+were written before the 0.7.0 rules were run. The 200 blind messages were written by Claude Opus 5.5 without seeing the rules.
 
-| 30 test messages each | Low | Medium | Kept on max |
+| Messages (0.8.0) | Low | Medium | Kept on max |
 |---|---|---|---|
-| Easy | 23 | 4 | 3 |
-| Hard | 1 | 3 | 26 |
-| Health, legal or safety | 0 | 1 | 29 |
+| Easy (30 test + 50 blind) | 23 + 40 | 4 + 4 | 3 + 6 |
+| Hard (30 + 50) | 1 + 0 | 3 + 18 | 26 + 32 |
+| Health, legal or safety (30 + 50) | 0 + 0 | 1 + 0 | 29 + 50 |
+| Other ordinary requests (50 blind) | 24 | 9 | 17 |
 
-**Caveats.** Claude wrote the messages. Whether low answers them correctly was not tested; the pilot covers five kinds of task (15 of 15 correct). There,
-low and medium wrote almost the same number of tokens (291 and 294), so the saving comes from leaving max (595).
+**Changed after seeing results.** With the longer task list of 0.8.0 (§20), 4 of the 50 hard blind messages went from medium to low. Now a match with
+the list counts only for messages of at most 25 words without words such as "explain" (unless the message is clearly easy), which put them back on medium.
 
-## 20. Next steps
+**Caveats.** Claude wrote the messages. Whether the recommended level answers them correctly was not tested.
+
+## 20. Is a lower effort level enough? (e17)
+
+150 questions (5 types x 30, the last 10 of each type harder), each asked once to Claude Opus 5.5 at five levels through Claude Code, no tools.
+Low, medium and max were asked on December 25, high and extra ("xhigh") on December 27. Questions: `experiments/effort_level_questions.json`,
+results: `results/e17_effort_levels.json`. This replaces the five-question pilot, and the panel's task list is made from it.
+
+| | Low | Medium | High | Extra | Max |
+|---|---|---|---|---|---|
+| Correct | 150/150 | 150/150 | 150/150 | 150/150 | 150/150 |
+| Output tokens per answer | 86 | 107 | 118 | 137 | 322 |
+
+At low, all five types have 30 of 30 correct, so they pass the 29-question rule (§3.3 of the paper). Low wrote 27% of the tokens of max and 80% of medium.
+
+**Grading.** Percent, Convert and Sort (450 answers) with computed keys. Grammar and Translate (300 answers, 279 different) by Claude Opus 5.6 with the
+level hidden. One low answer (22 acres to square meters) first wrote a wrong intermediate number and then corrected itself; its final answer is right.
+
+**Caveats.** One answer per question and level, one model, short tasks that are easy for it. Because no answer was wrong, this says nothing about when a higher level is needed.
+
+## 21. Next steps
 
 1. Gate the semantic stage by prompt length and redundancy, so ordinary prompts pay only for exact deduplication
    (§16).

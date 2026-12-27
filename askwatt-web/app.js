@@ -238,7 +238,8 @@ async function advice(text, from) {
   if (CAREFUL.test(q)) return { careful: true };
   if (HARD.test(q)) return { hard: true };
   if (FILES.test(q) || LINK.chat !== "new" && POINTS.test(q)) return null;
-  const sure = await judge(text), m = sure ? await match(text, from) : null;
+  const sure = await judge(text), plain = sure === 2 || !MAYBE.test(q) && q.split(/\s+/).length <= 25;      // the list has only short questions, so a long one is not like them
+  const m = sure && plain ? await match(text, from) : null;
   return m || (sure ? { easy: sure === 2 ? "low" : "medium" } : null);
 }
 // The level a message starts from: max with "Start at max", otherwise the user's own level, also after AskWatt lowered it for an easier message.
@@ -309,7 +310,7 @@ function look4() {                                   // a moment after the user 
 const watt = e => e.read * 0.8 / 3600 + e.wrote * 0.0006 - e.own * 15 / 3600;                        // watt-hours
 function fewer(type, from, level) {                  // tokens not written, from the tests of this type of task
   const mean = l => { const n = AskWattTasks.filter(t => t.type === type && t.levels[l]).map(t => t.levels[l].tokens); return n.length ? n.reduce((a, b) => a + b) / n.length : NaN; };
-  return Math.max(0, Math.round(mean(from === "high" || from === "extra" ? "max" : from) - mean(level))) || 0;
+  return Math.max(0, Math.round(mean(from) - mean(level))) || 0;
 }
 function savings() {
   const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);

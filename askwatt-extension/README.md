@@ -52,7 +52,9 @@ savings. **Deleted text** at the bottom shows the last five deletions.
   formula. On the E04 test pairs 98.8% of the suggestions were safe (573 of 580), but only 10 of them were natural rewordings,
   and 7 of those were safe. So you decide. Texts over 1,000 sentences are checked only for exact copies.
 - The download is about 70 MB because the two small AI models are inside. The first check of a message takes a second or two.
-- Savings are estimates from published numbers and our small pilot, not measurements.
+- Savings are estimates from published numbers and our test of 150 questions, not measurements.
+- Code, links, quotations and numbered steps are skipped. Code pasted without ``` marks is recognized by its symbols and keywords,
+  so an unusual line could be missed. Look before you delete.
 - A long text may become an attachment in Claude, as with a normal paste.
 - It does not work in the Claude desktop or phone apps. If Claude changes its website, the panel may need an update.
 - AskWatt is a student project and is not made or approved by Anthropic.

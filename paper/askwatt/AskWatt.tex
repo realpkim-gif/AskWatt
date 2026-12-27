@@ -72,7 +72,7 @@ About half of U.S. adults now use AI chatbots \cite{pew}, and some of the electr
 
 This project taught us that using AI responsibly includes using only as much of it as a task needs, and that a ``green'' tool has to be measured before anyone can call it green.
 
-\textbf{What this could save.} One wasted answer is tiny. Millions of them, every day, are not. By 2030, U.S. data centers could need 649 \emph{billion} kilowatt-hours a year \cite{doe}. If using AI with less waste cut just \textbf{one percent} of that, it would free about 6.5 billion kilowatt-hours every year, enough to power more than \textbf{600,000 American homes} \cite{eia}. Nobody would have to give up AI.
+\textbf{What this could save.} One wasted answer is tiny. Millions of them, every day, are not. By 2030, U.S. data centers could need 649 \emph{billion} kilowatt-hours a year \cite{doe}. If using AI with less waste cut just \textbf{one percent} of that, it would free about 6.5 billion kilowatt-hours a year, enough to power more than \textbf{600,000 American homes} \cite{eia}. Nobody has to give up AI.
 
 \section{2. The Objective}
 
@@ -81,7 +81,7 @@ This project taught us that using AI responsibly includes using only as much of 
 \textbf{Where the waste is.} Much of the waste that a person can prevent comes from three places.
 \begin{itemize}
 \item \textbf{Overthinking.} Reasoning models ``think'' in extra tokens before they answer. A study of 14 models found about 544 thinking tokens per question, while concise models needed about 38 \cite{dauner}. That may not change the answer to a spelling question, but \textbf{most of the energy goes into writing tokens}, and one model used 23 times as much energy per answer on problems with reasoning on as on chats with it off \cite{joules}.
-\item \textbf{User error on the effort level.} The person chooses how hard the AI works, and the setting stays for the next message. Someone who picks max for one hard problem and forgets to lower it wastes energy on every easy question after that. In our test, max used almost four times as many tokens as low, and both were always correct.
+\item \textbf{User error on the effort level.} The person chooses how hard the AI works, and the setting stays on. On math problems, high effort made one model use \textbf{8 to 13 times as much energy} as low effort \cite{luo}. That can pay off on a hard problem, but forgetting to lower it wastes energy on every easy question after. In our test, max used almost four times as many tokens as low, and both were always correct.
 \item \textbf{Repetitive prompts.} People paste the same text twice, and AI tools that search documents add long passages that repeat one another, which makes the answer more expensive \cite{recomp}. We found exact copies in 51\% of the search results we tested.
 \end{itemize}
 
@@ -125,7 +125,7 @@ AskWatt opens next to the chat. Every message goes through four steps (Figure~\r
 \item \textbf{Send.} The user puts the message in the chat, presses Send and sees the savings.
 \end{enumerate}
 
-\textbf{An example.} Someone asks ``What is 20\% of 150?'' while Claude is still set to max effort, and pastes an article in which one paragraph appears twice. In step 2, AskWatt finds and removes the second copy. In step 3, it sees that low effort passed our tests for this type of question, so it suggests low instead of max. Sections 3.2 and 3.4 explain every check in the figure: what it asks, the math behind it and how we built it.
+\textbf{An example.} Someone asks ``What is 20\% of 150?'' while Claude is still set to max effort, and pastes an article in which one paragraph appears twice. In step 2, AskWatt finds and removes the second copy. In step 3, it sees that low effort passed our tests for this type of question, so it suggests low instead of max. Sections 3.2 and 3.4 explain every check.
 
 \textbf{The shared task list.} A volunteer chooses an everyday task with an answer that can be checked, runs it at several effort levels, and records the tokens and whether each answer was correct. Levels that fail stay on the list too. Nobody has to share their own prompts, and anyone can send us a new test through our public project page.
 
@@ -186,13 +186,14 @@ Pasted emails and collected passages often repeat sentences. Removing a repeat s
 
 \textbf{2c. Do they share many words?} Let $A$ and $B$ be the sets of words in two sentences. Their \emph{Jaccard similarity} is the share of words that they have in common:
 \[ J(A,B)=\frac{|A\cap B|}{|A\cup B|}. \]
-Only pairs with $J\ge 0.3$ continue. ``Take 10 mg of the medicine every day'' and the same sentence with 20 mg share 7 of 9 different words, so $J=7/9\approx 0.78$. \emph{How we built it:} simple rules, not AI, then stop every pair whose numbers, names, units or words like ``not'' are different. Here 10 and 20 differ, so both stay.
+Only pairs with $J\ge 0.3$ continue. ``Take 10 mg of the medicine every day'' and the same sentence with 20 mg share 7 of 9 words, so $J=7/9\approx 0.78$. \emph{How we built it:} simple rules, not AI, then stop pairs whose numbers, names, units or words like ``not'' differ, like 10 and 20.
 
-\textbf{2d. Is the meaning close?} MiniLM \cite{minilm} is a small, free \emph{transformer}, the type of AI model behind chatbots. It turns each sentence into a vector, a list of 384 numbers that represents its meaning (an \emph{embedding}). The angle $\theta$ between two such vectors $\mathbf{u}$ and $\mathbf{v}$ shows how close their meanings are:
+\textbf{2d. Is the meaning close?} MiniLM \cite{minilm} is a small, free \emph{transformer}, the type of AI model behind chatbots. It turns each sentence into a vector, a list of 384 numbers that represents its meaning (an \emph{embedding}). The angle $\theta$ between two vectors $\mathbf{u}$ and $\mathbf{v}$ shows how close they are:
 \[ s=\cos\theta=\frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}. \]
 This \emph{cosine similarity} is near 1 for similar meanings and near 0 for unrelated ones. \emph{How we built it:} every vector is scaled to length 1, so $s$ is simply $\mathbf{u}\cdot\mathbf{v}$. Each sentence is compared with its \emph{nearest neighbor}, the most similar earlier sentence that passed 2c. It needs $s\ge 0.63$.
 
-\textbf{2e. Is everything already said?} Similar is not the same as equal, so a second transformer \cite{nli} performs \emph{natural language inference}. It reads both sentences and scores three options: entailment (the kept sentence already says everything in the other one), contradiction and neutral. The \emph{softmax} function turns the scores $\mathbf{z}$ into probabilities that add up to 1, and we use $e=\operatorname{softmax}(\mathbf{z})_{\text{entailment}}$.
+\textbf{2e. Is everything already said?} Similar is not the same as equal, so a second transformer \cite{nli} performs \emph{natural language inference}. It encodes both sentences together as one vector $\mathbf{h}$ of 768 numbers. A final layer turns $\mathbf{h}$ into a \emph{score vector} with one score each for contradiction, entailment (the kept sentence already says everything in the other one) and neutral. The \emph{softmax} function turns them into probabilities that add up to 1, and we use entailment:
+\[ \mathbf{z}=(z_{\text{con}},\,z_{\text{ent}},\,z_{\text{neu}}),\qquad e=\operatorname{softmax}(\mathbf{z})_{\text{ent}}=\frac{\exp(z_{\text{ent}})}{\exp(z_{\text{con}})+\exp(z_{\text{ent}})+\exp(z_{\text{neu}})}. \]
 
 \textbf{2f. Is it safe to delete?} \emph{Logistic regression}, the only model that we trained ourselves, combines the results into the estimated probability $p$ that a deletion would lose information:
 \[ p=\sigma\!\left(3.841-2.680\,s-3.961\,e-0.248\,\ell\right),\qquad \ell=\frac{n-24.4}{15.8}. \]
@@ -221,7 +222,7 @@ Table 1: Cosine similarity cannot tell the pairs apart, but entailment and the r
 
 \textbf{How safe is it?} We measured \emph{precision}, the share of deletions that were safe, on 1,773 sentence pairs that were not used for training. Most were made by changing real sentences, and Claude labeled the rest. Cosine similarity alone reached only 657 of 1,137, or 57.8\%. Our first full check, with the larger sentence model MPNet, reached 565 of 572. The smaller version in the side panel reached \textbf{573 of 580}. Both are 98.8\%. The \emph{Clopper--Pearson} method gives a lower limit $q$ for the true precision with 95\% confidence:
 \[ \sum_{k=573}^{580}\binom{580}{k}q^{k}(1-q)^{580-k}=0.05\quad\Longrightarrow\quad q\approx 0.977. \]
-Naturally reworded repeats were rare in this test: only 10 of the 580, and 7 of them were safe. This is why the user, not AskWatt, decides about reworded sentences. Patrick also checked 154 removals from the first version by hand without seeing the program's answer. He marked 150 as safe, 1 as unsafe and 3 as unsure.
+Naturally reworded repeats were rare in this test: only 10 of the 580, and 7 of them were safe. So the user, not AskWatt, decides about those. Patrick also hand-checked 154 removals from the first version without seeing the program's answer: 150 were safe, 1 unsafe and 3 unsure.
 
 \begin{figure}[H]
 \centering
@@ -275,7 +276,7 @@ By this estimate, all three types save energy. Most of it comes from exact copie
 
 \textbf{Does the answer stay good?} We compared answers before and after removing repeats on seven sets of prompts with Claude Opus 5.5. Quality held on six of them. On overlapping passages the score fell by 6.6\%, and it fell by the same amount when only exact copies were removed. In the largest drop the needed sentence was still there, so repetition may help.
 
-\subsection{3.4 Overthink less: how it works}
+\subsection{3.4 Overthink less: how AskWatt spots an easy question}
 
 If a message is long, AskWatt checks only the \emph{question}, because a pasted article would hide it.
 
@@ -283,15 +284,15 @@ If a message is long, AskWatt checks only the \emph{question}, because a pasted 
 
 \textbf{3b. Does it look easy?} MiniLM compares each sentence with 102 examples, 52 easy and 50 hard. Let $E$ and $H$ be its highest cosine similarity (check 2d) with an easy and a hard example. The sentence looks easy if $E\ge H-0.05$, so close calls pass. Every sentence must pass, since one hard sentence makes the whole message hard. \emph{How we built it:} the vectors of the 102 examples are computed in advance, so only the new message has to be read.
 
-\textbf{3c. How low can it go?} First, AskWatt looks for the most similar question on the shared list. ``Convert 5 miles to kilometers'' and ``Convert 3 miles to kilometers'' score 0.86, and a match needs at least 0.55. It then suggests the lowest level at which every test of that type was correct. MiniLM recognizes the topic of a question but not its difficulty, so a match counts only if the message is also short and plain. Without a match, AskWatt suggests low for a short, plain message that is clearly easy ($E\ge 0.2$ and $E\ge H+0.05$), such as ``What's your name?'', and medium for other messages that pass 3b. An easy message never raises the level. We chose the limits in 3b and 3c by hand.
+\textbf{3c. How low can it go?} First, AskWatt looks for the most similar question on the shared list. ``Convert 5 miles to kilometers'' and ``Convert 3 miles to kilometers'' score 0.86, and a match needs at least 0.55. It then suggests the lowest level at which every test of that type was correct. MiniLM sees the topic of a question, not its difficulty, so the message must also be short and plain. Without a match, AskWatt suggests low for a short, plain message that is clearly easy ($E\ge 0.2$ and $E\ge H+0.05$), such as ``What's your name?'', and medium for other messages that pass 3b. An easy message never raises the level. We set these limits by hand.
 
 \textbf{Testing the recommendations.} A rule based only on words lowered the level for 10 of 20 hard messages, so we added check 3b. On 160 other messages, AskWatt lowered 75 of 80 easy ones (67 of them to low) and 26 of 80 hard ones (1 to low, the rest to medium, Claude's default). It treats questions about health, law and safety like any others: it lowered 58 of 80, 16 of them to low, so people should double-check those answers. Claude wrote all these messages, and we changed some rules after seeing results, so real messages may be harder.
 
-\subsection{3.5 Overthink less: the evidence}
+\subsection{3.5 Overthink less: the evidence (750 answers, zero mistakes)}
 
 We wanted to see whether the effort level matters for everyday tasks. With Claude's help we made 150 questions of five types: correct a sentence, find a percentage, translate into Spanish, convert a unit and sort names. In each type, 10 of the 30 were harder. Claude Opus 5.5 answered every question once at low, medium (its default \cite{effort}), high, extra and max.
 
-\textbf{All 750 answers were correct}, but the higher levels wrote more (Figure~\ref{fig:pilot}). Low used only 27\% of the tokens of max and 20\% fewer than medium. Max wrote the most in every type, from 2.4 times as many tokens as low for grammar to 4.7 times for sorting. For 450 answers we computed the correct result ourselves. Claude graded the grammar and translations without seeing the level. These tasks are easy, so low may not be enough for harder work.
+\textbf{All 750 answers were correct}, but the higher levels wrote more (Figure~\ref{fig:pilot}). Low used only 27\% of the tokens of max and 20\% fewer than medium. Max wrote the most in every type, from 2.4 times as many tokens as low for grammar to 4.7 times for sorting. For 450 answers we computed the correct result ourselves. Claude graded the grammar and translations without seeing the level.
 
 \begin{figure}[!t]
 \centering
@@ -322,13 +323,15 @@ We wanted to see whether the effort level matters for everyday tasks. With Claud
 \caption{Average tokens that Claude wrote per answer. Top: each type of task (30 answers per bar; numbers for low and max). Bottom: all types together.}\label{fig:pilot}
 \end{figure}
 
-\subsection{3.6 When can a lower level be trusted?}
+\subsection{3.6 Overthink less: when to trust a lower level}
 
-A user who starts low may get a wrong answer and have to ask again, and then both answers use tokens. Let $T'$ be the tokens at the lower level, $T$ the tokens at the original level, and $p$ the chance that the lower-level answer is correct. If the user notices a wrong answer and asks again, the expected number of tokens is $T'+(1-p)\,T$. This is less than $T$ when
+\textbf{From this evidence, why not always use low effort?} Low made no mistakes, but our tasks were easy. On hard contest math, another AI model was right 81\% of the time at medium effort and only 38\% at low \cite{luo}. So low has to earn our trust for each type of task.
+
+\textbf{Does starting low save tokens?} A user who starts low may get a wrong answer and have to ask again, and then both answers use tokens. Let $T'$ be the tokens at the lower level, $T$ the tokens at the original level, and $p$ the chance that the lower-level answer is correct. If the user notices a wrong answer and asks again, the expected number of tokens is $T'+(1-p)\,T$. This is less than $T$ when
 \[ p>\frac{T'}{T}. \]
 From max to low, $86/322\approx 0.27$, so low must be correct only about a quarter of the time.
 
-A wrong answer that nobody notices is worse than a few extra tokens, so we want a level to be correct at least 90\% of the time before we call it trusted. A level that is right only 90\% of the time gets $n$ different questions all correct with a chance of $0.9^n$, which should be below 5\%:
+\textbf{Is saving tokens enough? No.} The user might not notice a wrong answer, and that is worse than wasting a few tokens. So we set a much higher bar: a level should be correct at least 90\% of the time before we call it trusted. A level that is right only 90\% of the time gets $n$ different questions all correct with a chance of $0.9^n$, which should be below 5\%:
 \[ 0.9^n<0.05 \quad\Longrightarrow\quad n\ge 29. \]
 A level therefore passes after at least 29 different questions, including harder ones, are all answered correctly. All five types on our list now pass at low effort, with 30 of 30 each.
 
@@ -399,7 +402,7 @@ AskWatt is a working application that anyone can try today. It is a free extensi
 
 \subsection{3.8 Estimating the savings}
 
-We cannot measure an AI company's servers, so for effort we use a published estimate of 0.3 Wh for an answer of 500 tokens \cite{epoch}, or 0.0006 Wh per token written. Max wrote about 236 more tokens per answer than low, or about 0.14 Wh. If one million people used max for 10 such questions every day, that would be about \textbf{520~MWh a year, as much as almost 50 American homes use} \cite{eia}. For reading, Section 3.3 suggests a net saving of about 1,270~J, or 0.35~Wh, for each long overlapping prompt. One million such prompts a day would save about \textbf{130~MWh a year, as much as about 12 homes use}. A hundred million a day would save enough for about 1,200 homes.
+We cannot measure an AI company's servers, so for effort we use a published estimate of 0.3 Wh for an answer of 500 tokens \cite{epoch}, or 0.0006 Wh per token written. Max wrote about 236 more tokens per answer than low, or about 0.14 Wh. If one million people used max for 10 such questions every day, that would be about \textbf{520~MWh a year, as much as almost 50 American homes use} \cite{eia}. For reading, each long overlapping prompt saves about 1,270~J, or 0.35~Wh (Section 3.3). One million such prompts a day would save about \textbf{130~MWh a year, as much as about 12 homes use}. A hundred million a day would save enough for about 1,200 homes.
 
 \section{4. Safety}
 
@@ -450,7 +453,7 @@ Browser extensions & Claude Cost Optimiser and Model Router suggest or set a lev
 \item \textbf{Our safety rules.} The first ones rejected 36\% of the safe removals. Now it is 18\%.
 \end{itemize}
 
-\textbf{What we both learned.} Theory and real life are different. A traditional method can look best on paper but be too complex for a real application. Our simplest check, exact copies, did nearly all the work on overlapping passages (29.4 of 29.5\%). Sometimes the hardest problems have the most basic solutions.
+\textbf{What we both learned.} Theory and real life are different. A traditional method can look best on paper but be too complex in practice. On overlapping passages, our simplest check, exact copies, did nearly all the work (29.4 of 29.5\%). Sometimes the hardest problems have the most basic solutions.
 
 \textbf{Checking AI output.} We computed 450 of the effort answers ourselves, and Patrick checked removals by hand (Section 3.3). In an audit of 150 AI-written practice sentences, 10--12\% of the ones labeled ``safe'' had changed the meaning, so people must check AI's work.
 
@@ -477,8 +480,9 @@ With three more weeks, here is what we would do.
 \bibitem{pew} Pew Research Center. \emph{Americans and AI 2026} (2026). \url{https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/}
 \bibitem{doe} Smith et al., Lawrence Berkeley National Laboratory. \emph{U.S. Data Center Energy Usage Report: 2025 Update} (2026). \url{https://doi.org/10.71468/P1RP4F}
 \bibitem{eia} U.S. Energy Information Administration. \emph{Electricity use in homes}. \url{https://www.eia.gov/energyexplained/use-of-energy/electricity-use-in-homes.php}
-\bibitem{dauner} Dauner and Socher. \emph{Energy costs of AI} (2025). \url{https://doi.org/10.3389/fcomm.2025.1572947}
+\bibitem{dauner} Dauner and Socher. \emph{Energy costs of AI} (2025). \href{https://doi.org/10.3389/fcomm.2025.1572947}{doi.org/10.3389/fcomm.2025.1572947}
 \bibitem{joules} Chung et al. \emph{Where Do the Joules Go?} (2026). \url{https://arxiv.org/abs/2601.22076}
+\bibitem{luo} Luo et al. \emph{Where Does the Energy Go?} (2026). \url{https://arxiv.org/abs/2609.29707}
 \bibitem{recomp} Xu, Shi and Choi. \emph{RECOMP} (2023). \url{https://arxiv.org/abs/2310.04408}
 \bibitem{minilm} \emph{all-MiniLM-L6-v2}. \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}
 \bibitem{nli} \emph{NLI model}. \url{https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768}

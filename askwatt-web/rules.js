@@ -1,6 +1,6 @@
 // Safety rules for reworded repeats, from ecoprompt/vetoes.py: the later sentence may go only if it adds no number, unit,
 // name, code word or limit, and both or neither are negative. The one-word rule at the end is new here.
-// The rules find conflicts, not proof, so the user still decides.
+// The rules find conflicts, not proof, so AskWattVerify below also asks the meaning model.
 const AskWattRules = (() => {
   const set = s => new Set(s.split(/\s+/)), all = (s, re) => [...s.matchAll(re)].map(m => m[0]);
   const UNITS = set(`mg g kg lb lbs oz ml l km m cm mm mi ft in s ms sec secs second seconds min mins minute minutes h hr hrs hour hours day days
@@ -46,3 +46,23 @@ const AskWattRules = (() => {
   return (first, later) => !swapped(first, later) && !adds(numbers(later), numbers(first)) && !adds(units(later), units(first)) && negative(later) === negative(first) &&
     !adds(limits(later), limits(first)) && !adds(names(later, first), names(first).concat(all(first, TOKENS).map(bare))) && !adds(codes(later), codes(first));
 })();
+// EcoPrompt's full check. A later sentence is a candidate when it shares enough words with an earlier one (Jaccard similarity of at least 0.3)
+// and no rule objects. Only candidates and their partners are read by a model, which saves most of the work. Then the candidate is compared with
+// its closest partner that stays, and may go if the cosine similarity is at least 0.63 and the meaning model and risk formula in match.js agree.
+// ask sends a question to match.js. Returns [{later, first, s, risk}]; later and first are positions in the list.
+async function AskWattVerify(texts, ask) {
+  const words = texts.map(t => new Set(t.toLowerCase().match(/[\p{L}\p{N}]+/gu))), out = [], gone = new Set();
+  const overlap = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n / (a.size + b.size - n); };
+  const near = texts.map((t, i) => words.slice(0, i).flatMap((w, j) => overlap(words[i], w) >= 0.3 && AskWattRules(texts[j], t) ? [j] : []));
+  const read = [...new Set(near.flatMap((l, i) => l.length ? [i, ...l] : []))].sort((a, b) => a - b), at = new Map(read.map((t, k) => [t, k]));
+  if (!read.length) return out;
+  const s = (await ask({ all: read.map(i => texts[i]) }))?.scores;
+  for (const i of s ? read : []) {
+    const cos = j => s[at.get(i)][at.get(j)], first = near[i].filter(j => !gone.has(j)).reduce((b, j) => b < 0 || cos(j) > cos(b) ? j : b, -1);
+    if (first < 0 || cos(first) < 0.63) continue;
+    const got = await ask({ pairs: [[texts[first], texts[i], cos(first)]] });
+    if (!got) return out;
+    if (got.safe[0]) { out.push({ later: i, first, s: cos(first), risk: got.risk[0] }); gone.add(i); }
+  }
+  return out;
+}

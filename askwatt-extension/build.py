@@ -11,7 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 WEB, OUT = HERE.parent / "askwatt-web", HERE / "build"
 OUT.mkdir(exist_ok=True)
-for f in ("style.css", "app.js", "import.js", "repeats.js", "rules.js", "tasks.js", "match.js", "minilm-words.json", "minilm-layers.json", "minilm-examples.json", "effort-examples.json"):
+for f in OUT.iterdir():                              # nothing old may end up in the zip
+    f.unlink()
+for f in ("style.css", "app.js", "import.js", "repeats.js", "rules.js", "tasks.js", "match.js", "minilm-words.bin", "minilm-layers.bin", "minilm-examples.bin", "nli-words.bin", "nli-layers.bin", "effort-examples.json"):
     shutil.copy(WEB / f, OUT)
 for f in ("manifest.json", "background.js", "content.js", "link.js", "panel.css", "icon16.png", "icon48.png", "icon128.png", "THIRD-PARTY.txt"):
     shutil.copy(HERE / f, OUT)

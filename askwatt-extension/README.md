@@ -19,14 +19,14 @@ School or work computers may not allow Developer mode.
 1. Press **AskWatt** by Claude's message box. The panel opens beside that chat.
 2. Write or paste your message in the panel. If you already typed it in Claude's box, press **Get my text**.
 3. Press **Reduce**, click a repeat and press **Delete it**. It is gone at once, and **Undo** puts it back. **Done** closes the
-   suggestions without sending anything. A dashed box only means about the same, so read it first.
+   suggestions without sending anything. A dashed box says the same in other words. It passed our full check, but read it first.
    The panel always shows Claude's effort level. If Claude is on High, Extra or Max and a similar task passed at a lower
    level, press **Use low effort** to change it in Claude. For other messages it compares each
    sentence with example sentences and recommends medium effort only when all of them look easy. If it is unsure, it
    recommends keeping your level. The level stays until you press **Back to max** (or whichever level you had), and the
    panel tells you when a later message looks harder. On Medium there is no button, because low saved almost nothing more
    in our tests.
-4. Press **Put in chat**. AskWatt checks the effort level once more, and if another level is better it asks you first. Then
+4. Press **Put in chat**. AskWatt looks for repeats (press the button again to skip this) and checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
 
 **Automatic max:** the first time you open the panel, AskWatt asks whether it may set Claude to Max by itself. If you agree,
@@ -50,9 +50,10 @@ savings. **Deleted text** at the bottom shows the last five deletions.
 - The [shared task list](../askwatt-web/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
   converting units and sorting), with one test each. To add a test, open an
   [issue](https://github.com/realpkim-gif/EcoPrompt/issues) with the task, the level, the tokens and whether it was right.
-- Reworded repeats are found by MiniLM plus the rules in `rules.js`, without the entailment model. On the E04 test pairs 92%
-  of the suggestions were safe (668 of 725). The cutoffs were chosen by hand. Texts over 200 sentences are checked only for
-  exact copies.
+- Reworded repeats go through EcoPrompt's full check: word overlap, rules, cosine similarity, an entailment model and a risk
+  formula. On the E04 test pairs 98.8% of the suggestions were safe (573 of 580), but only 10 of them were natural rewordings,
+  and 7 of those were safe. So you decide. Texts over 1,000 sentences are checked only for exact copies.
+- The download is about 70 MB because the two small AI models are inside. The first check of a message takes a second or two.
 - Savings are estimates from published numbers and our small pilot, not measurements.
 - A long text may become an attachment in Claude, as with a normal paste.
 - It does not work in the Claude desktop or phone apps. If Claude changes its website, the panel may need an update.
@@ -65,5 +66,5 @@ python askwatt-web/make_model.py
 python askwatt-extension/build.py
 ```
 
-This makes the `askwatt-extension/build` folder and `askwatt-panel.zip`. The model inside is described in
+This makes the `askwatt-extension/build` folder and `askwatt-panel.zip`. The models inside are described in
 [THIRD-PARTY.txt](THIRD-PARTY.txt).

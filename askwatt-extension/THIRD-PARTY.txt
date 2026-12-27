@@ -1,9 +1,14 @@
-AskWatt includes one model made by others:
+AskWatt includes two models made by others:
 
 all-MiniLM-L6-v2, by the sentence-transformers authors
 https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 License: Apache License 2.0 (below)
-Changes: we stored its numbers in a smaller format (minilm-layers.json and minilm-words.json).
+Changes: we stored its numbers in a smaller format (minilm-layers.bin and minilm-words.bin).
+
+nli-MiniLM2-L6-H768, by the Sentence Transformers cross-encoder authors
+https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768
+License: Apache License 2.0 (below)
+Changes: we stored its numbers in a smaller format (nli-layers.bin and nli-words.bin) and kept room for only 256 tokens.
 
 ------------------------------------------------------------------------------
 

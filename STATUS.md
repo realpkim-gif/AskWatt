@@ -60,7 +60,8 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   and 1 of 30 health, legal or safety ones (to medium). Patrick confirmed that it works on claude.ai (Dec 27). RESULTS §19.
   0.8.0 has a task list of 150 questions tested at all five levels (all 750 answers correct, low wrote 27% of the tokens of max; RESULTS §20),
   uses real numbers for High and Extra, and no longer offers code that was pasted without ``` marks (before, Reduce offered such lines and
-  Automatic could delete a few). It lowered 71 of 80 easy, 22 of 80 hard (1 to low) and 1 of 80 sensitive messages. Not yet tested on claude.ai.
+  Automatic could delete a few). It lowered 71 of 80 easy, 22 of 80 hard (1 to low) and 1 of 80 sensitive messages.
+  Patrick confirmed that 0.8.0 works on claude.ai (Dec 27).
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:

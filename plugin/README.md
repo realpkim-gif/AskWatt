@@ -8,8 +8,8 @@ Real output on a held-out MS MARCO search result
 ([input](../docs/showcase/sample_search_results.txt)):
 
 ```
-$ ecoprompt compress sample_search_results.txt -o sample_search_results.eco.txt --mode super --show
-[ecoprompt] 1158 -> 851 tokens (-26.51%), 8 exact + 5 verified deletions
+$ askwatt compress sample_search_results.txt -o sample_search_results.eco.txt --mode super --show
+[askwatt] 1158 -> 851 tokens (-26.51%), 8 exact + 5 verified deletions
   - DELETED: The GDP per capita in The United States is $52,800 while in Canada it is $43,100.
     KEPT:    The GDP per capita in Canada is $43,100 while in The United States it is $52,800.
     cos=0.982 entail=0.891 risk=0.0943
@@ -24,7 +24,7 @@ You need [uv](https://docs.astral.sh/uv/) (`pip install uv`) and Python 3.10+. T
 
 ```
 /plugin marketplace add realpkim-gif/AskWatt
-/plugin install ecoprompt@ecoprompt
+/plugin install askwatt@askwatt
 ```
 
 The first run downloads two small local models, about 0.5 GB:
@@ -38,21 +38,21 @@ runs on the CPU.
 
 | You type / Claude does | What happens |
 |---|---|
-| `/ecoprompt <file> [eco\|super]` | Compresses the file to `<file>.eco.<ext>`. It shows tokens saved and every deleted sentence next to the kept sentence that covers it. |
-| `/ecoprompt <pasted text>` | Same, for pasted text. |
-| `/ecoprompt-review <file> [eco\|super]` | Lists the repeats and asks which ones to delete. Only the ones you pick are removed. |
-| `/ecoprompt-gain` | Shows tokens, dollars and estimated energy saved on this machine. |
+| `/askwatt <file> [eco\|super]` | Compresses the file to `<file>.eco.<ext>`. It shows tokens saved and every deleted sentence next to the kept sentence that covers it. |
+| `/askwatt <pasted text>` | Same, for pasted text. |
+| `/askwatt-review <file> [eco\|super]` | Lists the repeats and asks which ones to delete. Only the ones you pick are removed. |
+| `/askwatt-gain` | Shows tokens, dollars and estimated energy saved on this machine. |
 | automatic (skill) | Claude compresses long, repetitive context (search results, RAG chunks, several articles, logs) before using it. It skips code and short inputs. |
 
 The same engine works without Claude Code:
 
 ```bash
-pip install "ecoprompt @ git+https://github.com/realpkim-gif/AskWatt"
-ecoprompt compress retrieved_chunks.txt -o retrieved_chunks.eco.txt --rag --show
+pip install "askwatt @ git+https://github.com/realpkim-gif/AskWatt"
+askwatt compress retrieved_chunks.txt -o retrieved_chunks.eco.txt --rag --show
 ```
 
 ```python
-from ecoprompt.api import compress_text
+from askwatt.api import compress_text
 r = compress_text(retrieved_chunks, is_rag=True)          # eco mode (default)
 r["text"], r["tokens_saved"], r["semantic_deletions"]
 ```
@@ -80,7 +80,7 @@ A sentence is deleted only if all four checks pass against a sentence that is ke
    data.
 
 On held-out test data, 98.8% of deletions were safe, with a one-sided 95% lower bound of 97.7%. Answer quality
-was retained (see [RESULTS.md](../RESULTS.md)).
+was retained (see [the results](../results/README.md)).
 
 ## What to expect: an honest note on savings
 

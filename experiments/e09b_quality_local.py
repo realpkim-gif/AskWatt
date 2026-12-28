@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e07_quality import bootstrap_ratio, score  # noqa: E402
 from e12_claude_quality import INSTR, rougeL  # noqa: E402
-from ecoprompt.config import DATA_CACHE, QA_LLM_NAME  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.config import DATA_CACHE, QA_LLM_NAME  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
 
 log = get_logger("e09b_quality_local")
 D = DATA_CACHE / "derived" / "redundant"

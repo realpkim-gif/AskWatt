@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "ecoprompt": {
-      "command": "uvx",
-      "args": ["--from", "ecoprompt[mcp] @ git+https://github.com/realpkim-gif/EcoPrompt", "ecoprompt-mcp"]
-    }
-  }
-}

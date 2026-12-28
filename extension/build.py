@@ -1,7 +1,7 @@
-"""Build the AskWatt side panel, and the zip that people download, from the shared page files in askwatt-web.
+"""Build the AskWatt side panel, and the zip that people download, from the shared page files in extension/panel.
 
-Run from the repository root after askwatt-web/make_model.py: python askwatt-extension/build.py
-Load askwatt-extension/build in the browser to try it (see README.md). askwatt-panel.zip holds the same files.
+Run from the repository root after extension/panel/make_model.py: python extension/build.py
+Load extension/build in the browser to try it (see README.md). askwatt-panel.zip holds the same files.
 """
 import re
 import shutil
@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-WEB, OUT = HERE.parent / "askwatt-web", HERE / "build"
+WEB, OUT = HERE / "panel", HERE / "build"
 OUT.mkdir(exist_ok=True)
 for f in OUT.iterdir():                              # nothing old may end up in the zip
     f.unlink()

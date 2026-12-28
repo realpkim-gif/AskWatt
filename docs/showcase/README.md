@@ -28,19 +28,19 @@ Input: [`sample_search_results.txt`](sample_search_results.txt). Output:
 ## 3. Human labelling tool (for the paper's safety claim)
 
 Blind: the existing label is not shown. Keys: S = safe, U = unsafe. Progress autosaves. The real page, which
-includes the private items, is built locally with `python tools/label_tool.py build`. This demo has 20 public
+includes the private items, is built locally with `python experiments/label_tool.py build`. This demo has 20 public
 items: [`label_demo.html`](label_demo.html).
 
 ![label tool](img/label_tool.png)
 
 ## 4. Energy
 
-The measured and projected energy figures are in [`figures/`](../../figures) (`fig_energy_*.png`) and explained in
-[RESULTS.md](../../RESULTS.md) §13.
+The measured and projected energy figures are in [`results/figures/`](../../results/figures) (`fig_energy_*.png`) and explained in
+[the results](../../results/README.md) §13.
 
 ## Regenerate
 
 ```bash
-python tools/make_showcase.py          # before/after pages + screenshots (headless Edge on Windows)
-python tools/label_tool.py build --demo
+python experiments/make_showcase.py          # before/after pages + screenshots (headless Edge on Windows)
+python experiments/label_tool.py build --demo
 ```

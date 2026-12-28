@@ -1,6 +1,6 @@
 """Public, stable entry point: compress a prompt with the frozen, calibrated EcoPrompt rule.
 
-    from ecoprompt.api import compress_text
+    from askwatt.api import compress_text
     r = compress_text(open("notes.txt").read())
     print(r["text"], r["tokens_saved"])
 

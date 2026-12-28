@@ -23,9 +23,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e07_quality import INSTR, bootstrap_ratio, score  # noqa: E402
-from ecoprompt.config import DATA, DATA_CACHE  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
-from ecoprompt.tokens import count_tokens  # noqa: E402
+from askwatt.config import DATA, DATA_CACHE  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt.tokens import count_tokens  # noqa: E402
 
 log = get_logger("e12_claude_quality")
 MODEL = "claude-opus-5-5"

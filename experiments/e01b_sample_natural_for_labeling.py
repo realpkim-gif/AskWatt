@@ -15,8 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt import vetoes  # noqa: E402
-from ecoprompt.config import DATA_CACHE  # noqa: E402
+from askwatt import vetoes  # noqa: E402
+from askwatt.config import DATA_CACHE  # noqa: E402
 
 D = DATA_CACHE / "derived"
 OUT = D / "natural_to_label.csv"

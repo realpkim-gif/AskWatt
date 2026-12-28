@@ -47,7 +47,7 @@ savings. **Deleted text** at the bottom shows the last five deletions.
   you press the button. It raises it to Max by itself only if you agreed. Claude's terms limit automated use and do not mention
   a tool like this, so turn automatic max off if you want AskWatt to change the level only when you press a button.
 - It loads nothing from the internet and sends nothing to us. See the [privacy policy](PRIVACY.md).
-- The [shared task list](../askwatt-web/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
+- The [shared task list](panel/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
   converting units and sorting), with 30 questions each. To add a test, open an
   [issue](https://github.com/realpkim-gif/AskWatt/issues) with the task, the level, the tokens and whether it was right.
 - Reworded repeats go through EcoPrompt's full check: word overlap, rules, cosine similarity, an entailment model and a risk
@@ -64,9 +64,9 @@ savings. **Deleted text** at the bottom shows the last five deletions.
 ## Build it yourself
 
 ```
-python askwatt-web/make_model.py
-python askwatt-extension/build.py
+python extension/panel/make_model.py
+python extension/build.py
 ```
 
-This makes the `askwatt-extension/build` folder and `askwatt-panel.zip`. The models inside are described in
+This makes the `extension/build` folder and `askwatt-panel.zip`. The models inside are described in
 [THIRD-PARTY.txt](THIRD-PARTY.txt).

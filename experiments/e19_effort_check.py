@@ -1,7 +1,7 @@
 """E19 - What effort level does the panel recommend for easy, hard and sensitive messages, when Claude is on max?
 
-Runs the panel's own code (askwatt-web/app.js, match.js, tasks.js) on experiments/effort_messages.json in a real browser.
-Run after askwatt-web/make_model.py: python experiments/e19_effort_check.py
+Runs the panel's own code (extension/panel/app.js, match.js, tasks.js) on experiments/effort_messages.json in a real browser.
+Run after extension/panel/make_model.py: python experiments/e19_effort_check.py
 Writes results/e19_effort_check.json with every answer.
 """
 import json

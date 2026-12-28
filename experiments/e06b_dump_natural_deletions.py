@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import DATA_CACHE  # noqa: E402
+from askwatt.config import DATA_CACHE  # noqa: E402
 
 D = DATA_CACHE / "derived"
 

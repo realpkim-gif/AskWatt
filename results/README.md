@@ -1,8 +1,8 @@
 # EcoPrompt — experimental results (E00–E19)
 
 All numbers below come from the scripts in `experiments/`. They are regenerated into
-[results/tables.md](results/tables.md) and [figures/](figures/), and each one is backed by a JSON file in
-[results/](results/) and a log in [logs/](logs/). Hardware: RTX 4060 Laptop (8 GB), i9-14900HX, 32 GB RAM,
+[tables.md](tables.md) and [figures/](figures/), and each one is backed by a JSON file in
+this folder and a log in `logs/` (not on GitHub). Hardware: RTX 4060 Laptop (8 GB), i9-14900HX, 32 GB RAM,
 PyTorch 2.11 + CUDA 12.8. Seed 42 throughout.
 
 > **Label provenance (read first).** Pair labels are either (a) *by construction* for synthetic variants or
@@ -572,7 +572,7 @@ EcoPrompt's own time per prompt: 75 ms with NLI vs 56 ms without (median). See
 - It is **not** the greenest option. **Exact deduplication alone saves the most energy on every workload** (26% vs
   17–18% overall) because it uses no neural model, and it deletes nothing unsafe.
 - So the NLI model stays in EcoPrompt's default mode, whose purpose is safe *token and cost* savings. The no-NLI
-  variant is kept as a documented ablation (`Policy(kind="learned_noent")`, `artifacts/risk_model_noent.json`),
+  variant is kept as a documented ablation (`Policy(kind="learned_noent")`, `results/models/risk_model_noent.json`),
   not as a user-facing mode. For pure energy saving, the right "eco" setting is the existing `--mode exact`.
 - **Why EcoPrompt costs energy here:** the answering model is small (3B) and runs on the same laptop GPU, so
   EcoPrompt's two transformers are expensive *relative* to it. With a large datacenter model, each input token

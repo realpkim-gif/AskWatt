@@ -22,10 +22,10 @@ import pynvml
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import ARTIFACTS, DATA_CACHE, QA_LLM_NAME, SEED  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA_CACHE, QA_LLM_NAME, SEED  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
 
 log = get_logger("e10_energy")
 D = DATA_CACHE / "derived" / "redundant"

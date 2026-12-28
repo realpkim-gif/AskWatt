@@ -26,8 +26,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import FIGURES, RESULTS  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt.config import FIGURES, RESULTS  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
 
 log = get_logger("e13_energy_projection")
 E_PROMPT_WH = 0.24
@@ -172,7 +172,7 @@ def main():
     asset = {"wh_per_1k_input_tokens": wh_per_1k,
              "source": (f"measured lower bound: Qwen2.5-3B on {S['gpu']} (E10, NVML), "
                         f"{S['llm_fit_linear_J_per_token']:.3f} J per input token; larger models use more")}
-    (Path(__file__).resolve().parent.parent / "ecoprompt" / "assets" / "energy.json").write_text(json.dumps(asset, indent=2))
+    (Path(__file__).resolve().parent.parent / "askwatt" / "assets" / "energy.json").write_text(json.dumps(asset, indent=2))
     save_json({"assumptions": {"E_prompt_Wh": E_PROMPT_WH, "alphas": ALPHAS, "prompts_per_day": PROMPTS_PER_DAY,
                                "ecoprompt_overhead_Wh_per_prompt_measured": o_wh, "token_reduction_source": red_src},
                "scenarios": rows, "plugin_energy_asset": asset}, "e13_energy_projection.json")

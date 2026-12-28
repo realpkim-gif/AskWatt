@@ -1,6 +1,6 @@
 ---
-name: ecoprompt
-description: Compress long natural-language context (documents, retrieved search/RAG passages, multi-source news, logs, transcripts, meeting notes) with EcoPrompt before reading or forwarding it, deleting only sentences that are verified to be redundant. Use when a text input is long (roughly 300+ tokens) and likely repetitive - several sources on the same topic, overlapping chunks, repeated boilerplate - or when the user says "ecoprompt", "compress this", "save tokens" or "reduce energy". Do not use on code, configs, legal/medical text where every word matters, or short prompts.
+name: askwatt
+description: Compress long natural-language context (documents, retrieved search/RAG passages, multi-source news, logs, transcripts, meeting notes) with EcoPrompt before reading or forwarding it, deleting only sentences that are verified to be redundant. Use when a text input is long (roughly 300+ tokens) and likely repetitive - several sources on the same topic, overlapping chunks, repeated boilerplate - or when the user says "askwatt", "compress this", "save tokens" or "reduce energy". Do not use on code, configs, legal/medical text where every word matters, or short prompts.
 ---
 
 # EcoPrompt

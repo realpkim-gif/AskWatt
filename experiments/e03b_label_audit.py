@@ -15,9 +15,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.calibration import clopper_pearson  # noqa: E402
-from ecoprompt.config import DATA_CACHE  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt.calibration import clopper_pearson  # noqa: E402
+from askwatt.config import DATA_CACHE  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
 
 D = DATA_CACHE / "derived"
 PLAN = {"paraphrase": 60, "compress": 40, "add_detail": 50}

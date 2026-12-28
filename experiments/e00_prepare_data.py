@@ -19,10 +19,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import dataRetrieval as dr  # noqa: E402
-from ecoprompt.config import DATA, DATA_CACHE, PRIVATE, SEED  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
-from ecoprompt.text import segment  # noqa: E402
-from ecoprompt.tokens import count_tokens  # noqa: E402
+from askwatt.config import DATA, DATA_CACHE, PRIVATE, SEED  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt.text import segment  # noqa: E402
+from askwatt.tokens import count_tokens  # noqa: E402
 
 log = get_logger("e00_prepare_data")
 N_LONGBENCH_PER_SUBSET = 60

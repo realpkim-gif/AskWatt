@@ -17,16 +17,16 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ecoprompt import config  # noqa: E402
+from askwatt import config  # noqa: E402
 config.LOGS = config.RESULTS / "minilm" / "logs"     # importing E04/E10 must not overwrite their own logs
 config.LOGS.mkdir(parents=True, exist_ok=True)
 import e04_train_risk as e04  # noqa: E402
-from ecoprompt import encoder  # noqa: E402
-from ecoprompt.config import DATA_CACHE, QA_LLM_NAME, RESULTS, SEED  # noqa: E402
-from ecoprompt.cosine import cosine  # noqa: E402
-from ecoprompt.logging_utils import _default, get_logger, set_seed  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
+from askwatt import encoder  # noqa: E402
+from askwatt.config import DATA_CACHE, QA_LLM_NAME, RESULTS, SEED  # noqa: E402
+from askwatt.cosine import cosine  # noqa: E402
+from askwatt.logging_utils import _default, get_logger, set_seed  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
 
 log = get_logger("e16_minilm")
 OUT = RESULTS / "minilm"
@@ -118,7 +118,7 @@ def energy(P, texts, pols):
     import gc
     import torch
     import e10_energy as e10
-    from ecoprompt import verifier
+    from askwatt import verifier
     from e07_quality import INSTR
     from transformers import AutoModelForCausalLM, AutoTokenizer
     S = P.groupby("source").sample(n=e10.PER_SOURCE, random_state=SEED)

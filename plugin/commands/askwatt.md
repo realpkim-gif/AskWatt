@@ -1,7 +1,7 @@
 ---
 description: Compress a file or pasted text with EcoPrompt (verified redundant-sentence removal) and show what was removed
 argument-hint: <file path or text> [eco|super]
-allowed-tools: mcp__ecoprompt__compress_file, mcp__ecoprompt__compress_text
+allowed-tools: mcp__askwatt__compress_file, mcp__askwatt__compress_text
 ---
 
 Compress the following with EcoPrompt: $ARGUMENTS

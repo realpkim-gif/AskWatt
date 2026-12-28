@@ -17,8 +17,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
 
 OUT = ROOT / "docs" / "showcase"
 IMG = OUT / "img"
@@ -82,7 +82,7 @@ def shot(html_path, png, h=1400):
 
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
-    rm = RiskModel.load(ROOT / "artifacts" / "risk_model.json")
+    rm = RiskModel.load(ROOT / "results" / "models" / "risk_model.json")
     pol = Policy(kind="learned", risk=rm)
     D = ROOT / "data_cache" / "derived" / "redundant"
     P = pd.read_csv(D / "prompts.csv", keep_default_na=False).set_index("id")

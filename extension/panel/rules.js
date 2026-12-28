@@ -1,4 +1,4 @@
-// Safety rules for reworded repeats, from ecoprompt/vetoes.py: the later sentence may go only if it adds no number, unit,
+// Safety rules for reworded repeats, from askwatt/vetoes.py: the later sentence may go only if it adds no number, unit,
 // name, code word or limit, and both or neither are negative. The one-word rule at the end is new here.
 // The rules find conflicts, not proof, so AskWattVerify below also asks the meaning model.
 const AskWattRules = (() => {

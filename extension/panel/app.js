@@ -272,7 +272,7 @@ function hint4(h) {
     if (looked) h.append(el("button", { textContent: "Set it myself", title: "Keep the level you choose until you change this message", onclick: () => { S.own = best; settled = ""; keep(); hint(); } })); };
   if (S.own) {                                       // the user sets the level for this message; editing it brings the advice back
     h.replaceChildren(el("span", {}, el("b", { textContent: `${NAME[at]} effort` }), " is your choice for this message. ", ...(S.own === at ? [] : ["AskWatt ", el("b", { textContent: `recommended ${S.own}` }), ". "]), "You can change it in Claude's own menu."),
-      el("button", { textContent: "Undo", onclick: () => { S.own = null; keep(); hint(); look4(); } }));
+      ...(S.own === at ? [] : [el("button", { textContent: `Use ${S.own} effort`, onclick: () => { const level = S.own; S.own = null; keep(); hint(); look4(); LINK.change(level); } })]));
     return;
   }
   if (looked && best !== g) return show(`We recommend ${best} effort.`, `Claude is on ${at}, which is lower.`, best);

@@ -275,7 +275,7 @@ function hint4(h) {
       el("button", { textContent: "Undo", onclick: () => { S.own = null; keep(); hint(); look4(); } }));
     return;
   }
-  if (looked && best !== g) return show(`We recommend ${best} effort.`, `Claude is on ${at}, which is lower.`, low && top, `Back to ${top}`);
+  if (looked && best !== g) return show(`We recommend ${best} effort.`, `Claude is on ${at}, which is lower.`, best);
   if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `${why(tip).slice(0, -1)}, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
   if (low) {
     show(`${NAME[at]} effort`, "is on in Claude. Start each new message at " + top + ", and AskWatt recommends when to go down.", top, `Back to ${top}`);      // it stays low until the user goes back

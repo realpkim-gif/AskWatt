@@ -65,7 +65,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   0.9.0 (published Dec 27) has no special rule for health, legal and safety questions, as Patrick decided on Dec 27. It lowered 75 of 80
   easy, 26 of 80 hard (1 to low) and 58 of 80 health, legal or safety messages (16 to low). Patrick confirmed that 0.9.0 works on claude.ai (Dec 27). RESULTS §19.
   0.9.1 suggests high at most after a hard-task word such as "prove", instead of keeping max or extra. The low and medium counts did not
-  change; 19 of 80 hard messages now go from max to high. 0.9.2 does the same when it cannot tell (54 of 80), so it never recommends max. Patrick confirmed that 0.9.1 works on claude.ai (Dec 27); 0.9.2 is not tried there yet.
+  change; 19 of 80 hard messages now go from max to high. 0.9.2 does the same when it cannot tell (54 of 80), so it never recommends max. Patrick confirmed that 0.9.1 and 0.9.2 work on claude.ai (Dec 27). 0.9.3 keeps long quotes, "1)" steps and links without www in Automatic mode; not tried there yet.
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:

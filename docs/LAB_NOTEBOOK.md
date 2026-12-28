@@ -1,7 +1,7 @@
-# AskWatt lab notebook
+# EcoPrompt lab notebook
 
 A dated record of what was run, what was found and what changed, so every number in the paper can be traced
-to a script and a log. All runs use the conda env `AskWatt` (Python 3.12, torch 2.11 + CUDA 12.8) on a laptop
+to a script and a log. All runs use the conda env `EcoPrompt` (Python 3.12, torch 2.11 + CUDA 12.8) on a laptop
 RTX 4060 (8 GB). Logs: `logs/<script>.log` (git-ignored). Results: `results/*.json`. Figures: `figures/`.
 
 ## 2026-12-17 to 18: first full run (E00–E08)
@@ -30,24 +30,24 @@ test set with natural redundancy, and an energy measurement.
 | 14:26 | E12 dry run | 2,677 unique prompts, ~5.2 M input tokens, est. **$14** on Claude Opus 5.5 via Message Batches. Waiting for an API credential. |
 | 14:27 | **E10** energy (NVML) | Running. Idle GPU 6.15 W. |
 | 14:28 | Showcase | Before/after renders for 3 public prompts and a CLI demo screenshot (`docs/showcase/img/`). |
-| 14:29 | Plugin | `askwatt-plugin/` + `.claude-plugin/marketplace.json`; MCP server round trip passed (3 tools; compress_file 1,158 → 851 tokens). |
+| 14:29 | Plugin | `ecoprompt-plugin/` + `.claude-plugin/marketplace.json`; MCP server round trip passed (3 tools; compress_file 1,158 → 851 tokens). |
 
-| 14:41 | Package install test | `uvx --from "askwatt[mcp] @ file://…" askwatt compress` in a clean environment: installs and runs (41 s). `claude plugin validate` passes for the plugin and the marketplace. |
+| 14:41 | Package install test | `uvx --from "ecoprompt[mcp] @ file://…" ecoprompt compress` in a clean environment: installs and runs (41 s). `claude plugin validate` passes for the plugin and the marketplace. |
 | 15:58 | **E10** done | 250 prompts × 3 repetitions. **Bug found:** pandas 3 `groupby().apply` dropped the `source` column for the 120 randomly sampled prompts. The measurements were unaffected; the source was restored from the prompt id, the sampling code fixed (`groupby().sample`), and the summary recomputed (`e10_energy.py --summarize`). |
-| 16:01 | **E13** figures | Energy is saved only on RAG overlap (11% measured, 13% scenario). On ordinary prompts AskWatt costs energy (~10% measured with a 3B answering model, ~1.5% scenario). **Exact-dedup alone beats full AskWatt on energy in every workload.** |
+| 16:01 | **E13** figures | Energy is saved only on RAG overlap (11% measured, 13% scenario). On ordinary prompts EcoPrompt costs energy (~10% measured with a 3B answering model, ~1.5% scenario). **Exact-dedup alone beats full EcoPrompt on energy in every workload.** |
 | 16:01 | E09b local quality | Started (1,146 unique texts). |
 | 17:12 | E09b interrupted | The process died at 750/1,146 when the Claude session that launched it ended. Answers are cached every 50 prompts, so 751 were kept. |
-| 17:55 | E09b resumed | Resumed from the cache and finished at 18:28. AskWatt quality retention: 105.1% MS MARCO, 100.0% Multi-News, 103.2% RAG overlap. No drop on any source (RESULTS §12). |
+| 17:55 | E09b resumed | Resumed from the cache and finished at 18:28. EcoPrompt quality retention: 105.1% MS MARCO, 100.0% Multi-News, 103.2% RAG overlap. No drop on any source (RESULTS §12). |
 | 21:40 | **E12** submitted | Claude Opus 5.5, effort low, 2,677 requests in one Message Batch. A one-request test first confirmed the settings. The first API key was replaced after it had been pasted into chat. |
 | 21:44 | **E12** done | Finished in 4 minutes: 2,677 end_turn, 0 refusals, 8.26M input tokens, about $19.30 (estimate was $14; Claude's tokenizer counts about 60% more tokens than tiktoken). Quality holds on 6/7 sets. RAG overlap drops to 93.4% [83.9, 99.2], equal to exact-only removal. Inspection: the answer text survived; one multi-hop question flipped to "unanswerable" (RESULTS §14). |
 | 21:45 | E13 rerun | Energy scenario now uses Claude-counted reductions; numbers moved by ≤0.2 points. |
 | Dec 18 | **E11** human labels | One annotator, 154 section-A items: 150 safe, 1 unsafe, 3 unsure. Precision 99.3%, one-sided 95% LB 96.9% (RESULTS §15). |
 | Dec 18 | E04 convergent validation | Learned rule vs calib-tuned fixed rule: 97.1% decision agreement, equal precision (RESULTS §4). |
 | Dec 18 22:20 | **E14** no-NLI ablation (safety) | Refit the logistic model on cosine + length only, same procedure. Qualifies only at p0 = 0.90; test unsafe deletions 7 → 46, precision 93.3%. Fails ≥ 95%. |
-| Dec 18 22:35 | E14 AskWatt's own energy | 340 high-redundancy prompts × 3 variants × 3 reps. Without NLI: 20–33% faster, 20–30% less GPU energy for AskWatt itself. |
-| Dec 18 22:45 | **E14b** started | Fully measured total energy (AskWatt + Qwen2.5-3B answering) on 533 held-out prompts, short (SQuAD) to long (RAG). |
+| Dec 18 22:35 | E14 EcoPrompt's own energy | 340 high-redundancy prompts × 3 variants × 3 reps. Without NLI: 20–33% faster, 20–30% less GPU energy for EcoPrompt itself. |
+| Dec 18 22:45 | **E14b** started | Fully measured total energy (EcoPrompt + Qwen2.5-3B answering) on 533 held-out prompts, short (SQuAD) to long (RAG). |
 | Dec 18 23:31 | **E15** runtime breakdown | Embeddings 66.5%, NLI 25.4%, cosine 6.8%, cleanup 1.1%, logistic regression 0.16% (0.04 ms per call). Without cosine pre-selection NLI would need ~13,000 calls per prompt instead of ~7. |
-| Dec 19 01:05 | **E14b** done | Removing NLI saves 4.5 J per prompt [2.7, 6.5] = 1.4% of total. AskWatt overall +16.9% saved, without NLI +18.3%, **exact dedup alone +26.0%**. 300–3,000-token prompts cost 4–10% more with either AskWatt variant. Verdict: keep NLI (safety); the energy option is exact dedup. Idle GPU draw was 64 W during this run (noted as a caveat). |
+| Dec 19 01:05 | **E14b** done | Removing NLI saves 4.5 J per prompt [2.7, 6.5] = 1.4% of total. EcoPrompt overall +16.9% saved, without NLI +18.3%, **exact dedup alone +26.0%**. 300–3,000-token prompts cost 4–10% more with either EcoPrompt variant. Verdict: keep NLI (safety); the energy option is exact dedup. Idle GPU draw was 64 W during this run (noted as a caveat). |
 
 ### Observations worth keeping
 

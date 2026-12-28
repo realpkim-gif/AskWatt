@@ -76,7 +76,7 @@ async function suggest(deleted) {
   if (like.length) { const open = on; shut(); found = copies.concat(like).sort((a, b) => a.start - b.start); review(); if (open) show(open); }
   else if (!copies.length && !deleted) say("Nothing to reduce.", list.length > MOST ? `No sentence appears twice. Texts over ${MOST} sentences are checked only for exact copies.` : "No repeated or reworded sentences.");
 }
-async function reworded(list) {                       // AskWatt's full check, stopped as soon as the user moves on
+async function reworded(list) {                       // EcoPrompt's full check, stopped as soon as the user moves on
   return (await AskWattVerify(list.map(x => x.text), q => closed ? null : compare(q, true)))
     .map(({ later, first, s, risk }) => ({ ...list[later], first: list[first], like: true, s, risk }));
 }

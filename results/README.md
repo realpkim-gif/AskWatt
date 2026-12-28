@@ -1,4 +1,4 @@
-# AskWatt — experimental results (E00–E19)
+# EcoPrompt — experimental results (E00–E19)
 
 All numbers below come from the scripts in `experiments/`. They are regenerated into
 [tables.md](tables.md) and [figures/](figures/), and each one is backed by a JSON file in
@@ -8,7 +8,7 @@ PyTorch 2.11 + CUDA 12.8. Seed 42 throughout.
 > **Label provenance (read first).** Pair labels are either (a) *by construction* for synthetic variants or
 > (b) assigned by **Claude** for natural sentence pairs and for the natural deletions the pipelines made.
 > Training and calibration labels were not human-reviewed, but **the final held-out deletions were**: one
-> annotator labeled 154 AskWatt test deletions blind (Section 15: 99.3% safe). Every row carries
+> annotator labeled 154 EcoPrompt test deletions blind (Section 15: 99.3% safe). Every row carries
 > `label_source`, and a label audit (Section 2) estimates how noisy the LLM-generated variants are.
 
 ## 1. Data
@@ -89,7 +89,7 @@ pre-declared fallback ladder was used only where it abstained, and every tier is
 
 | Rule | Precision | Recall | Deletions m | Safe a | 95% lower bound | ≥99% claim | ≥95% claim |
 |---|---|---|---|---|---|---|---|
-| **AskWatt learned (τ=0.51, vetoes v2, λ=0.105)** | **0.988** | 0.680 | 572 | 565 | 0.977 | no | **yes** |
+| **EcoPrompt learned (τ=0.51, vetoes v2, λ=0.105)** | **0.988** | 0.680 | 572 | 565 | 0.977 | no | **yes** |
 | cosine ≥ 0.90 + vetoes | 0.943 | 0.682 | 601 | 567 | 0.925 | no | no |
 | cosine ≥ 0.90, no vetoes | 0.578 | 0.791 | 1137 | 657 | 0.553 | no | no |
 | fixed cos ≥ 0.82 & ent ≥ 0.94 + vetoes (tuned on calib) | 0.987 | 0.664 | 559 | 552 | 0.977 | no | yes |
@@ -111,7 +111,7 @@ Honest reading:
    on nearly the same decision boundary with the same precision (0.988 vs 0.987) is evidence the boundary is not
    an artifact of either method: the learned model validates the fixed thresholds, and vice versa.
 3. **No method supports a 99% safety claim** on this data. That would need ≥ 299 deletions with zero
-   failures. AskWatt's held-out precision is 98.8% with a 95% lower bound of 97.7%, so the supportable
+   failures. EcoPrompt's held-out precision is 98.8% with a 95% lower bound of 97.7%, so the supportable
    claim is **≥ 95% (and ≥ 97.5% at the calibration target)**.
 4. One-decision-per-prompt confirmatory draws (20 seeds) yield a median m = 145 deletions. That is below 299, so
    no draw can support 99%, as the paper's sample-size analysis predicts.
@@ -148,8 +148,8 @@ Two versions of each test prompt:
 | exact dedup | 0.35% | 0.41% | 19 / 822 | 0 | <1 ms |
 | cosine ≥ 0.90 + vetoes | 0.47% | 3.89% | 553 / 822 | 25 | 25 ms |
 | fixed (calib-tuned) | 0.44% | 3.49% | 542 / 822 | 5 | 25 ms |
-| **AskWatt learned** | **0.45%** | **3.70%** | **550 / 822 (66.9%)** | **6** | 24 ms |
-| AskWatt adaptive (gate) | 0.45% | 3.70% | 550 / 822 | 6 | 17 ms |
+| **EcoPrompt learned** | **0.45%** | **3.70%** | **550 / 822 (66.9%)** | **6** | 24 ms |
+| EcoPrompt adaptive (gate) | 0.45% | 3.70% | 550 / 822 | 6 | 17 ms |
 | LLMLingua-2 @ rate 0.9 | 9.2% | 9.4% | – | – | 64 ms |
 | LLMLingua-2 @ rate 0.7 | 29.9% | 30.0% | – | – | 72 ms |
 
@@ -162,11 +162,11 @@ natural deletions were Claude-labeled, and all 37 unique natural pairs are label
 
 | Method | Deletions | Unsafe | Precision |
 |---|---|---|---|
-| **AskWatt learned / adaptive** | 587 | 10 (6 injected, 4 natural) | **0.983** |
+| **EcoPrompt learned / adaptive** | 587 | 10 (6 injected, 4 natural) | **0.983** |
 | fixed (calib-tuned) | 583 | 11 | 0.981 |
 | cosine ≥ 0.90 + vetoes | 625 | 57 | 0.909 |
 
-**Failure analysis** of the 6 injected unsafe deletions AskWatt made:
+**Failure analysis** of the 6 injected unsafe deletions EcoPrompt made:
 - 2 are construction-label noise: the "add-detail" rewrite added nothing.
 - 3 are **real negation flips the polarity veto missed**, because the sentence still contained another
   negative word: "do not believe" → "do believe" with "nonliving" elsewhere; "not even" → "even" with
@@ -177,7 +177,7 @@ The polarity check counts *presence*, not *count or scope*, of negation. This wa
 the veto was **not** changed; it is listed as future work.
 
 **Against the paper's targets.**
-- **≥ 30% token reduction: not met by AskWatt on these benchmarks.** Real LongBench / SQuAD /
+- **≥ 30% token reduction: not met by EcoPrompt on these benchmarks.** Real LongBench / SQuAD /
   Claude-Code prompts contain very little sentence-level redundancy that is safe to delete: 0.45% of
   input tokens. Even with injected redundancy it removes 3.7%, which is two-thirds of the safe
   redundancy actually present.
@@ -198,17 +198,17 @@ a paired-bootstrap 95% CI (2,000 resamples). Generation took 28 min.
 
 | Source | Version | Method | Input-token reduction | F1 original → compressed | Retention [95% CI] |
 |---|---|---|---|---|---|
-| SQuAD 2.0 | natural | **AskWatt** | 0.0% | 0.774 → 0.774 | 100.0% (nothing deleted) |
+| SQuAD 2.0 | natural | **EcoPrompt** | 0.0% | 0.774 → 0.774 | 100.0% (nothing deleted) |
 | SQuAD 2.0 | natural | LLMLingua-2 @0.9 | 8.2% | 0.774 → 0.759 | 98.0% [90.4, 105.8] |
 | SQuAD 2.0 | natural | LLMLingua-2 @0.7 | 27.7% | 0.774 → 0.737 | 95.2% [85.2, 105.8] |
-| SQuAD 2.0 | redundant | **AskWatt** | 11.8% | 0.743 → 0.733 | **98.7% [92.3, 106.1]** |
+| SQuAD 2.0 | redundant | **EcoPrompt** | 11.8% | 0.743 → 0.733 | **98.7% [92.3, 106.1]** |
 | SQuAD 2.0 | redundant | cosine ≥ 0.90 + vetoes | 12.9% | 0.743 → 0.735 | 98.9% [92.9, 104.7] |
 | SQuAD 2.0 | redundant | LLMLingua-2 @0.9 | 9.0% | 0.743 → 0.686 | 92.3% [83.9, 100.4] |
 | SQuAD 2.0 | redundant | LLMLingua-2 @0.7 | 29.1% | 0.743 → 0.698 | 94.0% [83.4, 105.5] |
-| LongBench | natural | **AskWatt** | 0.5% | 0.256 → 0.258 | **100.4% [97.5, 104.2]** |
+| LongBench | natural | **EcoPrompt** | 0.5% | 0.256 → 0.258 | **100.4% [97.5, 104.2]** |
 | LongBench | natural | LLMLingua-2 @0.9 | 9.3% | 0.256 → 0.253 | 98.8% [86.4, 114.3] |
 | LongBench | natural | LLMLingua-2 @0.7 | 30.0% | 0.256 → 0.214 | **83.4% [66.3, 102.1]** |
-| LongBench | redundant | **AskWatt** | 3.2% | 0.211 → 0.227 | 107.2% [97.1, 122.3] |
+| LongBench | redundant | **EcoPrompt** | 3.2% | 0.211 → 0.227 | 107.2% [97.1, 122.3] |
 | LongBench | redundant | cosine ≥ 0.90 + vetoes | 3.3% | 0.211 → 0.209 | 99.2% [91.0, 108.8] |
 | LongBench | redundant | LLMLingua-2 @0.7 | 30.0% | 0.211 → 0.212 | 100.4% [80.2, 129.0] |
 
@@ -216,13 +216,13 @@ All methods, including exact / fixed / adaptive / PCA-forced, are in `results/ta
 Adaptive and PCA-forced give answers identical to learned.
 
 Reading:
-- **AskWatt meets the paper's ≥ 95% quality-retention target on every point estimate** (98.7–107%).
+- **EcoPrompt meets the paper's ≥ 95% quality-retention target on every point estimate** (98.7–107%).
   The lower CI bound is ≥ 95% only where it deletes little. On redundant SQuAD, n = 92 is too small to
   exclude 92%.
-- **Injected redundancy hurts the model** (LongBench F1 0.256 → 0.211). Removing it with AskWatt
+- **Injected redundancy hurts the model** (LongBench F1 0.256 → 0.211). Removing it with EcoPrompt
   recovers part of the loss (→ 0.227). Cosine-only deletion, which also removes unsafe variants, does not.
 - **LLMLingua-2 at 30% compression loses 17% of LongBench F1** (point estimate; wide CI) and 5% on SQuAD.
-  That is the cost of token-level deletion that AskWatt avoids by design, at the price of much smaller
+  That is the cost of token-level deletion that EcoPrompt avoids by design, at the price of much smaller
   reductions.
 - Caveats: the 3B proxy's absolute LongBench F1 is low (0.21–0.26), and n ≈ 92–97 per cell gives wide
   intervals. These are a proxy for, not a measurement of, Claude's behaviour.
@@ -319,13 +319,13 @@ The first run's prompts had almost no deletable redundancy, so this set uses wor
 | Multi-News (test) | 80 | 1,890 | 2–10 news articles on the same event |
 | RAG overlap (LongBench test) | 60 | 5,468 | The document as 6-sentence retrieval chunks with a 2-sentence overlap |
 
-| Source | Exact only | **AskWatt** | LLMLingua-2 @ same budget | LLMLingua-2 @ 0.7 | Semantic deletions | Median time |
+| Source | Exact only | **EcoPrompt** | LLMLingua-2 @ same budget | LLMLingua-2 @ 0.7 | Semantic deletions | Median time |
 |---|---|---|---|---|---|---|
 | MS MARCO | 4.69% | **6.26%** | 5.86% | 29.6% | 88 | 0.07 s |
 | Multi-News | 0.49% | **0.86%** | 1.04% | 30.8% | 23 | 0.13 s |
 | RAG overlap | 29.40% | **29.50%** | 28.8% | 29.8% | 17 | 0.35 s |
 
-Per-prompt AskWatt reduction on MS MARCO: median 4.0%, 90th percentile 14.7%, maximum 49.7%.
+Per-prompt EcoPrompt reduction on MS MARCO: median 4.0%, 90th percentile 14.7%, maximum 49.7%.
 
 Reading:
 - **The 30% target is reached on overlapping retrieval chunks, but by the exact stage.** Verified semantic
@@ -348,20 +348,20 @@ a paired bootstrap 95% CI.
 | Source (n) | Method | Tokens removed | Retention [95% CI] |
 |---|---|---|---|
 | MS MARCO (200) | exact only | 4.7% | 102.9% [99.2, 107.1] |
-| | **AskWatt** | 6.3% | **105.1% [100.2, 110.9]** |
+| | **EcoPrompt** | 6.3% | **105.1% [100.2, 110.9]** |
 | | LLMLingua-2, matched rate | 5.9% | 101.4% [94.6, 109.1] |
 | | LLMLingua-2 @0.7 | 29.6% | 101.5% [94.3, 109.3] |
 | Multi-News (80) | exact only | 0.5% | 99.8% [98.6, 100.9] |
-| | **AskWatt** | 0.9% | **100.0% [98.5, 101.4]** |
+| | **EcoPrompt** | 0.9% | **100.0% [98.5, 101.4]** |
 | | LLMLingua-2, matched rate | 1.0% | 97.4% [94.5, 99.5] |
 | | LLMLingua-2 @0.7 | 30.8% | 101.1% [97.8, 104.4] |
 | RAG overlap (60) | exact only | 29.4% | 103.2% [88.1, 125.5] |
-| | **AskWatt** | 29.5% | **103.2% [88.1, 125.5]** |
+| | **EcoPrompt** | 29.5% | **103.2% [88.1, 125.5]** |
 | | LLMLingua-2, matched rate | 28.8% | 96.7% [81.4, 118.5] |
 | | LLMLingua-2 @0.7 | 29.8% | 91.5% [71.7, 115.1] |
 
 **Reading.**
-- AskWatt never lowered quality. Every CI includes or exceeds 100%. On MS MARCO the small *gain* is
+- EcoPrompt never lowered quality. Every CI includes or exceeds 100%. On MS MARCO the small *gain* is
   significant: removing repeated passages appears to help a 3B model focus.
 - LLMLingua-2 at the same removal rate is significantly *worse* on Multi-News (CI upper bound 99.5%). On RAG
   overlap at 0.7 it has the lowest point estimate.
@@ -374,11 +374,11 @@ a paired bootstrap 95% CI.
 **Measured.**
 - Hardware: the GPU's own energy counter (NVML) on a laptop RTX 4060, idle draw 6.15 W.
 - Answering model: Qwen2.5-3B, answering each prompt with exactly 32 output tokens, so only input length differs.
-- AskWatt's own GPU energy is measured on the same device.
+- EcoPrompt's own GPU energy is measured on the same device.
 - Each value is the median of 3 runs, over 250 prompts: 40 random prompts per source, plus every prompt with a
   deletion. CPU energy is not visible to NVML, so it is not included.
 
-| 40 random prompts per source | Token reduction | LLM energy saved | AskWatt's own energy | **Net** |
+| 40 random prompts per source | Token reduction | LLM energy saved | EcoPrompt's own energy | **Net** |
 |---|---|---|---|---|
 | MS MARCO | 4.6% | 0.6% | 11% of baseline | **10.5% more** |
 | Multi-News | 0.9% | 0.4% | 10% | **9.8% more** |
@@ -386,8 +386,8 @@ a paired bootstrap 95% CI.
 
 - **Answering model:** 0.044 J per extra input token, plus a large fixed cost per call. That fixed cost is why a
   4.6% token cut gives only 0.6% energy on short prompts.
-- **AskWatt itself:** 0.0058 J per token, plus about 7 J per call; the median is 14.5 J per prompt.
-- **Break-even** (marginal per-token energy): AskWatt must remove more than **13%** of tokens before it saves
+- **EcoPrompt itself:** 0.0058 J per token, plus about 7 J per call; the median is 14.5 J per prompt.
+- **Break-even** (marginal per-token energy): EcoPrompt must remove more than **13%** of tokens before it saves
   energy **when the answering model is as small as 3B on the same GPU**. Prefill energy per token grows with model
   size, so the break-even falls roughly in proportion for larger served models.
 
@@ -398,12 +398,12 @@ a paired bootstrap 95% CI.
 - Per-prompt energy is 0.24 Wh: the median Gemini text prompt, measured across the whole serving stack (Google,
   [arXiv:2508.15734](https://arxiv.org/abs/2508.15734)).
 - 25 / 50 / 75% of that energy is assumed to scale with input tokens. This share is not public.
-- AskWatt's overhead is the measured laptop value of 0.004 Wh per prompt. Datacenter accelerators would make it
+- EcoPrompt's overhead is the measured laptop value of 0.004 Wh per prompt. Datacenter accelerators would make it
   smaller, so this is conservative.
-- Volume: 1 billion prompts per day, i.e. 240 MWh/day without AskWatt. For scale, all datacenters used about
+- Volume: 1 billion prompts per day, i.e. 240 MWh/day without EcoPrompt. For scale, all datacenters used about
   415 TWh in 2024 ([IEA, Energy and AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)).
 
-| Workload | Exact-dedup only (~0 compute) | Full AskWatt, net (range) |
+| Workload | Exact-dedup only (~0 compute) | Full EcoPrompt, net (range) |
 |---|---|---|
 | Benchmark prompts | 0.2% saved | **1.5% more** (1.3–1.6) |
 | Multi-News | 0.2% saved | **1.3% more** |
@@ -430,7 +430,7 @@ This covers only the exact-copy check, not MiniLM (rewordings and matching) and 
 
 **What this means.**
 1. **Energy is saved only where redundancy is high.** Overlapping retrieval chunks save about 11% (measured) and
-   about 13% (scenario). On ordinary prompts AskWatt *costs* energy.
+   about 13% (scenario). On ordinary prompts EcoPrompt *costs* energy.
 2. **Most of the energy saving comes from the cheap exact-duplicate stage.** At this overhead, the verified
    semantic stage costs more energy than its extra token savings in every workload measured. Its value is
    *safety-checked* reduction of API tokens and dollars. It becomes energy-positive only when its overhead drops
@@ -450,7 +450,7 @@ Setup:
 - **Scoring:** same metrics and paired bootstrap as §7/§12. Token reductions below are counted by Claude
   (`usage.input_tokens`).
 
-| Set (n) | AskWatt: Claude tokens removed | AskWatt retention [95% CI] | Exact-only retention | LLMLingua-2 @0.7 (tokens removed) |
+| Set (n) | EcoPrompt: Claude tokens removed | EcoPrompt retention [95% CI] | Exact-only retention | LLMLingua-2 @0.7 (tokens removed) |
 |---|---|---|---|---|
 | SQuAD 2.0 natural (97) | 0.0% | 100.0% [100, 100] | 100.0% | 98.2% [93.7, 102.5] (16.6%) |
 | SQuAD 2.0 + injected redundancy (92) | 10.7% | 100.4% [98.6, 102.1] | 100.0% | 100.9% [95.6, 107.5] (17.6%) |
@@ -460,12 +460,12 @@ Setup:
 | Multi-News (80) | 0.9% | 99.7% [98.2, 101.1] | 99.3% | 98.9% [96.4, 101.7] (24.2%) |
 | RAG overlap (60) | 29.2% | **93.4% [83.9, 99.2]** | 93.4% | 99.1% [87.0, 112.4] (20.3%) |
 
-Cosine-only deletion (LongBench + redundancy) scored 94.0% [85.2, 101.1]. LLMLingua-2 at AskWatt's own removal
+Cosine-only deletion (LongBench + redundancy) scored 94.0% [85.2, 101.1]. LLMLingua-2 at EcoPrompt's own removal
 rate scored 100.1% on MS MARCO, 98.9% [97.8, 100.0] on Multi-News and 95.1% on RAG overlap.
 
 **Cost with Claude** (standard prices; savings are the same share at batch prices):
 
-| Workload | Original | AskWatt | Saved |
+| Workload | Original | EcoPrompt | Saved |
 |---|---|---|---|
 | RAG overlap (60 prompts) | $2.11 | $1.53 | **27.6%** |
 | MS MARCO (200) | $1.23 | $1.19 | 3.3% |
@@ -487,12 +487,12 @@ rate scored 100.1% on MS MARCO, 98.9% [97.8, 100.0] on Multi-News and 95.1% on R
    not transfer here.
 3. **LLMLingua-2 at 0.7 is significantly worse on LongBench with redundancy (92.0%).** On the other sets it holds
    up on Claude better than on the local model.
-4. **Tokenizer.** Reductions counted by Claude match tiktoken to within ±0.5 points for AskWatt (MS MARCO 5.9%
+4. **Tokenizer.** Reductions counted by Claude match tiktoken to within ±0.5 points for EcoPrompt (MS MARCO 5.9%
    vs 6.3%, RAG 29.2% vs 29.5%), so the earlier token results stand.
 
 ## 15. Human labels of test deletions (e11)
 
-- **Who and what:** one annotator labeled 154 deletions from section A (test-set deletions made by AskWatt at
+- **Who and what:** one annotator labeled 154 deletions from section A (test-set deletions made by EcoPrompt at
   λ = 0.105). The labeling page hid the model's own label and risk score.
 - **Question per pair:** "Is deleting this sentence safe, given the kept sentence?" The answer could be safe,
   unsafe or unsure.
@@ -520,14 +520,14 @@ rate scored 100.1% on MS MARCO, 98.9% [97.8, 100.0] on Multi-News and 95.1% on R
 
 ## 16. Is the NLI transformer worth its energy? Measured total energy with and without it (e14, e14b)
 
-**Question.** Could AskWatt drop the NLI model and decide with cosine + vetoes + logistic regression only, to
+**Question.** Could EcoPrompt drop the NLI model and decide with cosine + vetoes + logistic regression only, to
 save time and electricity?
 
 **Safety (held-out test pairs, n = 1,773).** The no-NLI model was fitted exactly like E04: same eligible training
 pairs, same regularization, same calibration ladder. Refitting the full model reproduced the paper's weights
 exactly (−2.096, −4.059, −0.291; λ = 0.105), so the comparison is like for like.
 
-| | With NLI (AskWatt) | Without NLI |
+| | With NLI (EcoPrompt) | Without NLI |
 |---|---|---|
 | Strictest calibration tier it qualifies for | p0 = 0.975 | only p0 = 0.90 |
 | Test deletions | 572 | 684 |
@@ -537,7 +537,7 @@ exactly (−2.096, −4.059, −0.291; λ = 0.105), so the comparison is like fo
 | Supports "≥ 95% of deletions safe"? | ✅ | ❌ |
 
 **Measured total energy (e14b).** Every number below is read from the GPU's energy counter (NVML) on one laptop
-RTX 4060. For each of 533 held-out prompts and each variant we measured AskWatt's own energy **plus** the energy
+RTX 4060. For each of 533 held-out prompts and each variant we measured EcoPrompt's own energy **plus** the energy
 of the answering model (Qwen2.5-3B-Instruct) on that variant's actual output text: prefill plus exactly 32 greedy
 output tokens, so only the input differs. Medians of 3 repetitions; paired per-prompt differences; bootstrap 95%
 CI (10,000 resamples). Nothing is modeled or assumed. Short and long prompts are both covered (68–6,000 tokens).
@@ -546,12 +546,12 @@ CI (10,000 resamples). Nothing is modeled or assumed. Short and long prompts are
 > about 3× slower per token (≈2.4 ms vs ≈0.8 ms) than shorter ones, and than the same 40 RAG prompts in E10
 > (1,006 J vs 323 J for the original). Nearly all RAG originals are over 5,000 tokens and their compressed
 > versions under, so the RAG (+61–67%) and overall (+16.9% / +26.0%) savings below are inflated. On the 482
-> prompts where every version is under 5,000 tokens: exact +1.9%, AskWatt −9.3%, no-NLI −7.2%; removing NLI
+> prompts where every version is under 5,000 tokens: exact +1.9%, EcoPrompt −9.3%, no-NLI −7.2%; removing NLI
 > saves 4.9 J = 2.1%. The NLI comparison is between compressed variants and is unaffected. Use E10's 11% for RAG.
 
 Net energy saved vs sending the original prompt (positive = saves energy):
 
-| Prompt set | n | Median tokens | Exact dedup only | AskWatt with NLI | AskWatt without NLI | Removing NLI changes total by |
+| Prompt set | n | Median tokens | Exact dedup only | EcoPrompt with NLI | EcoPrompt without NLI | Removing NLI changes total by |
 |---|---|---|---|---|---|---|
 | Short QA (SQuAD 2.0) | 97 | 150 | 0.0% | −0.1% | −0.1% | 0.00 J [−0.31, +0.24] |
 | Long documents (LongBench) | 96 | 3,893 | +0.5% | **−19.6%** | −16.5% | −11.5 J [−18.2, −5.3] |
@@ -560,9 +560,9 @@ Net energy saved vs sending the original prompt (positive = saves energy):
 | Overlapping RAG chunks | 60 | 5,769 | **+67.2%** | +61.2% | +61.5% | −3.3 J [−10.4, +4.3] |
 | **All prompts** | **533** | 741 | **+26.0%** | **+16.9%** | **+18.3%** | **−4.5 J [−6.5, −2.7]** |
 
-By length: under 300 tokens, every variant is within ±0.1% of the original. At 300–3,000 tokens, both AskWatt
+By length: under 300 tokens, every variant is within ±0.1% of the original. At 300–3,000 tokens, both EcoPrompt
 variants use 4–10% *more* energy than doing nothing. Above 3,000 tokens they save 32–33% (exact dedup alone: 43%).
-AskWatt's own time per prompt: 75 ms with NLI vs 56 ms without (median). See
+EcoPrompt's own time per prompt: 75 ms with NLI vs 56 ms without (median). See
 `figures/fig_total_energy_measured.png`.
 
 **Verdict.**
@@ -571,12 +571,12 @@ AskWatt's own time per prompt: 75 ms with NLI vs 56 ms without (median). See
 - It costs safety: unsafe deletions rise from 7 to 46 and the ≥ 95% claim fails.
 - It is **not** the greenest option. **Exact deduplication alone saves the most energy on every workload** (26% vs
   17–18% overall) because it uses no neural model, and it deletes nothing unsafe.
-- So the NLI model stays in AskWatt's default mode, whose purpose is safe *token and cost* savings. The no-NLI
+- So the NLI model stays in EcoPrompt's default mode, whose purpose is safe *token and cost* savings. The no-NLI
   variant is kept as a documented ablation (`Policy(kind="learned_noent")`, `results/models/risk_model_noent.json`),
   not as a user-facing mode. For pure energy saving, the right "eco" setting is the existing `--mode exact`.
-- **Why AskWatt costs energy here:** the answering model is small (3B) and runs on the same laptop GPU, so
-  AskWatt's two transformers are expensive *relative* to it. With a large datacenter model, each input token
-  costs far more energy, so the same token savings would weigh more against AskWatt's fixed cost. That case was
+- **Why EcoPrompt costs energy here:** the answering model is small (3B) and runs on the same laptop GPU, so
+  EcoPrompt's two transformers are expensive *relative* to it. With a large datacenter model, each input token
+  costs far more energy, so the same token savings would weigh more against EcoPrompt's fixed cost. That case was
   not measured here (no access to datacenter energy counters); the scenario estimate is in §13.
 - **Practical rule:** always run exact deduplication; run the semantic stage only when a prompt is long and likely
   redundant (retrieved chunks, multi-source context), or when saving API cost matters more than local energy.
@@ -588,7 +588,7 @@ idle-subtracted) energy is reported.
 
 ## 17. Can MiniLM replace MPNet? (e16)
 
-The encoder takes 67% of AskWatt's time, so E16 swaps `all-mpnet-base-v2` for the smaller `all-MiniLM-L6-v2` and
+The encoder takes 67% of EcoPrompt's time, so E16 swaps `all-mpnet-base-v2` for the smaller `all-MiniLM-L6-v2` and
 repeats E04 (same splits, vetoes, entailment scores and calibration) and the E10 energy protocol. Outputs are in
 `results/minilm/`. The MPNet control reproduced 565/572 and all 340 E09 outputs exactly.
 

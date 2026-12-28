@@ -1,4 +1,4 @@
-"""Shared paths, model names and constants for every AskWatt experiment."""
+"""Shared paths, model names and constants for every EcoPrompt experiment."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

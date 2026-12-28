@@ -50,7 +50,7 @@ savings. **Deleted text** at the bottom shows the last five deletions.
 - The [shared task list](panel/tasks.js) has only five kinds of task so far (grammar, percentages, translating,
   converting units and sorting), with 30 questions each. To add a test, open an
   [issue](https://github.com/realpkim-gif/AskWatt/issues) with the task, the level, the tokens and whether it was right.
-- Reworded repeats go through AskWatt's full check: word overlap, rules, cosine similarity, an entailment model and a risk
+- Reworded repeats go through EcoPrompt's full check: word overlap, rules, cosine similarity, an entailment model and a risk
   formula. On the E04 test pairs 98.8% of the suggestions were safe (573 of 580), but only 10 of them were natural rewordings,
   and 7 of those were safe. So you decide. Texts over 1,000 sentences are checked only for exact copies.
 - The download is about 70 MB because the two small AI models are inside. The first check of a message takes a second or two.

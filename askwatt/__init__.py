@@ -1,1 +1,1 @@
-"""AskWatt: verified semantic prompt compression."""
+"""EcoPrompt: verified semantic prompt compression."""

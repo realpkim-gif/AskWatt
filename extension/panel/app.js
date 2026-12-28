@@ -266,8 +266,16 @@ const why = m => m?.hard ? "This looks like a harder question." : "AskWatt can't
 // The panel's line about Claude's level. It names the level it recommends and says why.
 function hint4(h) {
   const at = LINK.level, text = box.value.trim(), looked = text.length > 1 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed(), top = LINK.noMax ? S.back : "max";      // top: where the button goes; some models have no max
+  const easy = tip?.easy || tip?.level, best = g === at && LEVELS.indexOf(easy) > LEVELS.indexOf(at) ? easy : g;      // best: what AskWatt recommended, also when the user went lower
   const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
-    if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
+    if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) }));
+    if (looked) h.append(el("button", { textContent: "Set it myself", title: "Keep the level you choose until you change this message", onclick: () => { S.own = best; settled = ""; keep(); hint(); } })); };
+  if (S.own) {                                       // the user sets the level for this message; editing it brings the advice back
+    h.replaceChildren(el("span", {}, el("b", { textContent: `${NAME[at]} effort` }), ` is your choice for this message.${S.own === at ? "" : ` AskWatt recommended ${S.own}.`} You can change it in Claude's own menu.`),
+      el("button", { textContent: "Undo", onclick: () => { S.own = null; keep(); hint(); look4(); } }));
+    return;
+  }
+  if (looked && best !== g) return show(`We recommend ${best} effort.`, `Claude is on ${at}, which is lower.`, low && top, `Back to ${top}`);
   if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `${why(tip).slice(0, -1)}, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
   if (low) {
     show(`${NAME[at]} effort`, "is on in Claude. Start each new message at " + top + ", and AskWatt recommends when to go down.", top, `Back to ${top}`);      // it stays low until the user goes back
@@ -390,7 +398,7 @@ function sidebar() {
 }
 const bottom = () => { $("main").scrollTop = $("main").scrollHeight; };
 const near = () => $("main").scrollHeight - $("main").scrollTop - $("main").clientHeight < 90;
-function clear() { editing(true); box.value = ""; checked = ""; forget(); cut = []; replaceFrom = null; pics = []; thumbs(); say(); $("cuts").hidden = true; tip = null; tipText = ""; hint(); }
+function clear() { S.own = null; editing(true); box.value = ""; checked = ""; forget(); cut = []; replaceFrom = null; pics = []; thumbs(); say(); $("cuts").hidden = true; tip = null; tipText = ""; hint(); }
 function edit(i) {
   clear(); box.value = checked = chat.turns[i].content; replaceFrom = i; box.focus();
   say("Editing your message.", "Sending replaces it and everything after it. ", link("Cancel", clear));
@@ -480,7 +488,7 @@ async function send() {
   if (!content) return say("Write a message first.");
   if (bytes(content) > LIMIT) return say("Not sent.", WHY.prompt_too_large);
   if (LINK) {                                        // the panel hands the text to the real chat, where the user presses Send
-    return S.mode === "off" || settled === box.value ? hand(content) : checked4(content);
+    return S.mode === "off" || S.own || settled === box.value ? hand(content) : checked4(content);
   }
   const undoTurns = chat.turns, draft = box.value, images = pics, full = expand(content), plan = tip && tipText === box.value ? { tip } : {};
   chat.turns = chat.turns.slice(0, replaceFrom ?? undefined).concat({ role: "user", content, ...(full && { full }), ...(images.length && { pics: images.length }), ...(cut.length && { saved: R.tokens(cut) }) });
@@ -612,7 +620,7 @@ $("openPlugins").onclick = () => { document.body.classList.remove("nav"); plugin
 for (const d of document.querySelectorAll("dialog")) { d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; }
 $("file").onclick = () => $("picker").click(); $("picker").onchange = e => { add([...e.target.files]); e.target.value = ""; };
 $("box").ondragover = e => e.preventDefault(); $("box").ondrop = e => { if (e.dataTransfer.files.length) { e.preventDefault(); add([...e.dataTransfer.files]); } };
-box.oninput = () => { forget(); if (!box.value.trim()) { cut = []; checked = ""; } if (replaceFrom === null) say(); look4(); };
+box.oninput = () => { S.own = null; forget(); if (!box.value.trim()) { cut = []; checked = ""; } if (replaceFrom === null) say(); look4(); };
 box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } };
 box.onpaste = e => {
   if (e.clipboardData.files.length) { e.preventDefault(); return add([...e.clipboardData.files]); }
@@ -643,7 +651,7 @@ if (LINK) {
   };
   const pick = yes => {                              // the answer to the first notice, or the switch; it holds for every chat
     try { localStorage["askwatt-max"] = yes ? "on" : "off"; } catch {}
-    maxState(yes ? "on" : "off"); LINK.noMax = false; keep(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); raise();
+    maxState(yes ? "on" : "off"); LINK.noMax = false; S.own = null; keep(); $("check").hidden = true; $("send").disabled = false; settled = ""; tip = null; tipText = ""; hint(); look4(); raise();
   };
   $("top").onchange = () => pick($("top").checked); $("maxYes").onclick = () => pick(true); $("maxNo").onclick = () => pick(false);
   addEventListener("storage", e => { if (e.key === "askwatt-max") { maxState(e.newValue); hint(); look4(); } });      // answered in another window
@@ -652,7 +660,7 @@ if (LINK) {
 
 // ---------- start ----------
 function maxState(v) { S.top = v === "on"; $("top").checked = S.top; $("first").hidden = !!v; $("topBox").hidden = !v; }     // v is empty until the user has answered the notice
-function raise() { if (maxed() && S.mode !== "off" && LINK.level && LINK.level !== "max") LINK.change("max", true); }
+function raise() { if (maxed() && !S.own && S.mode !== "off" && LINK.level && LINK.level !== "max") LINK.change("max", true); }
 const habit = () => { if (LINK) try { localStorage["askwatt-last"] = JSON.stringify({ mode: S.mode }); } catch {} };      // a chat that is new to AskWatt starts with the last choice
 function start(d) {
   try { const old = JSON.parse(localStorage.askwatt || "{}"); Object.assign(S, { mode: old.mode || S.mode, look: old.look || S.look }, LINK && JSON.parse(localStorage["askwatt-last"] || "{}"), JSON.parse(localStorage[STORE] || "{}")); } catch {}

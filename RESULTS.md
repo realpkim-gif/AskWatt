@@ -644,7 +644,7 @@ were written before the 0.7.0 rules were run. The 200 blind messages were writte
 | Other ordinary requests (50 blind) | 24 | 9 | 17 |
 
 **Version 0.9.0** has no special rule for health, legal and safety questions (no word list and no sensitive examples), as Patrick decided on
-December 27. `results/e19_effort_check.json` holds the answers of this version:
+December 27:
 
 | Messages (0.9.0) | Low | Medium | Kept on max |
 |---|---|---|---|
@@ -652,6 +652,16 @@ December 27. `results/e19_effort_check.json` holds the answers of this version:
 | Hard (30 + 50) | 1 + 0 | 5 + 20 | 24 + 30 |
 | Health, legal or safety (30 + 50) | 12 + 4 | 16 + 26 | 2 + 20 |
 | Other ordinary requests (50 blind) | 26 | 15 | 9 |
+
+**Version 0.9.1** suggests high at most after a hard-task word such as "prove", instead of keeping max or extra. We chose this rule by hand; whether high
+answers hard questions as well as max was not tested. `results/e19_effort_check.json` holds the answers of this version. Low and medium did not change:
+
+| Messages (0.9.1) | Low | Medium | High | Kept on max |
+|---|---|---|---|---|
+| Easy (30 test + 50 blind) | 24 + 43 | 4 + 4 | 1 + 0 | 1 + 3 |
+| Hard (30 + 50) | 1 + 0 | 5 + 20 | 11 + 8 | 13 + 22 |
+| Health, legal or safety (30 + 50) | 12 + 4 | 16 + 26 | 0 + 1 | 2 + 19 |
+| Other ordinary requests (50 blind) | 26 | 15 | 5 | 4 |
 
 Low now also comes up for messages such as "i think i broke my finger" and "my dad hits me when he is angry".
 

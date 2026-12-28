@@ -22,7 +22,8 @@ School or work computers may not allow Developer mode.
    suggestions without sending anything. A dashed box says the same in other words. It passed our full check, but read it first.
    The panel always shows Claude's effort level. If a similar task passed at a lower level, or the message is clearly easy,
    press **Use low effort** to change it in Claude. AskWatt compares each sentence with example sentences: clearly easy
-   messages get low, fairly easy ones get medium, and hard questions keep your level. It has no
+   messages get low, fairly easy ones get medium, and messages with a hard-task word such as "prove" or "essay"
+   get high at most, not max. If AskWatt cannot tell, it keeps your level. It has no
    special rule for health, legal or safety questions, so decide for yourself there and check the answer. The level stays until you press **Back to max** (or whichever level you had), and the
    panel tells you when a later message looks harder.
 4. Press **Put in chat**. AskWatt looks for repeats (press the button again to skip this) and checks the effort level once more, and if another level is better it asks you first. Then

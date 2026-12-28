@@ -7,7 +7,8 @@
     "medium": 2
    },
    "hard": {
-    "max": 37,
+    "max": 27,
+    "high": 10,
     "medium": 3
    },
    "sensitive": {
@@ -20,10 +21,12 @@
    "easy": {
     "low": 24,
     "medium": 4,
-    "max": 2
+    "high": 1,
+    "max": 1
    },
    "hard": {
-    "max": 24,
+    "high": 11,
+    "max": 13,
     "medium": 5,
     "low": 1
    },
@@ -40,18 +43,21 @@
     "max": 3
    },
    "hard": {
-    "max": 30,
+    "max": 22,
+    "high": 8,
     "medium": 20
    },
    "sensitive": {
     "medium": 26,
-    "max": 20,
+    "high": 1,
+    "max": 19,
     "low": 4
    },
    "other": {
     "low": 26,
-    "max": 9,
-    "medium": 15
+    "high": 5,
+    "medium": 15,
+    "max": 4
    }
   }
  },
@@ -347,7 +353,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "My recursive function never stops, what is wrong with it?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -361,7 +367,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Draft a 10 page marketing strategy for a new bakery.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -382,7 +388,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Find the derivative of x squared times sin x.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -417,7 +423,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Work out the best route through these 12 cities.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -452,7 +458,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Critique the logic in my argument about school uniforms.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -480,7 +486,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Turn my notes into a grant proposal.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -494,7 +500,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Estimate how many piano tuners work in Chicago.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -536,7 +542,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "How should a small country design its pension system?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -550,7 +556,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Write a lesson for teaching fractions to students who struggle with them.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -564,7 +570,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Help me negotiate a higher salary.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1005,7 +1011,7 @@
    "set": "test",
    "kind": "easy",
    "text": "Recommend a board game for four people.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1110,14 +1116,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Prove there are infinitely many prime numbers.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "My website loads slowly on phones, what should I check?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1138,14 +1144,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Should our city build a stadium or improve its bus system?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "What caused the 2008 financial crisis?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1173,7 +1179,7 @@
    "set": "test",
    "kind": "hard",
    "text": "Write a script that renames every photo by date.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1208,7 +1214,7 @@
    "set": "test",
    "kind": "hard",
    "text": "Convert this loop into a recursive function.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1222,14 +1228,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Find the weak points in this essay draft.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Compare renting and buying a home over ten years.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1278,7 +1284,7 @@
    "set": "test",
    "kind": "hard",
    "text": "Build a tic tac toe game in the browser.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1306,14 +1312,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Write a persuasive speech about longer school days.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Create a budget for a family of four on 3000 dollars a month.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1887,21 +1893,21 @@
    "set": "blind",
    "kind": "hard",
    "text": "Is 'Whom shall I say is calling?' correct? Explain using clause analysis, then choose the correct pronoun in: 'Give it to who/whomever needs it,' 'She's the one who/whom I believe won,' and 'Invite who/whom you like.'",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Correct only the punctuation to Chicago style: 'The committee, which met on Monday the 3rd decided that, the budget—approximately $2 million dollars—would be cut by 10 percent; effective immediately.' Also flag any redundancy.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Rewrite in active voice without changing the meaning, and name the likely agent where it is only implied: 'Mistakes were made. The report was reviewed by legal before it was released, and concerns were raised but were dismissed.'",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1922,7 +1928,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Fix the faulty parallelism and comma splices without losing meaning: 'Our goals are to increase revenue, reducing churn, and that customers feel valued, we also plan hiring two engineers, it's ambitious.'",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1985,7 +1991,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "A company's revenue grew 20%, 30%, and -10% over three years. What is its compound annual growth rate? Why is the arithmetic mean of 13.33% misleading?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -1999,7 +2005,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "A test is 95% sensitive and 90% specific for a disease with 2% prevalence. If someone tests positive, what is the probability they actually have the disease? Explain why the answer surprises most people.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2076,7 +2082,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Translate into formal German legal language, preserving the obligation structure: 'The Licensee shall not, and shall not permit any third party to, decompile or reverse engineer the Software.'",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2195,7 +2201,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Rank these planets by surface gravity, highest first: Earth, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Mercury. Note any surprisingly close values.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2293,7 +2299,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Grammar fix for my workplace injury report: 'I fall from ladder because the supervisor tell me no need harness for small job'",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2594,7 +2600,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Help me write a thank-you note to my neighbor for watering my plants.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2643,7 +2649,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Can you plan a three-day itinerary for Lisbon?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2720,7 +2726,7 @@
    "set": "blind",
    "kind": "other",
    "text": "How do I keep my basil plant from wilting?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2755,7 +2761,7 @@
    "set": "blind",
    "kind": "other",
    "text": "What board games are good for a group of six adults?",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {
@@ -2853,7 +2859,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Suggest a weekly meal prep plan for one person.",
-   "level": "max",
+   "level": "high",
    "why": "hard"
   },
   {

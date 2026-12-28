@@ -1,6 +1,6 @@
 """Review mode: EcoPrompt suggests repeated sentences, the user decides which ones to delete.
 
-    from ecoprompt.review import suggest, apply_choices
+    from askwatt.review import suggest, apply_choices
     s = suggest(text, is_rag=True)                  # nothing is deleted yet
     r = apply_choices(text, [x["id"] for x in s["suggestions"] if user_says_delete(x)])
 

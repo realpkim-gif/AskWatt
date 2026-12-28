@@ -25,9 +25,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ecoprompt.config import DATA, DATA_CACHE, QA_LLM_NAME, ROOT, SEED  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.config import DATA, DATA_CACHE, QA_LLM_NAME, ROOT, SEED  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
 
 log = get_logger("e14b_total_energy_measured")
 REPS = 3
@@ -195,7 +195,7 @@ def figure(out):
     fig.suptitle("MEASURED total GPU energy vs no compression (Qwen2.5-3B answering, laptop RTX 4060); "
                  "whiskers = paired bootstrap 95% CI", fontsize=9)
     fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "fig_total_energy_measured.png")
+    fig.savefig(ROOT / "results" / "figures" / "fig_total_energy_measured.png")
 
 
 if __name__ == "__main__":

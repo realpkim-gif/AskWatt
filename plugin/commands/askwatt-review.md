@@ -1,7 +1,7 @@
 ---
 description: Suggest repeated sentences in a file and let the user choose which ones to delete
 argument-hint: <file path> [eco|super]
-allowed-tools: mcp__ecoprompt__suggest_deletions, mcp__ecoprompt__delete_chosen
+allowed-tools: mcp__askwatt__suggest_deletions, mcp__askwatt__delete_chosen
 ---
 
 Review the repeats in this file with the user: $ARGUMENTS

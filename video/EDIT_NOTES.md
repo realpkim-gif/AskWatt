@@ -15,7 +15,7 @@ Edward's recording describes the old version, so this part is no longer true.
 
 **Leave these off the screen too:**
 
-- `askwatt-web/match.js` beside `effort-examples.json` with "easy / hard / sensitive"
+- `extension/panel/match.js` beside `effort-examples.json` with "easy / hard / sensitive"
 - "I smell gas in my apartment."
 - "18 of 40 -> 0 of 40", "17 of 20" and "60 test messages written by Claude"
 

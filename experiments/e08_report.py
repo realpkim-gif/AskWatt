@@ -1,6 +1,6 @@
 """E08 - Figures and summary tables from the saved results (no new computation on models).
 
-Reads results/*.json and data_cache/derived/* ; writes figures/*.png and results/tables.md.
+Reads results/*.json and data_cache/derived/* ; writes results/figures/*.png and results/tables.md.
 Natural deletions made by the pipelines are scored with Claude's labels in
 data_cache/derived/claude_labels_e2e.txt (when present).
 """
@@ -16,9 +16,9 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt import calibration as cal  # noqa: E402
-from ecoprompt.config import DATA_CACHE, FIGURES, PRICE_IN, PRICE_OUT, RESULTS  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt import calibration as cal  # noqa: E402
+from askwatt.config import DATA_CACHE, FIGURES, PRICE_IN, PRICE_OUT, RESULTS  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
 
 log = get_logger("e08_report")
 DERIVED = DATA_CACHE / "derived"

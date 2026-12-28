@@ -1,4 +1,4 @@
-// Finds exact copies of sentences. Same rules as ecoprompt/text.py: the first copy stays, and code, links,
+// Finds exact copies of sentences. Same rules as askwatt/text.py: the first copy stays, and code, links,
 // quotations and very short sentences are never removed. No AI model and no network. New here: code() also finds code that was pasted without ``` marks.
 // "loose" is for repeats that the user looks at first: it also takes two-word sentences and ones that start in lower case.
 // Without it, only complete sentences count, so a repeated row of data, item of a list,

@@ -23,12 +23,12 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import DATA, DATA_CACHE, PRIVATE, SEED  # noqa: E402
-from ecoprompt.cosine import greedy_full, normalize_rows  # noqa: E402
-from ecoprompt.encoder import encode  # noqa: E402
-from ecoprompt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.text import exact_dedup, segment  # noqa: E402
-from ecoprompt import vetoes  # noqa: E402
+from askwatt.config import DATA, DATA_CACHE, PRIVATE, SEED  # noqa: E402
+from askwatt.cosine import greedy_full, normalize_rows  # noqa: E402
+from askwatt.encoder import encode  # noqa: E402
+from askwatt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
+from askwatt.text import exact_dedup, segment  # noqa: E402
+from askwatt import vetoes  # noqa: E402
 
 log = get_logger("e01_build_pairs")
 DERIVED = DATA_CACHE / "derived"

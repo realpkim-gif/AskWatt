@@ -1,9 +1,9 @@
-"""E18 - The side panel's own full check (askwatt-web/rules.js and match.js), run in a real browser (headless Edge or Chrome).
+"""E18 - The side panel's own full check (extension/panel/rules.js and match.js), run in a real browser (headless Edge or Chrome).
 
   safety : AskWattVerify on the 1,773 E04 test pairs
   energy : the time it takes and the text it removes on the 340 E09 prompts, at 15 W for the computer and 0.8 J per token read
 
-Run after askwatt-web/make_model.py: python experiments/e18_panel_check.py     (about 7 minutes)
+Run after extension/panel/make_model.py: python experiments/e18_panel_check.py     (about 7 minutes)
 Writes results/e18_panel_check.json. The browser runs three workers at a time for safety and two for energy.
 """
 import json

@@ -13,7 +13,7 @@ from .api import savings_report as _report
 from .review import apply_choices, suggest
 
 server = MCPServer(
-    name="ecoprompt",
+    name="askwatt",
     instructions=("Removes sentences that are verified to be redundant from long natural-language context "
                   "(documents, retrieved passages, logs, transcripts) before it is used, so fewer tokens are "
                   "processed. Code, URLs, quotes and the instruction itself are never changed."),

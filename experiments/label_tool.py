@@ -1,7 +1,7 @@
 """Blind human labelling of EcoPrompt deletion decisions.
 
-    python tools/label_tool.py build              -> data/private/labeling/label.html (open in any browser)
-    python tools/label_tool.py score FILE.json    -> results/e11_human_labels.json (aggregates only)
+    python experiments/label_tool.py build              -> data/private/labeling/label.html (open in any browser)
+    python experiments/label_tool.py score FILE.json    -> results/e11_human_labels.json (aggregates only)
 
 The page shows a kept REFERENCE sentence and a CANDIDATE sentence that EcoPrompt deleted (or would delete) and asks
 one question: "If the candidate is deleted and only the reference is kept, is any information lost?"
@@ -40,8 +40,8 @@ def key(ref, cand):
 
 def load_items():
     sys.path.insert(0, str(ROOT))
-    from ecoprompt.risk import RiskModel
-    rm = RiskModel.load(ROOT / "artifacts" / "risk_model.json")
+    from askwatt.risk import RiskModel
+    rm = RiskModel.load(ROOT / "results" / "models" / "risk_model.json")
     feats = pd.read_csv(D / "pairs_features.csv", keep_default_na=False)
     feats["H"] = feats["veto_pass"].astype(str).str.lower().isin(["true", "1"]) & (feats.cos >= rm.screen)
     feats["p"] = rm.prob(feats.cos.values, feats.ent.values, feats.length.values).numpy()

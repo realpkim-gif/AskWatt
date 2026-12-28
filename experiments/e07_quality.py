@@ -19,8 +19,8 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import DATA, DATA_CACHE, QA_LLM_NAME, SEED  # noqa: E402
-from ecoprompt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
+from askwatt.config import DATA, DATA_CACHE, QA_LLM_NAME, SEED  # noqa: E402
+from askwatt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
 
 log = get_logger("e07_quality")
 DERIVED = DATA_CACHE / "derived"

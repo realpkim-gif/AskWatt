@@ -3,10 +3,10 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ecoprompt"
+name = "askwatt"
 version = "0.2.0"
 description = "Verified semantic prompt compression: delete only sentences proven redundant, calibrated for safety."
-readme = "ecoprompt-plugin/README.md"
+readme = "plugin/README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
@@ -21,11 +21,11 @@ dependencies = [
 mcp = ["mcp>=2.0"]
 
 [project.scripts]
-ecoprompt = "ecoprompt.cli:main"
-ecoprompt-mcp = "ecoprompt.mcp_server:main"
+askwatt = "askwatt.cli:main"
+askwatt-mcp = "askwatt.mcp_server:main"
 
 [tool.setuptools]
-packages = ["ecoprompt"]
+packages = ["askwatt"]
 
 [tool.setuptools.package-data]
-ecoprompt = ["assets/*.json"]
+askwatt = ["assets/*.json"]

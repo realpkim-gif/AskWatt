@@ -2,7 +2,7 @@
 A third file holds the vectors of the example messages in effort-examples.json (kind 0 easy, 1 hard) and of the tested tasks.
 The nli-*.bin files hold the entailment model of the full check (nli-MiniLM2-L6-H768), packed the same way.
 
-Run from the repository root: python askwatt-web/make_model.py
+Run from the repository root: python extension/panel/make_model.py
 """
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ save("minilm-layers.bin", sorted(sd.items()), 8)
 examples = json.loads((OUT / "effort-examples.json").read_text(encoding="utf8"))
 kind = [k for k, name in enumerate(("easy", "hard")) for _ in examples[name]]
 vectors = m.encode([t for name in ("easy", "hard") for t in examples[name]], normalize_embeddings=True)
-tasks = [t["task"] for t in json.loads((OUT.parent / "results" / "e17_effort_levels.json").read_text(encoding="utf8"))["tasks"]]
+tasks = [t["task"] for t in json.loads((OUT.parent.parent / "results" / "e17_effort_levels.json").read_text(encoding="utf8"))["tasks"]]
 save("minilm-examples.bin", [("examples", vectors), ("tasks", m.encode(tasks, normalize_embeddings=True))], 8, kind=kind, tasks=tasks)
 
 name = "cross-encoder/nli-MiniLM2-L6-H768"

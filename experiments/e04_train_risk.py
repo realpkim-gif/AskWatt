@@ -19,10 +19,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt import calibration as cal  # noqa: E402
-from ecoprompt.config import ALPHA, ARTIFACTS, DATA_CACHE, SCREEN_GRID  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.risk import RiskModel, fit_logistic  # noqa: E402
+from askwatt import calibration as cal  # noqa: E402
+from askwatt.config import ALPHA, ARTIFACTS, DATA_CACHE, SCREEN_GRID  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.risk import RiskModel, fit_logistic  # noqa: E402
 
 log = get_logger("e04_train_risk")
 DERIVED = DATA_CACHE / "derived"

@@ -232,8 +232,8 @@ prompts.csv
 logs/*_stdout.txt
 __pycache__/
 
-# The panel's two models, rebuilt by askwatt-web/make_model.py
-askwatt-web/minilm-*.bin
-askwatt-web/nli-*.bin
-# The side panel's download, made by askwatt-extension/build.py
-askwatt-extension/askwatt-panel.zip
+# The panel's two models, rebuilt by extension/panel/make_model.py
+extension/panel/minilm-*.bin
+extension/panel/nli-*.bin
+# The side panel's download, made by extension/build.py
+extension/askwatt-panel.zip

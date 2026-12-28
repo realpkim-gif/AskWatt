@@ -6,9 +6,9 @@ DATA_CACHE = ROOT / "data_cache"
 DATA = ROOT / "data"            # derived datasets (pairs, splits, labels)
 PRIVATE = DATA / "private"      # never committed (raw Claude Code history)
 RESULTS = ROOT / "results"      # JSON / CSV results
-FIGURES = ROOT / "figures"
+FIGURES = ROOT / "results" / "figures"
 LOGS = ROOT / "logs"
-ARTIFACTS = ROOT / "artifacts"  # frozen model artifacts (risk weights, PCA basis, gate)
+ARTIFACTS = ROOT / "results" / "models"  # frozen model artifacts (risk weights, PCA basis, gate)
 
 if (ROOT / "experiments").is_dir():      # research checkout only; an installed package creates nothing
     for _p in (DATA, PRIVATE, RESULTS, FIGURES, LOGS, ARTIFACTS):
@@ -21,7 +21,7 @@ ENCODER_NAME = "sentence-transformers/all-mpnet-base-v2"   # d = 768, 12 layers
 NLI_NAME = "cross-encoder/nli-MiniLM2-L6-H768"             # premise = retained, hypothesis = candidate
 EMBED_DIM = 768
 
-# Downstream quality model (local proxy for Claude; see RESULTS.md)
+# Downstream quality model (local proxy for Claude; see results/README.md)
 QA_LLM_NAME = "Qwen/Qwen2.5-3B-Instruct"
 EXTRACTIVE_QA_NAME = "deepset/roberta-base-squad2"
 

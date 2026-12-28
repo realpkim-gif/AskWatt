@@ -25,13 +25,13 @@ import psutil
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import ARTIFACTS, DATA, DATA_CACHE, LLMLINGUA2_NAME, PRIVATE, SEED  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pca import PCABasis  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
-from ecoprompt.text import segment  # noqa: E402
-from ecoprompt.tokens import count_tokens  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA, DATA_CACHE, LLMLINGUA2_NAME, PRIVATE, SEED  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pca import PCABasis  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
+from askwatt.text import segment  # noqa: E402
+from askwatt.tokens import count_tokens  # noqa: E402
 
 log = get_logger("e06_end_to_end")
 DERIVED = DATA_CACHE / "derived"

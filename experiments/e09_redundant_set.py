@@ -12,7 +12,7 @@ redundancy that occurs naturally in real LLM workloads - NOTHING is injected by 
 
 All frozen artefacts (tau, lambda, risk weights, gate) come from E04/E05; nothing is re-tuned on this set.
 Methods: none | exact | learned (EcoPrompt) | llmlingua2@matched (same per-prompt token budget as EcoPrompt)
-| llmlingua2@0.7.  Every semantic deletion is written out for human labelling (tools/label_tool.py).
+| llmlingua2@0.7.  Every semantic deletion is written out for human labelling (experiments/label_tool.py).
 """
 import hashlib
 import json
@@ -27,12 +27,12 @@ import torch
 from huggingface_hub import hf_hub_download
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import ARTIFACTS, DATA, DATA_CACHE, LLMLINGUA2_NAME, SEED  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
-from ecoprompt.text import segment  # noqa: E402
-from ecoprompt.tokens import count_tokens  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA, DATA_CACHE, LLMLINGUA2_NAME, SEED  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
+from askwatt.text import segment  # noqa: E402
+from askwatt.tokens import count_tokens  # noqa: E402
 
 log = get_logger("e09_redundant_set")
 OUT = DATA_CACHE / "derived" / "redundant"

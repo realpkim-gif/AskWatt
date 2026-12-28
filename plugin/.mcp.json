@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "askwatt": {
+      "command": "uvx",
+      "args": ["--from", "askwatt[mcp] @ git+https://github.com/realpkim-gif/AskWatt", "askwatt-mcp"]
+    }
+  }
+}

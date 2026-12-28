@@ -7,11 +7,11 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt import calibration as cal, vetoes  # noqa: E402
-from ecoprompt.cosine import cosine, greedy_full, greedy_full_gram, normalize_rows  # noqa: E402
-from ecoprompt.pca import fit_pca, greedy_pca, modeled_work, theoretical_crossover  # noqa: E402
-from ecoprompt.risk import fit_logistic  # noqa: E402
-from ecoprompt.text import exact_dedup, reconstruct, segment  # noqa: E402
+from askwatt import calibration as cal, vetoes  # noqa: E402
+from askwatt.cosine import cosine, greedy_full, greedy_full_gram, normalize_rows  # noqa: E402
+from askwatt.pca import fit_pca, greedy_pca, modeled_work, theoretical_crossover  # noqa: E402
+from askwatt.risk import fit_logistic  # noqa: E402
+from askwatt.text import exact_dedup, reconstruct, segment  # noqa: E402
 
 
 def test_cosine_matches_definition():

@@ -9,7 +9,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-WEB = Path(__file__).resolve().parent.parent / "askwatt-web"
+WEB = Path(__file__).resolve().parent.parent / "extension/panel"
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
 
 

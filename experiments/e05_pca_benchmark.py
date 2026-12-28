@@ -22,10 +22,10 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import ARTIFACTS, DATA_CACHE, EMBED_DIM, SEED  # noqa: E402
-from ecoprompt.cosine import greedy_full, greedy_full_gram, normalize_rows  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pca import fit_pca, greedy_pca, modeled_work, theoretical_crossover  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA_CACHE, EMBED_DIM, SEED  # noqa: E402
+from askwatt.cosine import greedy_full, greedy_full_gram, normalize_rows  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pca import fit_pca, greedy_pca, modeled_work, theoretical_crossover  # noqa: E402
 
 log = get_logger("e05_pca_benchmark")
 DERIVED = DATA_CACHE / "derived"
@@ -152,7 +152,7 @@ def main():
     lat.to_csv(DERIVED / "pca_latency_raw.csv", index=False)
 
     # encoding cost for the same n (shared work C), GPU and CPU
-    from ecoprompt.encoder import load_encoder
+    from askwatt.encoder import load_encoder
     texts = D["text"]
     enc_rows = []
     for dev in (["cuda"] if torch.cuda.is_available() else []) + ["cpu"]:

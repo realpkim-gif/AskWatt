@@ -2,7 +2,7 @@
 
     python experiments/e17_effort_levels.py ask      # asks Claude through Claude Code; a stopped run continues where it was
     python experiments/e17_effort_levels.py sheet    # Grammar and Translate answers in random order, without the level, for grading
-    python experiments/e17_effort_levels.py score    # results/e17_effort_levels.json and askwatt-web/tasks.js (then run askwatt-web/make_model.py)
+    python experiments/e17_effort_levels.py score    # results/e17_effort_levels.json and extension/panel/tasks.js (then run extension/panel/make_model.py)
 
 Questions and keys: experiments/effort_level_questions.json, made before any answers. The last 10 of each type are harder.
 No tools, a one-line system prompt. Percent, Convert and Sort are graded with computed keys. Grammar and Translate were graded by Claude
@@ -113,7 +113,7 @@ def score():
         out["tasks"].append(t)
     (ROOT / "results" / "e17_effort_levels.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf8")
     rows = ",\n".join("  " + json.dumps([t["type"], t["task"], [r["tokens"] * (1 if r["right"] else -1) for r in t["levels"].values()]], ensure_ascii=False) for t in out["tasks"])
-    (ROOT / "askwatt-web" / "tasks.js").write_text(TASKS % (len(QUESTIONS), rows), encoding="utf8", newline="\n")
+    (ROOT / "extension/panel" / "tasks.js").write_text(TASKS % (len(QUESTIONS), rows), encoding="utf8", newline="\n")
     for name, d in [("all", out["total"]), *out["types"].items()]:
         print(f"{name:10}", *[f"{k} {r['right']}/{r['n']} {r['tokens'] / r['n']:.0f}  " for k, r in d.items()])
     for w in out["wrong"]:

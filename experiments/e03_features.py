@@ -13,13 +13,13 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt import vetoes  # noqa: E402
-from ecoprompt.config import DATA_CACHE  # noqa: E402
-from ecoprompt.cosine import cosine  # noqa: E402
-from ecoprompt.encoder import encode  # noqa: E402
-from ecoprompt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.tokens import count_tokens  # noqa: E402
-from ecoprompt.verifier import entailment  # noqa: E402
+from askwatt import vetoes  # noqa: E402
+from askwatt.config import DATA_CACHE  # noqa: E402
+from askwatt.cosine import cosine  # noqa: E402
+from askwatt.encoder import encode  # noqa: E402
+from askwatt.logging_utils import Timer, get_logger, save_json, set_seed  # noqa: E402
+from askwatt.tokens import count_tokens  # noqa: E402
+from askwatt.verifier import entailment  # noqa: E402
 
 log = get_logger("e03_features")
 DERIVED = DATA_CACHE / "derived"

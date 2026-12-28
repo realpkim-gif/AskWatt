@@ -1,12 +1,12 @@
-"""Command line:  ecoprompt compress FILE [-o OUT] [--mode eco|super] [--rag] [--show]
-               ecoprompt report"""
+"""Command line:  askwatt compress FILE [-o OUT] [--mode eco|super] [--rag] [--show]
+               askwatt report"""
 import argparse
 import json
 import sys
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="ecoprompt", description="Verified semantic prompt compression.")
+    ap = argparse.ArgumentParser(prog="askwatt", description="Verified semantic prompt compression.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("compress", help="compress a text file (or - for stdin)")
     c.add_argument("file")
@@ -37,11 +37,11 @@ def main(argv=None):
     else:
         sys.stdout.write(r["text"])
     err = sys.stderr
-    print(f"\n[ecoprompt] {r['tokens_in']} -> {r['tokens_out']} tokens (-{r['reduction_pct']}%), "
+    print(f"\n[askwatt] {r['tokens_in']} -> {r['tokens_out']} tokens (-{r['reduction_pct']}%), "
           f"{len(r['exact_duplicates_removed'])} exact + {len(r['semantic_deletions'])} verified deletions, "
           f"{r['seconds']}s, mode {r['mode']}{'; ' + r['skipped'] if r['skipped'] else ''}", file=err)
     if r.get("energy_note"):
-        print(f"[ecoprompt] note: {r['energy_note']}", file=err)
+        print(f"[askwatt] note: {r['energy_note']}", file=err)
     if a.show:
         for d in r["semantic_deletions"]:
             print(f"  - DELETED: {d['deleted']}\n    KEPT:    {d['kept']}\n    cos={d['cosine']} "

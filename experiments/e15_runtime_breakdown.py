@@ -16,10 +16,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ecoprompt.config import ARTIFACTS, DATA_CACHE, ROOT  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
-from ecoprompt.text import segment  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA_CACHE, ROOT  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
+from askwatt.text import segment  # noqa: E402
 
 log = get_logger("e15_runtime_breakdown")
 D = DATA_CACHE / "derived" / "redundant"
@@ -97,7 +97,7 @@ def figure(out):
     ax.legend(fontsize=7.5, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.45, -0.22))
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "fig_runtime_breakdown.png", bbox_inches="tight")
+    fig.savefig(ROOT / "results" / "figures" / "fig_runtime_breakdown.png", bbox_inches="tight")
 
 
 if __name__ == "__main__":

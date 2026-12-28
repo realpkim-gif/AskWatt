@@ -25,11 +25,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ecoprompt import calibration as cal  # noqa: E402
-from ecoprompt.config import ARTIFACTS, DATA_CACHE, ROOT  # noqa: E402
-from ecoprompt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
-from ecoprompt.pipeline import Gate, Policy, compress  # noqa: E402
-from ecoprompt.risk import RiskModel  # noqa: E402
+from askwatt import calibration as cal  # noqa: E402
+from askwatt.config import ARTIFACTS, DATA_CACHE, ROOT  # noqa: E402
+from askwatt.logging_utils import get_logger, save_json, set_seed  # noqa: E402
+from askwatt.pipeline import Gate, Policy, compress  # noqa: E402
+from askwatt.risk import RiskModel  # noqa: E402
 
 log = get_logger("e14_nli_ablation_energy")
 D = DATA_CACHE / "derived" / "redundant"
@@ -205,7 +205,7 @@ def figure(out):
     ax.set_title("Speed on a laptop RTX 4060", fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(ROOT / "figures" / "fig_nli_ablation_energy.png")
+    fig.savefig(ROOT / "results" / "figures" / "fig_nli_ablation_energy.png")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ RTX 4060 (8 GB). Logs: `logs/<script>.log` (git-ignored). Results: `results/*.js
 
 ## 2026-12-17 to 18: first full run (E00–E08)
 
-Detail is in [RESULTS.md](../RESULTS.md) §1–10.
+Detail is in [RESULTS.md](../results/README.md) §1–10.
 
 - Data: 228 private Claude Code prompts (redacted, never committed) + LongBench + SQuAD 2.0, split by source
   group (train / calib / test).

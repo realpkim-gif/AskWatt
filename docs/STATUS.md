@@ -17,7 +17,7 @@ deletes when it can show the deletion is safe. Pipeline:
 
 The goal is safe token (API cost) reduction. Energy saving is a conditional side benefit (see below).
 
-## Main results so far (details in [RESULTS.md](RESULTS.md))
+## Main results so far (details in [results/README.md](../results/README.md))
 
 | Question | Answer |
 |---|---|
@@ -31,8 +31,8 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 ## Latest work (Dec 25): AskWatt paper, side panel and MiniLM
 
 - **Deadline:** December 28, 2026 (confirmed by Patrick on Dec 25).
-- **Challenge entry:** `paper/askwatt/` merges EcoPrompt with our mentor's AskWatt draft (title page + 10 pages).
-- **Side panel:** `askwatt-extension/` is the product, a browser extension beside a real Claude chat, separate for each
+- **Challenge entry:** `paper/` merges EcoPrompt with our mentor's AskWatt draft (title page + 10 pages).
+- **Side panel:** `extension/` is the product, a browser extension beside a real Claude chat, separate for each
   chat. It removes exact copies, suggests reworded repeats (MiniLM + rules, 92% safe on the E04 test pairs, user decides)
   and suggests the lowest effort level that passed shared tests. One button switches Claude's level and another switches it
   back. The user presses Send. Version 0.5.0 deletes at the user's click, has Undo and Done, lists deletions at the bottom
@@ -41,7 +41,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   medium wrote almost the same number of tokens in the pilot. On 200 new questions written by Claude the rule lowered 49 of
   50 easy and 0 of 50 hard ones. 0.5.3 reads the level on Max (Claude's label has extra words there, so 0.4.0 to 0.5.2 did
   not), asks about the level again at Put in chat, and has a "Start each message at max" switch, off by default. 0.5.4 replaces
-  the word rule with MiniLM and 124 example sentences (`askwatt-web/effort-examples.json`): on 60 new messages written by
+  the word rule with MiniLM and 124 example sentences (`extension/panel/effort-examples.json`): on 60 new messages written by
   Claude it lowered 17 of 20 easy ones and 0 of 40 hard or sensitive ones; the word rule lowered 12, 10 and 8 of 20. It keeps
   the level when unsure, for other languages, files and follow-ups, recommends going back up for a harder message, and
   Automatic no longer deletes repeated code, data rows, list steps or text that the user wants counted or compared.
@@ -66,10 +66,10 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   easy, 26 of 80 hard (1 to low) and 58 of 80 health, legal or safety messages (16 to low). Patrick confirmed that 0.9.0 works on claude.ai (Dec 27). RESULTS §19.
   0.9.1 suggests high at most after a hard-task word such as "prove", instead of keeping max or extra. The low and medium counts did not
   change; 19 of 80 hard messages now go from max to high. 0.9.2 does the same when it cannot tell (54 of 80), so it never recommends max. Patrick confirmed that 0.9.1 and 0.9.2 work on claude.ai (Dec 27). 0.9.3 keeps long quotes, "1)" steps and links without www in Automatic mode; not tried there yet.
-- **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
-- **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
+- **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `extension/build.py`.
+- **Website:** dropped as a product (Dec 25). `extension/panel/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:
-  `/ecoprompt` and `/ecoprompt-review`.
+  `/askwatt` and `/askwatt-review`.
 - **MiniLM (E16):** 60% less checker energy than MPNet. Equally safe at the same λ, but that needs new sentences to
   confirm (RESULTS §17), so MPNet is still the encoder of the Python package. The panel uses MiniLM.
 
@@ -89,19 +89,18 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 
 | Item | Location |
 |---|---|
-| Method code | `ecoprompt/` |
+| Method code | `askwatt/` |
 | Experiments (run in order) | `experiments/e00`–`e16` |
-| Results + caveats | `RESULTS.md`, `results/*.json`, `figures/` |
+| Results + caveats | `results/README.md`, `results/*.json`, `results/figures/` |
 | Day-by-day log | `docs/LAB_NOTEBOOK.md` |
-| Claims vs evidence | `paper/claims_revised.md` |
-| Challenge entry, AskWatt (LaTeX + PDF) | `paper/askwatt/AskWatt.tex`, `.pdf` |
-| Claude Code plugin | `ecoprompt-plugin/` |
+| Challenge entry, AskWatt (LaTeX + PDF) | `paper/AskWatt.tex`, `.pdf` |
+| Claude Code plugin | `plugin/` |
 
 ## Setting up on a new laptop
 
 ```powershell
-git clone https://github.com/realpkim-gif/EcoPrompt.git
-cd EcoPrompt
+git clone https://github.com/realpkim-gif/AskWatt.git
+cd AskWatt
 git switch -c <your-new-branch>
 conda create -n EcoPrompt python=3.12 -y
 conda activate EcoPrompt
@@ -118,10 +117,10 @@ python -m pytest -q
 | `data/private/` | small | human labels (`labels_PK.json`), private Claude Code prompts | Label scoring (E11) cannot be redone |
 | API credential | — | E12 only | `ant auth login` or set `ANTHROPIC_API_KEY` yourself. Never commit a key. |
 
-Using the plugin or `ecoprompt compress FILE` needs none of the above: the frozen models ship in
-`ecoprompt/assets/` and `artifacts/`.
+Using the plugin or `askwatt compress FILE` needs none of the above: the frozen models ship in
+`askwatt/assets/` and `results/models/`.
 
-Building the paper PDF needs a LaTeX engine (we used `tectonic`): run it from `paper/askwatt/`.
+Building the paper PDF needs a LaTeX engine (we used `tectonic`): run it from `paper/`.
 
 ## Next steps
 

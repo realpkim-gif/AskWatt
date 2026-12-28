@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "ecoprompt",
+  "name": "askwatt",
   "description": "EcoPrompt: verified, energy-saving prompt compression for Claude Code.",
-  "owner": { "name": "EcoPrompt authors", "url": "https://github.com/realpkim-gif/EcoPrompt" },
+  "owner": { "name": "EcoPrompt authors", "url": "https://github.com/realpkim-gif/AskWatt" },
   "plugins": [
     {
-      "name": "ecoprompt",
+      "name": "askwatt",
       "description": "Delete only provably redundant sentences from long context before Claude reads it.",
-      "source": "./ecoprompt-plugin",
+      "source": "./plugin",
       "category": "productivity"
     }
   ]

@@ -292,15 +292,15 @@ If a message is long, AskWatt checks only the \emph{question}, because a pasted 
 
 We wanted to see whether the effort level matters for everyday tasks. With Claude's help we made 150 questions of five types: correct a sentence, find a percentage, translate into Spanish, convert a unit and sort names. In each type, 10 of the 30 were harder. Claude Opus 5.5 answered every question once at low, medium (its default \cite{effort}), high, extra and max.
 
-\textbf{All 750 answers were correct}, but the higher levels wrote more (Figure~\ref{fig:pilot}). Low used only 27\% of the tokens of max and 20\% fewer than medium. Max wrote the most in every type, from 2.4 times as many tokens as low for grammar to 4.7 times for sorting. For 450 answers we computed the correct result ourselves. Claude graded the grammar and translations without seeing the level.
+\textbf{All 750 answers were correct}, but the higher levels wrote more (Figure~\ref{fig:pilot}). Low used only 27\% of the tokens of max and 20\% fewer than medium. Max wrote the most in every type, from 2.4 times as many tokens as low for grammar to 4.7 times for sorting. For 450 answers we computed the correct result ourselves. Claude graded the grammar and translations without seeing the level. So AskWatt never recommends max: here it was no better than low. We have not tested whether max helps on hard tasks, so stopping at high is our choice, and the user can still pick max.
 
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar=1pt, width=16.2cm, height=4.5cm, bar width=13pt, ymin=0, ymax=790,
+\begin{axis}[ybar=1pt, width=16.2cm, height=3.20cm, bar width=13pt, ymin=0, ymax=790,
  symbolic x coords={Grammar,Percent,Translate,Convert,Sort}, xtick=data, ytick=\empty,
  axis y line=none, axis x line*=bottom, enlarge x limits=0.13, tick style={draw=none},
- legend style={draw=none, at={(0.02,1.0)}, anchor=north west, legend columns=5, font=\normalsize, /tikz/every even column/.append style={column sep=9pt}},
+ legend style={fill=none, draw=none, at={(0.02,1.10)}, anchor=north west, legend columns=5, font=\normalsize, /tikz/every even column/.append style={column sep=9pt}},
  legend image post style={xscale=0.6}]
 \addplot[area legend, fill=teal1!20, draw=teal1!20, nodes near coords, every node near coord/.append style={font=\normalsize, text=black}] coordinates {(Grammar,104) (Percent,42) (Translate,75) (Convert,65) (Sort,144)};
 \addplot[area legend, fill=teal1!45, draw=teal1!45] coordinates {(Grammar,122) (Percent,49) (Translate,89) (Convert,101) (Sort,175)};
@@ -313,7 +313,7 @@ We wanted to see whether the effort level matters for everyday tasks. With Claud
 
 \vspace{4pt}
 \begin{tikzpicture}
-\begin{axis}[ybar, width=15cm, height=3.1cm, bar width=34pt, ymin=0, ymax=390,
+\begin{axis}[ybar, width=15cm, height=2.50cm, bar width=34pt, ymin=0, ymax=390,
  symbolic x coords={Low,Medium,High,Extra,Max}, xtick=data, ytick=\empty,
  axis y line=none, axis x line*=bottom, enlarge x limits=0.13, tick style={draw=none},
  nodes near coords, every node near coord/.append style={font=\normalsize, text=black}]

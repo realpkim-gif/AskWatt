@@ -20,7 +20,7 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \setcounter{secnumdepth}{0}
 \setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
@@ -274,7 +274,7 @@ Table 2: Estimated average per prompt (number of prompts in parentheses). We tim
 
 By this estimate, all three types save energy. Most of it comes from exact copies, which cost almost nothing to find. The search for reworded repeats did not pay for itself alone, but the exact copies paid for it. Our first full check was heavier. With a small AI model on our laptop (Qwen2.5), it saved 11\% of the energy on overlapping passages but used about 10\% more on search results and news. So we added check 2c and replaced MPNet with MiniLM, which cut the checker's energy by 60\%. We chose MiniLM's cutoff after seeing the test results, so we still want to confirm it on new sentences. Anthropic does not publish Claude's energy use, but Claude Opus 5.5 did count 29\% fewer input tokens for the overlapping passages.
 
-\textbf{Does the answer stay good?} We compared answers before and after removing repeats on seven sets of prompts with Claude Opus 5.5. Quality held on six of them. On overlapping passages the score fell by 6.6\%, and it fell by the same amount when only exact copies were removed. In the largest drop the needed sentence was still there, so repetition may help.
+\textbf{Does the answer stay good?} We compared answers before and after removing repeats on seven sets of prompts with Claude Opus 5.5. Quality held on six of them. On overlapping passages the score fell by 6.6\%, and it fell by the same amount when only exact copies were removed. In the largest drop the needed sentence was still there, so repetition may help. This is a tradeoff: 29\% fewer tokens for a 6.6\% lower score. In \emph{Suggest only} mode, the person decides what to delete.
 
 \subsection{3.4 Overthink less: how AskWatt spots an easy question}
 
@@ -491,7 +491,7 @@ With three more weeks, here is what we would do.
 \endgroup
 \vspace{-8pt}
 
-\textbf{Use of AI tools.} We used Claude and ChatGPT to help with this project, including the research, the code and the writing. Qwen2.5, a small free AI model, was used only for experiment data: it wrote some practice sentences and answered prompts in our energy tests.
+\textbf{Use of AI tools.} We used Claude and ChatGPT to help with this project, including the research, the code and the writing. Claude also edited and animated our video and made its music. Qwen2.5, a small free AI model, was used only for experiment data: it wrote some practice sentences and answered prompts in our energy tests.
 
 \textbf{Acknowledgements.} We thank our Team Leader, Claudette Guy, for help with planning and the requirements of the challenge, and our mentors at Kean University, Dr. Daehan Kwak, for feedback on the design and the writing, and Akhil Ageer, PhD student.
 

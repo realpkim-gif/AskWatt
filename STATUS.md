@@ -63,7 +63,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   Automatic could delete a few). It lowered 71 of 80 easy, 22 of 80 hard (1 to low) and 1 of 80 sensitive messages.
   Patrick confirmed that 0.8.0 works on claude.ai (Dec 27).
   0.9.0 (published Dec 27) has no special rule for health, legal and safety questions, as Patrick decided on Dec 27. It lowered 75 of 80
-  easy, 26 of 80 hard (1 to low) and 58 of 80 health, legal or safety messages (16 to low). Not yet tried on claude.ai. RESULTS §19.
+  easy, 26 of 80 hard (1 to low) and 58 of 80 health, legal or safety messages (16 to low). Patrick confirmed that 0.9.0 works on claude.ai (Dec 27). RESULTS §19.
 - **Download:** `askwatt-panel.zip` on the GitHub releases page, made by `askwatt-extension/build.py`.
 - **Website:** dropped as a product (Dec 25). `askwatt-web/` stays because the panel is built from its files.
 - **Full check:** the panel only suggests reworded repeats. Deleting them without asking stays in the research code:
@@ -92,7 +92,6 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 | Results + caveats | `RESULTS.md`, `results/*.json`, `figures/` |
 | Day-by-day log | `docs/LAB_NOTEBOOK.md` |
 | Claims vs evidence | `paper/claims_revised.md` |
-| Final paper (LaTeX + PDF) | `paper/final/EcoPrompt_Final.tex`, `.pdf` |
 | Challenge entry, AskWatt (LaTeX + PDF) | `paper/askwatt/AskWatt.tex`, `.pdf` |
 | Claude Code plugin | `ecoprompt-plugin/` |
 
@@ -120,7 +119,7 @@ python -m pytest -q
 Using the plugin or `ecoprompt compress FILE` needs none of the above: the frozen models ship in
 `ecoprompt/assets/` and `artifacts/`.
 
-Building the paper PDF needs a LaTeX engine (we used `tectonic`): run it from `paper/final/`.
+Building the paper PDF needs a LaTeX engine (we used `tectonic`): run it from `paper/askwatt/`.
 
 ## Next steps
 

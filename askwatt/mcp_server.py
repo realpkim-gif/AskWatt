@@ -1,4 +1,4 @@
-"""AskWatt MCP server (stdio). Tools: compress_text, compress_file, suggest_deletions, delete_chosen,
+"""EcoPrompt MCP server (stdio). Tools: compress_text, compress_file, suggest_deletions, delete_chosen,
 savings_report.
 
 Runs fully locally: the frozen encoder / NLI models are downloaded once from Hugging Face, and no text ever
@@ -81,7 +81,7 @@ def delete_chosen(path: str, delete_ids: list[int], output_path: str = "") -> di
 @server.tool()
 def savings_report(price_per_mtok: float = 4.0) -> dict:
     """Cumulative tokens, dollars (at price_per_mtok USD per million input tokens) and estimated energy saved
-    by AskWatt on this machine."""
+    by EcoPrompt on this machine."""
     return _report(price_per_mtok)
 
 

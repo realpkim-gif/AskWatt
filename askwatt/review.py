@@ -1,4 +1,4 @@
-"""Review mode: AskWatt suggests repeated sentences, the user decides which ones to delete.
+"""Review mode: EcoPrompt suggests repeated sentences, the user decides which ones to delete.
 
     from askwatt.review import suggest, apply_choices
     s = suggest(text, is_rag=True)                  # nothing is deleted yet

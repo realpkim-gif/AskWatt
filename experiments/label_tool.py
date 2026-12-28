@@ -1,9 +1,9 @@
-"""Blind human labelling of AskWatt deletion decisions.
+"""Blind human labelling of EcoPrompt deletion decisions.
 
     python experiments/label_tool.py build              -> data/private/labeling/label.html (open in any browser)
     python experiments/label_tool.py score FILE.json    -> results/e11_human_labels.json (aggregates only)
 
-The page shows a kept REFERENCE sentence and a CANDIDATE sentence that AskWatt deleted (or would delete) and asks
+The page shows a kept REFERENCE sentence and a CANDIDATE sentence that EcoPrompt deleted (or would delete) and asks
 one question: "If the candidate is deleted and only the reference is kept, is any information lost?"
   Safe   (key S / 1) - the reference already says everything the candidate says
   Unsafe (key U / 2) - deleting the candidate loses or changes information (a fact, number, negation, constraint...)
@@ -13,10 +13,10 @@ Progress autosaves in the browser (localStorage); "Export" downloads labels_<ann
 Items can contain private Claude Code prompt text, so everything is written under data/private/ (git-ignored).
 
 Sections, in priority order:
-  A  test-split pairs that AskWatt deletes  -> the headline precision (paper's safety claim)
-  B  calibration-split pairs that AskWatt deletes -> checks the lambda calibration
-  C  deletions AskWatt made inside real prompts (E06 natural + E09 high-redundancy set)
-  D  random sample of test pairs AskWatt keeps -> recall check
+  A  test-split pairs that EcoPrompt deletes  -> the headline precision (paper's safety claim)
+  B  calibration-split pairs that EcoPrompt deletes -> checks the lambda calibration
+  C  deletions EcoPrompt made inside real prompts (E06 natural + E09 high-redundancy set)
+  D  random sample of test pairs EcoPrompt keeps -> recall check
 """
 import hashlib
 import html
@@ -78,7 +78,7 @@ def load_items():
     return items
 
 
-PAGE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AskWatt human labelling</title>
+PAGE = r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>EcoPrompt human labelling</title>
 <style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d1d1f;background:#fafafa}
 h1{font-size:20px;margin:0 0 4px} .muted{color:#666;font-size:13px}
@@ -93,7 +93,7 @@ button.sel{outline:3px solid #333} .bar{height:6px;background:#e5e5e5;border-rad
 kbd{border:1px solid #bbb;border-radius:4px;padding:0 5px;font-size:12px;background:#f3f3f3}
 select,input{font:inherit;padding:6px}
 </style></head><body>
-<h1>AskWatt human labelling</h1>
+<h1>EcoPrompt human labelling</h1>
 <div class="muted">If the <b>candidate</b> is deleted and only the <b>reference</b> is kept, is any information lost?
 Keys: <kbd>S</kbd>/<kbd>1</kbd> safe, <kbd>U</kbd>/<kbd>2</kbd> unsafe, <kbd>3</kbd> unsure, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> move.
 Progress saves automatically in this browser.</div>

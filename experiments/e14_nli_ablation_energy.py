@@ -3,16 +3,16 @@
 Variants compared on every prompt of the high-redundancy set (E09: MS MARCO, Multi-News, RAG overlap):
   none          original prompt
   exact         exact deduplication only (no neural model)
-  learned       AskWatt: cosine screen + vetoes + NLI entailment + logistic risk (the released system)
+  learned       EcoPrompt: cosine screen + vetoes + NLI entailment + logistic risk (the released system)
   learned_noent ablation: cosine screen + vetoes + logistic risk on cosine + length only (NLI never called)
 
 1. Safety: the no-NLI logistic model is fitted exactly like E04 (same eligible train pairs, same L2, same
    calibration ladder) and both models are evaluated on the held-out test pairs.
-2. Local cost: AskWatt's own GPU energy (NVML counter, median of REPS runs), wall time and process CPU time.
+2. Local cost: EcoPrompt's own GPU energy (NVML counter, median of REPS runs), wall time and process CPU time.
    CPU energy is not visible to NVML; it is ESTIMATED as CPU-seconds x CPU_W_PER_BUSY_THREAD (band).
 3. Datacenter cost of the prompt: Claude's own input/output token counts (E12, usage.input_tokens) times an
    energy-per-token band (see K_IN_WH_PER_1K). The no-NLI variant has no Claude run; its Claude input tokens are
-   the original count scaled by its tiktoken reduction (AskWatt's tiktoken and Claude reductions agree within
+   the original count scaled by its tiktoken reduction (EcoPrompt's tiktoken and Claude reductions agree within
    +-0.5 points, E12).
 Total energy per prompt = datacenter input + datacenter output + local GPU + local CPU.
 """
@@ -176,8 +176,8 @@ def figure(out):
     import matplotlib.pyplot as plt
     srcs = [("msmarco", "Web search results\n(MS MARCO)"), ("multinews", "Multi-source news\n(Multi-News)"),
             ("rag_overlap", "Overlapping RAG chunks\n(LongBench)")]
-    vars_ = [("exact", "Exact dedup only", "#9ecae1"), ("learned", "AskWatt (with NLI)", "#2a6f97"),
-             ("learned_noent", "AskWatt without NLI", "#d0703c")]
+    vars_ = [("exact", "Exact dedup only", "#9ecae1"), ("learned", "EcoPrompt (with NLI)", "#2a6f97"),
+             ("learned_noent", "EcoPrompt without NLI", "#d0703c")]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), dpi=200)
     ax = axes[0]
     x = np.arange(len(srcs))
@@ -192,7 +192,7 @@ def figure(out):
     ax.axhline(0, color="#333", lw=0.8)
     ax.set_xticks(x, [s[1] for s in srcs], fontsize=8)
     ax.set_ylabel("Net total energy saved per prompt (%)", fontsize=9)
-    ax.set_title("Total energy (datacenter + your computer), net of AskWatt's own use\n"
+    ax.set_title("Total energy (datacenter + your computer), net of EcoPrompt's own use\n"
                  "bars = mid estimate, whiskers = low/high datacenter energy per token", fontsize=9)
     ax.legend(fontsize=8, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
@@ -201,7 +201,7 @@ def figure(out):
         ms = [out["per_source"][s][v]["median_wall_ms"] for s, _ in srcs]
         ax.bar(x + (i - 1) * 0.27, ms, 0.25, color=col, label=lab)
     ax.set_xticks(x, [s[1] for s in srcs], fontsize=8)
-    ax.set_ylabel("AskWatt time per prompt, median (ms)", fontsize=9)
+    ax.set_ylabel("EcoPrompt time per prompt, median (ms)", fontsize=9)
     ax.set_title("Speed on a laptop RTX 4060", fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

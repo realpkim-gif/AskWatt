@@ -7,7 +7,7 @@
       0.75
     ],
     "prompts_per_day": 1000000000.0,
-    "askwatt_overhead_Wh_per_prompt_measured": 0.004040694444444445,
+    "ecoprompt_overhead_Wh_per_prompt_measured": 0.004040694444444445,
     "token_reduction_source": "Claude tokenizer (usage.input_tokens)"
   },
   "scenarios": [
@@ -25,7 +25,7 @@
         -1.4568221357158773,
         -1.3434218609812232
       ],
-      "with_askwatt_MWh_day": [
+      "with_ecoprompt_MWh_day": [
         243.76853378508127,
         243.4963731257181,
         243.22421246635494
@@ -51,7 +51,7 @@
         -1.2312461714790313,
         -1.0050579146259542
       ],
-      "with_askwatt_MWh_day": [
+      "with_ecoprompt_MWh_day": [
         243.49784262799707,
         242.95499081154966,
         242.41213899510228
@@ -77,7 +77,7 @@
         1.2492937216501379,
         2.7157519250677997
       ],
-      "with_askwatt_MWh_day": [
+      "with_ecoprompt_MWh_day": [
         240.52119475624207,
         237.00169506803968,
         233.4821953798373
@@ -103,7 +103,7 @@
         12.92588381712679,
         20.230637068282775
       ],
-      "with_askwatt_MWh_day": [
+      "with_ecoprompt_MWh_day": [
         226.5092866416701,
         208.97787883889572,
         191.44647103612135

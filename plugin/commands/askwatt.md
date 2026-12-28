@@ -1,10 +1,10 @@
 ---
-description: Compress a file or pasted text with AskWatt (verified redundant-sentence removal) and show what was removed
+description: Compress a file or pasted text with EcoPrompt (verified redundant-sentence removal) and show what was removed
 argument-hint: <file path or text> [eco|super]
 allowed-tools: mcp__askwatt__compress_file, mcp__askwatt__compress_text
 ---
 
-Compress the following with AskWatt: $ARGUMENTS
+Compress the following with EcoPrompt: $ARGUMENTS
 
 - Mode: use the one the user named (`eco` or `super`); otherwise `eco`. Set `is_rag=true` when the input is
   retrieved RAG context (retrieved chunks or passages, especially overlapping ones). In `eco` mode text that

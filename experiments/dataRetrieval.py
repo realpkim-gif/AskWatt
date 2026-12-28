@@ -1,4 +1,4 @@
-"""dataRetrieval.py - collect every AskWatt experiment prompt into one CSV.
+"""dataRetrieval.py - collect every EcoPrompt experiment prompt into one CSV.
 
 Sources (from the paper, Section 3.4):
   * LongBench [12]  long-context QA subset   (downloaded)
@@ -36,7 +36,7 @@ def download(url, dest):
     dest.parent.mkdir(exist_ok=True)
     if not dest.exists():
         print(f"downloading {url}")
-        req = urllib.request.Request(url, headers={"User-Agent": "askwatt-data/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "ecoprompt-data/1.0"})
         with urllib.request.urlopen(req) as r, open(dest, "wb") as f:
             while chunk := r.read(1 << 20):
                 f.write(chunk)

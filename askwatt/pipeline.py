@@ -1,4 +1,4 @@
-"""End-to-end AskWatt compressor (paper Figure B).
+"""End-to-end EcoPrompt compressor (paper Figure B).
 
 original prompt
  -> structure-aware cleanup + exact duplicates           (text.py)

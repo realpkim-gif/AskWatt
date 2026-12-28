@@ -1,10 +1,10 @@
-# AskWatt: project status
+# EcoPrompt: project status
 
 *Last updated Dec 19, 2026. Read this first when picking the project up on another machine.*
 
 ## What we are building
 
-AskWatt shortens LLM prompts by deleting sentences that repeat something already in the prompt, and it only
+EcoPrompt shortens LLM prompts by deleting sentences that repeat something already in the prompt, and it only
 deletes when it can show the deletion is safe. Pipeline:
 
 1. **Cleanup + exact deduplication.** Remove sentences that appear twice word for word (no neural model).
@@ -31,7 +31,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 ## Latest work (Dec 25): AskWatt paper, side panel and MiniLM
 
 - **Deadline:** December 28, 2026 (confirmed by Patrick on Dec 25).
-- **Challenge entry:** `paper/` merges our research with our mentor's AskWatt draft (title page + 10 pages).
+- **Challenge entry:** `paper/` merges EcoPrompt with our mentor's AskWatt draft (title page + 10 pages).
 - **Side panel:** `extension/` is the product, a browser extension beside a real Claude chat, separate for each
   chat. It removes exact copies, suggests reworded repeats (MiniLM + rules, 92% safe on the E04 test pairs, user decides)
   and suggests the lowest effort level that passed shared tests. One button switches Claude's level and another switches it
@@ -50,7 +50,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
   0.5.5 fixes a start-up error (the panel stopped loading when Claude was already on Extra or Max, in 0.5.4 and earlier) and
   replaces the "Start each message at max" switch with automatic max: after one notice that the user must accept, AskWatt sets
   Claude to max when a chat opens and after each message. Patrick confirmed that 0.5.5 works on claude.ai (Dec 26).
-  0.6.0 runs AskWatt's full check on every message, at Reduce and at Put in chat: exact copies, word overlap (Jaccard of at
+  0.6.0 runs EcoPrompt's full check on every message, at Reduce and at Put in chat: exact copies, word overlap (Jaccard of at
   least 0.3), the rules, MiniLM cosine similarity (at least 0.63), the entailment model and the risk formula (at most 0.105).
   Both models run in the browser with WebAssembly. 573 of 580 suggestions on the E04 test pairs were safe (98.8%, before: 668 of
   725). The user still decides about reworded repeats. Tested on a stand-in page and as a real extension in Edge, and
@@ -78,7 +78,7 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 - **Safety (E14):** without NLI, unsafe held-out deletions rise from 7 to 46 (precision 98.8% → 93.3%).
   The ≥ 95% claim fails.
 - **Energy (E14b, fully measured):** removing NLI saves 4.5 J per prompt (95% CI 2.7–6.5), about 2% of total (1.4% against the inflated long-prompt baselines).
-- **E14b caveat (found Dec 19):** original prompts over 5,000 tokens ran ~3× slower per token than the same prompts in E10, inflating savings on long prompts. On the 482 prompts where every version is under 5,000 tokens: exact +1.9%, AskWatt −9.3%, no-NLI −7.2%. The NLI comparison (compressed vs compressed) is unaffected. Paper now reports E10's 11% for RAG chunks.
+- **E14b caveat (found Dec 19):** original prompts over 5,000 tokens ran ~3× slower per token than the same prompts in E10, inflating savings on long prompts. On the 482 prompts where every version is under 5,000 tokens: exact +1.9%, EcoPrompt −9.3%, no-NLI −7.2%. The NLI comparison (compressed vs compressed) is unaffected. Paper now reports E10's 11% for RAG chunks.
 - **Verdict:** NLI stays. Exact deduplication alone (what Eco runs on non-RAG prompts) saves the most energy and
   deletes nothing unsafe. The no-NLI variant is kept only as an ablation (`Policy(kind="learned_noent")`).
 - **Runtime breakdown (E15):** embeddings 66.5%, NLI 25.4%, cosine 6.8%, cleanup 1.1%, logistic regression 0.16%.
@@ -102,8 +102,8 @@ The goal is safe token (API cost) reduction. Energy saving is a conditional side
 git clone https://github.com/realpkim-gif/AskWatt.git
 cd AskWatt
 git switch -c <your-new-branch>
-conda create -n AskWatt python=3.12 -y
-conda activate AskWatt
+conda create -n EcoPrompt python=3.12 -y
+conda activate EcoPrompt
 pip install -r requirements.txt
 pip install -e .
 python -m pytest -q

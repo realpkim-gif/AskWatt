@@ -2,7 +2,7 @@
 // Ask with {id, text, tasks: [text]}; the answer is {id, scores: [similarity], seconds}. Ask with {id, all: [text]} to
 // compare every sentence with the ones before it; then scores[i][j] is the similarity of i and an earlier j. Ask with {id, judge: [text]}
 // for the closest example of each kind in effort-examples.json: scores[i] is [easy, hard]. See make_model.py for the files.
-// Ask with {id, pairs: [[kept, later, similarity]]} for the last two steps of AskWatt's full check: risk[i] is the estimated chance that
+// Ask with {id, pairs: [[kept, later, similarity]]} for the last two steps of EcoPrompt's full check: risk[i] is the estimated chance that
 // deleting the later sentence loses something, and entail[i] the chance that the kept one already says everything in it (nli-MiniLM2-L6-H768).
 const D = 384, MAX = 128, PAIR = 256;
 let model, nli;
@@ -157,7 +157,7 @@ function embed(text, m) {                             // the average of the toke
   const len = Math.hypot(...e);
   return e.map(v => v / len);
 }
-// AskWatt's risk formula with the weights fitted for MiniLM (results/minilm/minilm/risk_model.json). A sentence may go when the risk is at most 0.105.
+// EcoPrompt's risk formula with the weights fitted for MiniLM (results/minilm/minilm/risk_model.json). A sentence may go when the risk is at most 0.105.
 const risk = (s, e, length) => 1 / (1 + Math.exp(2.6804 * s + 3.9613 * e + 0.2477 * (length - 24.412) / 15.76 - 3.8408)), SAFE = 0.105;
 function verify(kept, later, s, m) {
   const a = pieces(kept, m), b = pieces(later, m), id = [0, ...a, 2, 2, ...b, 2];       // <s> kept </s></s> later </s>

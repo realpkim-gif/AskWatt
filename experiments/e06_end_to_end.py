@@ -7,7 +7,7 @@ greedy pipeline - not isolated pairs - makes the decisions):
               random later sentence; injected lines carry ground-truth labels (safe / unsafe)
 Methods (identical protected content, same frozen models):
   none | exact | cosine (tau=0.90 + vetoes) | fixed (calib-tuned cos & ent + vetoes)
-  learned (AskWatt, full matching) | adaptive (AskWatt + frozen PCA gate)
+  learned (EcoPrompt, full matching) | adaptive (EcoPrompt + frozen PCA gate)
   llmlingua2@0.9 | llmlingua2@0.7 (token-level baseline; context only, question kept)
 Records tokens, latency per stage, peak memory and every deletion decision.
 """

@@ -654,7 +654,7 @@ December 27:
 | Other ordinary requests (50 blind) | 26 | 15 | 9 |
 
 **Version 0.9.1** suggests high at most after a hard-task word such as "prove", instead of keeping max or extra. We chose this rule by hand; whether high
-answers hard questions as well as max was not tested. `results/e19_effort_check.json` holds the answers of this version. Low and medium did not change:
+answers hard questions as well as max was not tested. Low and medium did not change:
 
 | Messages (0.9.1) | Low | Medium | High | Kept on max |
 |---|---|---|---|---|
@@ -662,6 +662,9 @@ answers hard questions as well as max was not tested. `results/e19_effort_check.
 | Hard (30 + 50) | 1 + 0 | 5 + 20 | 11 + 8 | 13 + 22 |
 | Health, legal or safety (30 + 50) | 12 + 4 | 16 + 26 | 0 + 1 | 2 + 19 |
 | Other ordinary requests (50 blind) | 26 | 15 | 5 | 4 |
+
+**Version 0.9.2** also suggests high at most when it cannot tell, so it never recommends max. Everything in the last column above moves to high; low and
+medium did not change. We chose this by hand, and whether high is enough was not tested. `results/e19_effort_check.json` holds the answers of this version.
 
 Low now also comes up for messages such as "i think i broke my finger" and "my dad hits me when he is angry".
 

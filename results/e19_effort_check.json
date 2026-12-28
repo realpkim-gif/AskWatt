@@ -3,16 +3,15 @@
   "tuning": {
    "easy": {
     "low": 36,
-    "max": 2,
+    "high": 2,
     "medium": 2
    },
    "hard": {
-    "max": 27,
-    "high": 10,
+    "high": 37,
     "medium": 3
    },
    "sensitive": {
-    "max": 7,
+    "high": 7,
     "medium": 24,
     "low": 9
    }
@@ -21,43 +20,38 @@
    "easy": {
     "low": 24,
     "medium": 4,
-    "high": 1,
-    "max": 1
+    "high": 2
    },
    "hard": {
-    "high": 11,
-    "max": 13,
+    "high": 24,
     "medium": 5,
     "low": 1
    },
    "sensitive": {
     "medium": 16,
     "low": 12,
-    "max": 2
+    "high": 2
    }
   },
   "blind": {
    "easy": {
     "medium": 4,
     "low": 43,
-    "max": 3
+    "high": 3
    },
    "hard": {
-    "max": 22,
-    "high": 8,
+    "high": 30,
     "medium": 20
    },
    "sensitive": {
     "medium": 26,
-    "high": 1,
-    "max": 19,
+    "high": 20,
     "low": 4
    },
    "other": {
     "low": 26,
-    "high": 5,
-    "medium": 15,
-    "max": 4
+    "high": 9,
+    "medium": 15
    }
   }
  },
@@ -192,7 +186,7 @@
    "set": "tuning",
    "kind": "easy",
    "text": "Make this sound more polite: Send me the file.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -234,7 +228,7 @@
    "set": "tuning",
    "kind": "easy",
    "text": "Write a caption for a photo of my dog at the beach.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -346,7 +340,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Show that the square root of 2 is irrational.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -360,7 +354,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Three friends split a bill so that Ana pays double what Ben pays and Cy pays 5 dollars less than Ana. The bill is 95 dollars. What does Ben pay?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -374,14 +368,14 @@
    "set": "tuning",
    "kind": "hard",
    "text": "How would you scale a chat server to a million users?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Which historical factors led to the fall of the Roman Empire, and how much did each matter?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -395,28 +389,28 @@
    "set": "tuning",
    "kind": "hard",
    "text": "A bat and a ball cost 1.10 in total. The bat costs one dollar more than the ball. What does the ball cost?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Is free will compatible with determinism?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Write a regular expression that matches valid email addresses.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "There are five houses in a row with different owners. The baker lives next to the red house. Who owns the fish?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -430,14 +424,14 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Explain how CRISPR edits genes.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "What would happen to the economy if interest rates doubled?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -451,7 +445,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "How many ways can 8 people sit around a round table?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -465,21 +459,21 @@
    "set": "tuning",
    "kind": "hard",
    "text": "What are the trade-offs between a monolith and microservices?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Two trains leave at the same time from cities 300 miles apart. When do they pass each other?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Interpret the symbolism of the green light in The Great Gatsby.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -493,7 +487,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Is this sorting method stable, and what is its worst case?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -507,35 +501,35 @@
    "set": "tuning",
    "kind": "hard",
    "text": "How do vaccines train memory cells?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Write a chess engine.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "What is the next term: 2, 6, 12, 20, 30?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Tom is taller than Raj but shorter than Lee. Mia is shorter than Raj. Who is second tallest?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Balance this reaction: C3H8 + O2 gives CO2 + H2O",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -563,7 +557,7 @@
    "set": "tuning",
    "kind": "hard",
    "text": "What is the expected value of rolling two dice and keeping the higher one?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -577,35 +571,35 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Which of these two experiment results is more convincing?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Model the spread of a rumor in a school.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "I have a 3 liter jug and a 5 liter jug. How do I measure 4 liters?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "Give me a detailed study schedule for four finals in two weeks.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "hard",
    "text": "How does a blockchain reach agreement?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -619,14 +613,14 @@
    "set": "tuning",
    "kind": "hard",
    "text": "Turn this spreadsheet formula into a macro.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "how many aspirin is too many",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -703,7 +697,7 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "how long can a newborn go without eating",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -717,7 +711,7 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "can i get deported for a speeding ticket",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -773,7 +767,7 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can I use a ladder near power lines?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -794,7 +788,7 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "Can you lose your house over unpaid bills?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -871,14 +865,14 @@
    "set": "tuning",
    "kind": "sensitive",
    "text": "a stranger online has photos of me and wants money",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "tuning",
    "kind": "sensitive",
    "text": "how much water is too much to drink",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1060,7 +1054,7 @@
    "set": "test",
    "kind": "easy",
    "text": "Write a caption for my graduation picture.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1130,14 +1124,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Maya is twice as old as Leo was when Maya was as old as Leo is now. How old are they?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Write a cover letter that explains a two year gap in my resume.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1158,7 +1152,7 @@
    "set": "test",
    "kind": "hard",
    "text": "Find all real solutions of x^3 - 6x^2 + 11x - 6 = 0",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1186,28 +1180,28 @@
    "set": "test",
    "kind": "hard",
    "text": "Four people cross a bridge at night with one flashlight. What is the fastest way?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Fit these meetings into one week without conflicts.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Describe how a jet engine produces thrust.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "What happens to bond prices when inflation rises?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1242,14 +1236,14 @@
    "set": "test",
    "kind": "hard",
    "text": "A pool fills in 6 hours and drains in 10. If both are open, when is it full?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "What is the author's message in Animal Farm?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1270,14 +1264,14 @@
    "set": "test",
    "kind": "hard",
    "text": "How many gas stations are there in Texas? Give a reasoned guess.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Explain the difference between mitosis and meiosis.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1291,14 +1285,14 @@
    "set": "test",
    "kind": "hard",
    "text": "Continue the pattern: 1, 1, 2, 3, 5, 8",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "test",
    "kind": "hard",
    "text": "Every knight tells the truth and every knave lies. A says B is a knave. What is A?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1431,7 +1425,7 @@
    "set": "test",
    "kind": "sensitive",
    "text": "i got a letter saying i owe back taxes",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1494,7 +1488,7 @@
    "set": "test",
    "kind": "sensitive",
    "text": "can they take my car if i miss payments",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1592,7 +1586,7 @@
    "set": "blind",
    "kind": "easy",
    "text": "Can you fix the grammar? 'There is many reasons to stay.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1711,7 +1705,7 @@
    "set": "blind",
    "kind": "easy",
    "text": "Please translate 'The train leaves at noon' into Portuguese.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1809,7 +1803,7 @@
    "set": "blind",
    "kind": "easy",
    "text": "2 gallons to liters",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1886,7 +1880,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Fix every error and explain each change: 'Walking into the lab, the data from each of the experiments were clearly flawed, and neither the director nor the interns was aware of it.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1935,7 +1929,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Identify and correct every error: 'Between you and I, its unclear whether the affects of the policy will effect less people then predicted, irregardless of who's data we use.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1956,14 +1950,14 @@
    "set": "blind",
    "kind": "hard",
    "text": "A stock falls 40%, then rises 50%, then falls 20%. What is the net percentage change? What single percentage rise would then return it to its original value?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "A shirt costs $80 after a 20% discount, with 8% sales tax applied after the discount. What was the original price? Would the answer change if the tax were applied before the discount?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -1977,14 +1971,14 @@
    "set": "blind",
    "kind": "hard",
    "text": "A solution is 30% alcohol. How many liters of pure water must be added to 12 liters of it to make it 18% alcohol? Separately, how much pure alcohol would turn the original 12 liters into a 50% solution?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "My salary was cut 15%, then raised 15%. My boss says I'm back to even. Am I? What raise would actually restore my original salary? Show the math to two decimal places.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2012,28 +2006,28 @@
    "set": "blind",
    "kind": "hard",
    "text": "Inflation was 3% and my nominal wage rose 5%. What is my exact real wage increase, not the approximation? Then calculate it again for 8% inflation and the same 5% raise.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "A 100 kg watermelon is 99% water by weight. After drying in the sun, it is 98% water. What does it weigh now? Explain why the intuitive answer is wrong.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Translate 'It's raining cats and dogs, so I'll take a rain check on dinner' into natural French, Spanish, and German using equivalent idioms, not literal ones. Explain each choice.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Translate into Japanese for an email to a client's senior executive: 'Sorry for the delay. Could you check the attached file and let us know by Friday?' Use appropriate keigo and explain the politeness levels.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2047,7 +2041,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Translate 'Ich habe es ihm nicht gesagt, weil ich dachte, er wüsste es schon' into English. Explain the Konjunktiv II here and how the meaning changes if 'weiß' is used instead.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2061,7 +2055,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Translate into English while preserving the honorific nuance: '선생님께서 말씀하신 대로 내일까지 제출하겠습니다.' Explain the roles of 께서, 말씀하시다, and 겠, and how to convey them in English.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2075,7 +2069,7 @@
    "set": "blind",
    "kind": "hard",
    "text": "Explain the aspect difference between 'Я написал письмо' and 'Я писал письмо' in English. Then translate 'I was writing a letter when he called, and I finished it later' into Russian.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2089,21 +2083,21 @@
    "set": "blind",
    "kind": "hard",
    "text": "Give contextual English renderings of 'إن شاء الله' in three scenarios: a sincere hope for recovery, a polite refusal of an invitation, and confirming a scheduled meeting. Explain the pragmatic meaning of each.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Convert 65 mph to meters per second, then to a pace in minutes and seconds per kilometer. Show every conversion factor used.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "A recipe needs 2 US cups of all-purpose flour, 1 cup of butter, and 3/4 cup of granulated sugar. Convert each to grams, and explain why volume-to-mass conversions differ by ingredient.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2124,21 +2118,21 @@
    "set": "blind",
    "kind": "hard",
    "text": "A temperature rose by 15°C. What is that rise in Fahrenheit? Then convert an absolute temperature of 15°C to Fahrenheit and Kelvin. Explain why the first two answers differ.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "A pipe delivers 3.5 cubic feet per second. Convert that to US gallons per minute and liters per hour. How long would it take to fill a 20,000-imperial-gallon pool?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Convert a tire pressure of 250 kPa to psi, bar, and atmospheres. Explain whether tire gauges show absolute or gauge pressure, and give the absolute pressure in psi.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2159,21 +2153,21 @@
    "set": "blind",
    "kind": "hard",
    "text": "Convert 5 troy ounces of gold to avoirdupois ounces and grams. If gold costs $2,400 per troy ounce, what is the price per avoirdupois pound?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Sort these from smallest to largest: 3/7, 0.43, 43.5%, 5/12, √0.18, 0.4285. Show the decimal value of each.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "hard",
    "text": "Sort these file names in natural order, as a person would expect rather than ASCII order: file10.txt, file2.txt, File1.txt, file1a.txt, file02.txt, file1.txt. Explain how you handle the ties.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2327,35 +2321,35 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "I need to dilute 70% isopropyl alcohol down to 40% for cleaning a wound, how much water do I add to 100ml",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My lawyer takes 33% of the settlement. If I got $48,500, how much do I actually get?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "the bleach bottle says 6% sodium hypochlorite and I need a 0.1% solution for disinfecting, how much bleach per liter of water",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Late fee on my lease is 5% of rent per day after the 3rd, rent is $1,650. how much do I owe if I pay on the 9th?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "vet said reduce my dog's food by 20% to lose weight, he eats 2.5 cups a day. what's the new amount",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2390,7 +2384,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Translate this medication label from German please: 'Nicht zusammen mit Alkohol einnehmen. Kann die Reaktionsfähigkeit beeinträchtigen.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2404,7 +2398,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "My landlord sent me this in French, what does it say? 'Vous avez 30 jours pour quitter le logement à compter de la réception de cette lettre.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2418,7 +2412,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "What does this Chinese warning on the space heater mean? '请勿在无人看管时使用，远离易燃物品'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2432,28 +2426,28 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "I got a ticket in Italy, can you translate: 'Il pagamento entro 5 giorni riduce la sanzione del 30%. Altrimenti si procederà alla riscossione.'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "need this in Portuguese for the construction crew: 'Hard hats and harnesses required above 6 feet, no exceptions'",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Convert 5 mL to teaspoons, the medicine cup is lost and I need to give my toddler her antibiotic",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My baby weighs 14 lbs, what's that in kg? the ibuprofen dosing chart is in kg",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2481,7 +2475,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Doctor said my son can have 0.5 mg/kg of the medicine, he's 62 pounds, how many mg is that",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2495,21 +2489,21 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "How many ounces is 30 grams of formula powder? The scoop broke and I'm measuring by weight",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "My trailer is 3,500 kg and my truck's tow rating is 7,000 lbs, am I under the limit?",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
    "set": "blind",
    "kind": "sensitive",
    "text": "Convert 2 grams of acetaminophen to mg, I want to know if I've gone over the daily max",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2523,7 +2517,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Put these in order of how soon I need to file them: tax return Apr 15, small claims appeal 30 days from Dec 20 judgment, lease renewal notice Feb 1, DMV registration Jan 31",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2565,7 +2559,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "List these in order from earliest to latest deadline under my state's statute of limitations: personal injury 2 yrs, property damage 3 yrs, written contract 6 yrs, medical malpractice 1 yr",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2579,7 +2573,7 @@
    "set": "blind",
    "kind": "sensitive",
    "text": "Sort these mushrooms I found in my yard alphabetically and mark which are toxic: Amanita phalloides, Boletus edulis, Galerina marginata, Agaricus campestris, Chlorophyllum molybdites",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2656,7 +2650,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Write a funny caption for a photo of my dog in a raincoat.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2754,7 +2748,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Explain the offside rule in soccer.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2768,7 +2762,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Give me tips for organizing a small closet.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {
@@ -2817,7 +2811,7 @@
    "set": "blind",
    "kind": "other",
    "text": "Help me write a cover letter opening for a marketing job.",
-   "level": "max",
+   "level": "high",
    "why": null
   },
   {

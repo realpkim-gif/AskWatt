@@ -58,7 +58,7 @@ Edward Tamas, Peddie School, Grade 10\par
 Team Leader: Claudette Guy, Peddie School\par
 \vspace{0.3in}
 Get AskWatt: \url{https://github.com/realpkim-gif/AskWatt/releases}\par
-Video: [link]\par
+Video: \url{https://youtu.be/jqK3gqFHQbI}\par
 \end{titlepage}
 \setcounter{page}{1}
 
@@ -152,9 +152,8 @@ AskWatt opens next to the chat. Every message goes through four steps (Figure~\r
 \node[g=8]  (r1) at (4.35,-1.75) {\textbf{3a. Is it a hard task?}\\look for certain words, such as\\``prove'' or ``essay''};
 \node[g=27] (r2) at (4.35,-4.55) {\textbf{3b. Does it look easy?}\\MiniLM transformer compares\\it with 102 examples};
 \node[g=48] (r3) at (4.35,-7.35) {\textbf{3c. How low can it go?}\\look for a similar tested task,\\or see how easy it looks};
-\node[o, draw=teal1, text width=2.2cm, minimum height=1.7cm] (ry) at (1.78,-9.85) {\textbf{Easy:}\\low or\\medium};
-\node[o, draw=teal1, text width=2.2cm, minimum height=1.7cm] (rn) at (4.35,-9.85) {\textbf{Can't tell:}\\keep your\\level};
-\node[o, draw=teal1, text width=2.2cm, minimum height=1.7cm] (rh) at (6.92,-9.85) {\textbf{Hard:}\\high at\\most};
+\node[o, draw=teal1] (ry) at (2.45,-9.75) {\textbf{Easy:}\\low or medium};
+\node[o, draw=teal1] (rn) at (6.25,-9.75) {\textbf{Otherwise:}\\high at most};
 \node[b, draw=black!55, text width=7cm, minimum height=1.16cm] (e) at (4.35,-12.0) {\textbf{4. Send:} you press Send,\\and the panel shows the savings};
 \draw[a] (m) -- (hl);
 \foreach \x/\y in {l0/l1,l1/l2} \draw[a] (\x)--node[t,right]{no} (\y);
@@ -169,9 +168,10 @@ AskWatt opens next to the chat. Every message goes through four steps (Figure~\r
 \draw[a, very thick] (j) -- (0.25,0 |- j) -- (0.25,0) -- (hr.west);
 \draw[a] (r1)--node[t,right]{no} (r2); \draw[a] (r2)--node[t,right]{yes} (r3);
 \draw[a] (r3.south -| ry) -- (ry.north);
-\draw[a] (r1.east) -- node[t,above]{yes} ++(1.1,0) |- (rh.east);
-\draw[a] (r2.east) -- node[t,above]{no} ++(0.6,0) |- (4.35,-8.6) -- (rn.north);
-\foreach \x in {ry,rn,rh} \draw[a] (\x.south) -- (\x.south |- e.north);
+\draw[r] (r1.east) -- node[t,above]{yes} ++(0.7,0) coordinate (d);
+\draw[r] (r2.east) -- node[t,above]{no} ++(0.7,0);
+\draw[a] (d) |- (rn.east);
+\foreach \x in {ry,rn} \draw[a] (\x.south) -- (\x.south |- e.north);
 \end{tikzpicture}
 \caption{The AskWatt pipeline. Both transformers are small AI models that run on the user's own computer. In Automatic mode, exact copies are deleted without asking.}\label{fig:over}
 \end{figure}
@@ -282,11 +282,11 @@ If a message is long, AskWatt checks only the \emph{question}, because a pasted 
 
 \textbf{3a. Is it a hard task?} \emph{How we built it:} a list of words that point to hard work, such as ``prove'' and ``essay'', without AI. After one match, AskWatt suggests high at most: max and extra drop to high, and any other level stays.
 
-\textbf{3b. Does it look easy?} MiniLM compares each sentence with 102 examples, 52 easy and 50 hard. Let $E$ and $H$ be its highest cosine similarity (check 2d) with an easy and a hard example. The sentence looks easy if $E\ge H-0.05$, so close calls pass. Every sentence must pass, since one hard sentence makes the whole message hard. \emph{How we built it:} the vectors of the 102 examples are computed in advance, so only the new message has to be read.
+\textbf{3b. Does it look easy?} MiniLM compares each sentence with 102 examples, 52 easy and 50 hard. Let $E$ and $H$ be its highest cosine similarity (check 2d) with an easy and a hard example. The sentence looks easy if $E\ge H-0.05$, so close calls pass. Every sentence must pass, since one hard sentence makes the whole message hard. If one fails, AskWatt also suggests high at most, so it never recommends max. \emph{How we built it:} the vectors of the 102 examples are computed in advance, so only the new message has to be read.
 
 \textbf{3c. How low can it go?} First, AskWatt looks for the most similar question on the shared list. ``Convert 5 miles to kilometers'' and ``Convert 3 miles to kilometers'' score 0.86, and a match needs at least 0.55. It then suggests the lowest level at which every test of that type was correct. MiniLM sees the topic of a question, not its difficulty, so the message must also be short and plain. Without a match, AskWatt suggests low for a short, plain message that is clearly easy ($E\ge 0.2$ and $E\ge H+0.05$), such as ``What's your name?'', and medium for other messages that pass 3b. An easy message never raises the level. We set these limits by hand.
 
-\textbf{Testing the recommendations.} A rule based only on words lowered the level for 10 of 20 hard messages, so we added check 3b. On 160 other messages, all starting at max, AskWatt lowered 75 of 80 easy ones to low or medium (67 of them to low) and 26 of 80 hard ones (1 to low). Another 19 hard ones went only to high. It treats questions about health, law and safety like any others: it lowered 58 of 80 to low or medium, 16 of them to low, so people should double-check those answers. Claude wrote all these messages, and we changed some rules after seeing results, so real messages may be harder.
+\textbf{Testing the recommendations.} A rule based only on words lowered the level for 10 of 20 hard messages, so we added check 3b. On 160 other messages, all starting at max, AskWatt lowered 75 of 80 easy ones to low or medium (67 of them to low) and 26 of 80 hard ones (1 to low). The other 54 hard ones went to high. It treats questions about health, law and safety like any others: it lowered 58 of 80 to low or medium, 16 of them to low, so people should double-check those answers. Claude wrote all these messages, and we changed some rules after seeing results, so real messages may be harder.
 
 \subsection{3.5 Overthink less: the evidence (750 answers, zero mistakes)}
 

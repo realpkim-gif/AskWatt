@@ -269,7 +269,7 @@ function hint4(h) {
   const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
     if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
   if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `${why(tip).slice(0, -1)}, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
-  if (low) return show(`${NAME[at]} effort`, "is on in Claude for your next messages too. AskWatt tells you when a message may need more.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
+  if (low) return show(`${NAME[at]} effort`, "is on in Claude. AskWatt works best when it goes down from a higher level, so start each new message at max.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
   if (at === "low" && !maxed()) return show("", ", its lowest level.");
   if (looked) return g === "medium" || g === "low" ? show(`We recommend ${g} effort.`, "Claude is already on it.") : show(`We recommend keeping ${at} effort.`, why(tip));
   show("", text.length > 1 ? ". Checking your message…" : maxed() ? (at === "max" ? ". AskWatt recommends less when less may be enough." : ". After you send, AskWatt sets it back to max.") : ". Write your message to get a recommendation.");

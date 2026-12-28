@@ -95,15 +95,15 @@
   // The button's label names the level, as in "Model: Opus 5.6 Medium" or "Model: Opus 5.6 Max 4× or more usage". "" when Claude shows no level.
   const effort = () => (models()?.getAttribute("aria-label") || "").match(/ (Low|Medium|High|Extra|Max)(?= |$)/)?.[1].toLowerCase() || "";
   async function until(find) {
-    for (let i = 0; i < 30; i++) { const x = find(); if (x) return x; await wait(50); }
+    for (const end = Date.now() + 1500; Date.now() < end;) { const x = find(); if (x) return x; await wait(10); }
   }
   const item = (role, name) => [...document.querySelectorAll(`[role="menu"] [role="${role}"]`)].find(x => x.innerText.trim().split(/\s/)[0] === name);
   let line = Promise.resolve(), sentAt = 0, keyAt = 0, typing = false;      // line: one change at a time; typing: the cursor was in the message box
-  addEventListener("keydown", e => { if (e.isTrusted) keyAt = Date.now(); }, true);
+  addEventListener("keydown", e => { if (e.isTrusted) keyAt = e.key === "Enter" && !e.shiftKey ? 0 : Date.now(); }, true);      // Enter sends, so the typing is over
   const change = (level, auto) => {
     const now = line.then(async () => {
-      while (auto && Date.now() < Math.max(sentAt + 2000, keyAt + 1500)) await wait(200);    // the message has left, and the user is not typing
-      return auto && put && (put.attached || norm(read())) ? undefined : setEffort(level);      // a message still waits to be sent, with the level the user chose
+      while (auto && Date.now() < Math.max(sentAt + 600, keyAt + 1500)) await wait(50);    // the message has left, and the user is not typing
+      return auto && put && (put.attached || norm(read())) ? undefined : await setEffort(level) || (await wait(400), setEffort(level));      // a message still waits to be sent, with the level the user chose
     }).catch(() => false);
     line = now.then(async () => { if (typing) { await wait(50); box?.focus(); } typing = false; });
     return now;

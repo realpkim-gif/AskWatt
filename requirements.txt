@@ -1,4 +1,4 @@
-# Python 3.12 (conda env "EcoPrompt"). PyTorch CUDA wheel:
+# Python 3.12 (conda env "AskWatt"). PyTorch CUDA wheel:
 #   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 torch==2.11.0
 transformers==5.27.1

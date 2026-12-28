@@ -46,7 +46,7 @@ const AskWattRules = (() => {
   return (first, later) => !swapped(first, later) && !adds(numbers(later), numbers(first)) && !adds(units(later), units(first)) && negative(later) === negative(first) &&
     !adds(limits(later), limits(first)) && !adds(names(later, first), names(first).concat(all(first, TOKENS).map(bare))) && !adds(codes(later), codes(first));
 })();
-// EcoPrompt's full check. A later sentence is a candidate when it shares enough words with an earlier one (Jaccard similarity of at least 0.3)
+// AskWatt's full check. A later sentence is a candidate when it shares enough words with an earlier one (Jaccard similarity of at least 0.3)
 // and no rule objects. Only candidates and their partners are read by a model, which saves most of the work. Then the candidate is compared with
 // its closest partner that stays, and may go if the cosine similarity is at least 0.63 and the meaning model and risk formula in match.js agree.
 // ask sends a question to match.js. Returns [{later, first, s, risk}]; later and first are positions in the list.

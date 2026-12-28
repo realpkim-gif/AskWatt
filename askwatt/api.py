@@ -1,4 +1,4 @@
-"""Public, stable entry point: compress a prompt with the frozen, calibrated EcoPrompt rule.
+"""Public, stable entry point: compress a prompt with the frozen, calibrated AskWatt rule.
 
     from askwatt.api import compress_text
     r = compress_text(open("notes.txt").read())
@@ -18,19 +18,19 @@ from functools import lru_cache
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent / "assets"
-LEDGER = Path(os.environ.get("ECOPROMPT_HOME", Path.home() / ".ecoprompt")) / "ledger.jsonl"
-MIN_TOKENS = int(os.environ.get("ECOPROMPT_MIN_TOKENS", "300"))   # below this, overhead > expected saving
+LEDGER = Path(os.environ.get("ASKWATT_HOME", Path.home() / ".askwatt")) / "ledger.jsonl"
+MIN_TOKENS = int(os.environ.get("ASKWATT_MIN_TOKENS", "300"))   # below this, overhead > expected saving
 
 # Deployment modes (paper, Section 3.5).
 #   eco    (default, best for the environment) removes exact duplicates from every prompt (no neural model,
 #          never cost energy) and runs the full check (MPNet + NLI + risk) only on RAG context, marked by the
 #          caller with is_rag=True: the workload where it saved net energy (11% on overlapping retrieved chunks).
 #   super  (maximum token and API cost savings) runs the full check on every prompt. On ordinary prompts it saves
-#          0.6-3.3% of cost and the data center processes fewer tokens, but EcoPrompt's own models used more
+#          0.6-3.3% of cost and the data center processes fewer tokens, but AskWatt's own models used more
 #          electricity than they saved (4-10% more in total, measured).
 MODES = ("eco", "super")
 ALIASES = {"safe": "super", "cost-saver": "super"}          # earlier names
-SUPER_NOTE = ("super mode: on prompts that are not RAG context, EcoPrompt's own models use more electricity than "
+SUPER_NOTE = ("super mode: on prompts that are not RAG context, AskWatt's own models use more electricity than "
               "the answering model saves (measured 4-10% more in total); estimated_energy_saved_Wh counts only "
               "the answering model.")
 
@@ -109,7 +109,7 @@ def _log(r: dict):
 
 
 def savings_report(price_per_mtok: float = 4.0) -> dict:
-    """Totals from the local ledger (~/.ecoprompt/ledger.jsonl). Stores token counts only, never text."""
+    """Totals from the local ledger (~/.askwatt/ledger.jsonl). Stores token counts only, never text."""
     rows = []
     if LEDGER.exists():
         rows = [json.loads(l) for l in LEDGER.read_text(encoding="utf-8").splitlines() if l.strip()]

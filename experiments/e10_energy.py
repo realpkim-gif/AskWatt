@@ -1,11 +1,11 @@
-"""E10 - Measured GPU energy with vs without EcoPrompt (and EcoPrompt's own energy overhead).
+"""E10 - Measured GPU energy with vs without AskWatt (and AskWatt's own energy overhead).
 
 Hardware counter: NVML total-energy (mJ) of the local GPU, read before/after each operation.
 For each sampled prompt of the high-redundancy set (E09) we measure, on the SAME GPU:
   E_llm(original)    Qwen2.5-3B-Instruct prefill + exactly DECODE_TOKENS greedy tokens (EOS ignored, so the output
                      length is identical and only the INPUT length differs between the two runs)
-  E_llm(compressed)  same, on the EcoPrompt output
-  E_eco              EcoPrompt compress() of the original prompt (MPNet + NLI on GPU; CPU energy is NOT included -
+  E_llm(compressed)  same, on the AskWatt output
+  E_eco              AskWatt compress() of the original prompt (MPNet + NLI on GPU; CPU energy is NOT included -
                      NVML sees the GPU only; wall time and process CPU time are recorded instead)
 Each value is the median of REPS repetitions; idle GPU power is measured and reported so both total and
 idle-subtracted ("dynamic") energy are available. Net saving = E_llm(orig) - E_llm(comp) - E_eco.
@@ -122,7 +122,7 @@ def main():
 
 def summarize(E, gpu, idle):
     """Fits + per-source totals. 'random' = stratified random sample (representative of the workload);
-    'with_deletions' = every prompt where EcoPrompt removed something."""
+    'with_deletions' = every prompt where AskWatt removed something."""
     E = E.copy()
     E["saved_J"] = E.E_llm_orig_J - E.E_llm_comp_J
     E["net_J"] = E.saved_J - E.E_eco_J

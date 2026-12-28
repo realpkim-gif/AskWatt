@@ -1,4 +1,4 @@
-# EcoPrompt showcase: how it works, with real examples
+# AskWatt showcase: how it works, with real examples
 
 Every example below is **held-out test data**, run with the **frozen** thresholds from the paper
 (τ = 0.51, λ = 0.105). Only public benchmark text is shown here; the private Claude Code prompts are never

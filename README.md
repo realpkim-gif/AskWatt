@@ -29,7 +29,7 @@ AskWatt/
 ├── paper/          AskWatt.pdf and its LaTeX source
 ├── extension/      the product: the side panel for Chrome and Edge
 │   └── panel/      the page inside it: checks, models and the shared task list
-├── askwatt/        the method in Python (EcoPrompt): rules, similarity, entailment, risk score
+├── askwatt/        the method in Python: rules, similarity, entailment, risk score
 ├── experiments/    one script per experiment, e00 to e19, and small tools
 ├── results/        what the experiments found, explained in its README
 │   ├── figures/    charts
@@ -40,8 +40,7 @@ AskWatt/
 └── video/          editing notes for the video
 ```
 
-**EcoPrompt** is the name of our method for finding repeats that are safe to delete. AskWatt is the tool that uses it. In our video,
-the `askwatt/` folder still has its old name, `ecoprompt/`.
+Our video was recorded before we renamed the code folder, so it shows an older name for `askwatt/`.
 
 | I want to... | Go to |
 |---|---|

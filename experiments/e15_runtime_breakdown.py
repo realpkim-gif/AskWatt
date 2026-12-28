@@ -1,4 +1,4 @@
-"""E15 - Where EcoPrompt's preprocessing time goes, per component, and what cosine screening saves.
+"""E15 - Where AskWatt's preprocessing time goes, per component, and what cosine screening saves.
 
 Inputs (already measured, nothing re-run): the high-redundancy set's per-prompt stage timings
 (e09 e2e_rows, method 'learned') and the NLI call counts / with-vs-without-NLI wall times from E14.
@@ -91,8 +91,8 @@ def figure(out):
         left += v
     ax.set_yticks(y, [NAMES[s] for s in keys], fontsize=8)
     ax.set_xlim(0, 100)
-    ax.set_xlabel("Share of EcoPrompt preprocessing time (%)", fontsize=9)
-    ax.set_title("Where EcoPrompt's time goes (laptop RTX 4060). Logistic regression = "
+    ax.set_xlabel("Share of AskWatt preprocessing time (%)", fontsize=9)
+    ax.set_title("Where AskWatt's time goes (laptop RTX 4060). Logistic regression = "
                  f"{out['shares_pct']['all']['lr']:.2f}% ({out['logistic_ms_per_call']:.2f} ms per call)", fontsize=9)
     ax.legend(fontsize=7.5, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.45, -0.22))
     ax.spines[["top", "right"]].set_visible(False)

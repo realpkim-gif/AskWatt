@@ -11,7 +11,7 @@ redundancy that occurs naturally in real LLM workloads - NOTHING is injected by 
                 (the default overlapping-chunker setup of common RAG stacks), concatenated. QA, gold answers.
 
 All frozen artefacts (tau, lambda, risk weights, gate) come from E04/E05; nothing is re-tuned on this set.
-Methods: none | exact | learned (EcoPrompt) | llmlingua2@matched (same per-prompt token budget as EcoPrompt)
+Methods: none | exact | learned (AskWatt) | llmlingua2@matched (same per-prompt token budget as AskWatt)
 | llmlingua2@0.7.  Every semantic deletion is written out for human labelling (experiments/label_tool.py).
 """
 import hashlib
@@ -140,7 +140,7 @@ def main():
         full = r.context.rstrip() + "\n\n" + r.question
         eco_rate = res_by["learned"].tokens_out / res_by["learned"].tokens_in
         for name, rate in (("llmlingua2@matched", eco_rate), ("llmlingua2@0.7", 0.7)):
-            if rate >= 0.999:          # EcoPrompt removed nothing: matched baseline = original prompt
+            if rate >= 0.999:          # AskWatt removed nothing: matched baseline = original prompt
                 out, dt = full, 0.0
             else:
                 ctx_rate = max(0.05, 1 - (1 - rate) * count_tokens(full) / max(count_tokens(r.context), 1))
@@ -165,7 +165,7 @@ def main():
     agg["token_reduction_pct"] = 100 * (1 - agg.tokens_out / agg.tokens_in)
     per = R[R.method == "learned"].assign(red=lambda d: 100 * (1 - d.tokens_out / d.tokens_in))
     dist = per.groupby("source").red.describe(percentiles=[.5, .9]).round(2)
-    log.info("\n%s\nper-prompt EcoPrompt reduction %%:\n%s", agg.round(3).to_string(), dist.to_string())
+    log.info("\n%s\nper-prompt AskWatt reduction %%:\n%s", agg.round(3).to_string(), dist.to_string())
     save_json({"n": Pr.source.value_counts().to_dict(), "aggregate": agg.to_dict(orient="records"),
                "per_prompt_reduction": dist.reset_index().to_dict(orient="records"),
                "semantic_deletions": len(dels)}, "e09_redundant_summary.json")

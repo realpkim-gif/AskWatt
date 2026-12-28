@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "askwatt",
-  "description": "EcoPrompt: verified, energy-saving prompt compression for Claude Code.",
-  "owner": { "name": "EcoPrompt authors", "url": "https://github.com/realpkim-gif/AskWatt" },
+  "description": "AskWatt: verified, energy-saving prompt compression for Claude Code.",
+  "owner": { "name": "AskWatt authors", "url": "https://github.com/realpkim-gif/AskWatt" },
   "plugins": [
     {
       "name": "askwatt",

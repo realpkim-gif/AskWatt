@@ -243,9 +243,9 @@ async function advice(text, from) {
 const maxed = () => LINK && S.top && !LINK.noMax;     // AskWatt sets Claude to max by itself: the user agreed, and this model has the level
 const from4 = () => maxed() ? "max" : LINK && S.back || S.effort;
 function goal(m, at) {
-  const top = from4(), low = m?.easy || m?.level || m?.hard && "high";      // a hard word needs more than medium, Claude's default, but not max
-  if (!at || !low || LEVELS.indexOf(low) >= LEVELS.indexOf(top)) return at && top;
-  return !m.hard && LEVELS.indexOf(at) < LEVELS.indexOf(low) ? at : low;       // never raise the level for an easy message
+  const top = from4(), easy = m?.easy || m?.level, low = easy || "high";      // a hard or unclear message gets high at most, never max
+  if (!at || LEVELS.indexOf(low) >= LEVELS.indexOf(top)) return at && top;
+  return easy && LEVELS.indexOf(at) < LEVELS.indexOf(low) ? at : low;       // never raise the level for an easy message
 }
 function hint() {
   const h = $("hint");
@@ -268,7 +268,7 @@ function hint4(h) {
   const at = LINK.level, text = box.value.trim(), looked = text.length > 1 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed();
   const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
     if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
-  if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : tip?.hard && LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `This looks like a harder question, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
+  if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `${why(tip).slice(0, -1)}, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
   if (low) return show(`${NAME[at]} effort`, "is on in Claude for your next messages too. AskWatt tells you when a message may need more.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
   if (at === "low" && !maxed()) return show("", ", its lowest level.");
   if (looked) return g === "medium" || g === "low" ? show(`We recommend ${g} effort.`, "Claude is already on it.") : show(`We recommend keeping ${at} effort.`, why(tip));
@@ -286,7 +286,7 @@ async function checked4(content) {
   tip = m; tipText = text; hint();
   if (level === at) { stop(); return hand(content); }
   const go = f => () => { stop(); settled = text; f(); };
-  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. ${why(m)}${level === "max" && !S.top ? " Warning: max can use 4 times or more of your Claude usage, and more electricity." : ""}` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
+  box4.replaceChildren(el("span", {}, el("b", { textContent: `We recommend ${level} effort.` }), up ? ` Claude is on ${NAME[at]}. ${why(m)}` : ` Claude is on ${NAME[at]}, which may use more electricity than this question needs.`),
     el("button", { className: "yes", textContent: `Use ${level} and put in chat`, onclick: go(() => { moving = () => hand(content); say(`Changing Claude to ${level}…`); LINK.change(level); }) }),
     el("button", { textContent: `Keep ${at}`, onclick: go(() => hand(content)) }));
 }

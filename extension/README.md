@@ -25,7 +25,8 @@ School or work computers may not allow Developer mode.
    messages get low, fairly easy ones get medium, and messages with a hard-task word such as "prove" or "essay"
    get high at most, and so do messages where AskWatt cannot tell. It never recommends max. It has no
    special rule for health, legal or safety questions, so decide for yourself there and check the answer. The level stays until you press **Back to max** (or back to your earlier level, if the model has no max), and the
-   panel tells you when a later message looks harder.
+   panel tells you when a later message looks harder. To choose the level yourself, press **Set it myself**. AskWatt then leaves the level alone until you
+   change or send that message.
 4. Press **Put in chat**. AskWatt looks for repeats (press the button again to skip this) and checks the effort level once more, and if another level is better it asks you first. Then
    press **Claude's own Send button**. The answer appears in your real chat.
 

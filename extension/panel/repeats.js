@@ -8,6 +8,9 @@ const AskWattRepeats = (() => {
   const INLINE_CODE = /`[^`\n]+`/;
   const URL_PATH = /https?:\/\/\S+|www\.\S+|[A-Za-z]:\\\S+|(?:[\p{L}\p{N}_.\-]+\/){2,}/u;
   const QUOTE = /"[^"\n]{3,}"|“[^”\n]{3,}”/;
+  // Never deleted unasked, however long: a quotation of several sentences (up to the next empty line), a short or ‘single’ one, a site without www,
+  // and all of a numbered step ("1.", "2)", "(3)", "Step 4:")
+  const KEEP = /(?<![\p{L}\p{N}])"(?=\S)(?:(?!\n\s*\n)[^"])+"|“(?:(?!\n\s*\n)[^”])+”|«(?:(?!\n\s*\n)[^»])+»|(?<![\p{L}\p{N}])‘[^‘\n]+?’(?![\p{L}\p{N}])|[\p{L}\p{N}-]\.(?:com|org|net|edu|gov|io)(?![\p{L}\p{N}])|^[ \t]*(?:\(?\d{1,3}[.)]|[Ss]tep \d+[.:)]?)\s.*$|(?<=\s)\(?\d{1,3}\)\s/gmu;
   const ABBR = ["Mr", "Mrs", "Ms", "Dr", "St", "Jr", "Sr", "vs", "No", "Fig", "al", "Vol", "pp", "Coll", "c", "b", "d",
     "e\\.g", "i\\.e", "etc", "Prof", "Inc", "Co", "Ltd", "Gen", "Sec", "Eq", "Ref", "approx", "[A-Z]"].join("|");
   const SENT_END = new RegExp(
@@ -61,6 +64,11 @@ const AskWattRepeats = (() => {
       out.push({ start: m.index, end: pos, ok: false });
     }
     sentences(text.slice(pos), pos, out, loose, isCode);
+    let i = 0;
+    for (const m of loose ? [] : text.matchAll(KEEP)) {      // both lists are in order
+      while (i < out.length && out[i].end <= m.index) i++;
+      for (let k = i; k < out.length && out[k].start < m.index + m[0].length; k++) out[k].ok = false;
+    }
     return out;
   }
 

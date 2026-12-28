@@ -265,11 +265,11 @@ function hint() {
 const why = m => m?.hard ? "This looks like a harder question." : "AskWatt can't tell if this is easy.";
 // The panel's line about Claude's level. It names the level it recommends and says why.
 function hint4(h) {
-  const at = LINK.level, text = box.value.trim(), looked = text.length > 1 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed();
+  const at = LINK.level, text = box.value.trim(), looked = text.length > 1 && tipText === box.value, g = looked && goal(tip, at), low = S.back && !maxed(), top = LINK.noMax ? S.back : "max";      // top: where the button goes; some models have no max
   const show = (bold, rest, level, label) => { h.replaceChildren(el("span", {}, ...(bold ? [el("b", { textContent: bold }), ` ${rest}`] : ["Claude is on ", el("b", { textContent: `${NAME[at]} effort` }), rest])));
     if (level) h.append(el("button", { textContent: label || `Use ${level} effort`, onclick: () => LINK.change(level) })); };
   if (looked && g !== at) return show(`We recommend ${g} effort.`, tip?.level ? `Similar to “${tip.task}” (${tip.right} of ${tip.tests} shared ${tip.tests === 1 ? "test was" : "tests were"} correct).` : tip?.easy ? (g === "low" ? "This looks like an easy message." : "This looks fairly easy.") : LEVELS.indexOf(g) < LEVELS.indexOf(at) ? `${why(tip).slice(0, -1)}, but it may not need ${at}.` : why(tip), g, low && g === S.back ? `Back to ${g}` : "");
-  if (low) return show(`${NAME[at]} effort`, "is on in Claude. AskWatt works best when it goes down from a higher level, so start each new message at max.", S.back, `Back to ${S.back}`);      // it stays low until the user goes back
+  if (low) return show(`${NAME[at]} effort`, "is on in Claude. AskWatt works best when it goes down from a higher level, so start each new message at " + top + ".", top, `Back to ${top}`);      // it stays low until the user goes back
   if (at === "low" && !maxed()) return show("", ", its lowest level.");
   if (looked) return g === "medium" || g === "low" ? show(`We recommend ${g} effort.`, "Claude is already on it.") : show(`We recommend keeping ${at} effort.`, why(tip));
   show("", text.length > 1 ? ". Checking your message…" : maxed() ? (at === "max" ? ". AskWatt recommends less when less may be enough." : ". After you send, AskWatt sets it back to max.") : ". Write your message to get a recommendation.");
@@ -616,8 +616,8 @@ box.onpaste = e => {
 
 // ---------- beside a real chat ----------
 if (LINK) {
-  const change = LINK.change; let asked4 = S.effort;  // asked4: the level when a button here was pressed
-  LINK.change = (level, auto) => { if (!auto) asked4 = S.effort; change(level, auto); };
+  const change = LINK.change; let asked4 = S.effort, want = "";  // the level when a button here was pressed, and the one it asked for
+  LINK.change = (level, auto) => { if (!auto) { asked4 = S.effort; want = level; } change(level, auto); };
   $("send").title = "Put in chat"; $("send").setAttribute("aria-label", "Put in chat");
   LINK.placed = ok => { if (ok) { clear(); S.draft = ""; keep(); } say(...ok ? ["It's in your chat.", "Check it, then press Claude's send button."] : ["Not moved.", "Click in Claude's message box, then try again."]); };
   LINK.sent = () => { if (S.wait) record(S.wait); S.wait = null; keep(); say("Sent.", "Claude's answer appears in your chat."); raise(); };
@@ -628,6 +628,7 @@ if (LINK) {
     if (auto) { LINK.noMax = set === false; if (LINK.noMax) say("Claude stayed on its level.", "AskWatt could not set it to max here."); set = undefined; }
     const from = set ? asked4 : S.effort, next = moving; LINK.level = level;
     if (set !== undefined) moving = null;
+    if (set === false && want === "max") { LINK.noMax = true; hint(); }
     if (set === false) return say("Not changed.", "Choose the level in Claude's own menu" + (next ? ", or press Put in chat again to keep it." : "."));
     if (!level || level === from) { hint(); return set && next?.(); }     // Claude's button can be gone for a moment while a chat loads
     S.effort = level; $("check").hidden = true; $("send").disabled = false;

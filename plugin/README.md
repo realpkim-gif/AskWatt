@@ -1,6 +1,6 @@
-# EcoPrompt for Claude Code
+# AskWatt for Claude Code
 
-**Send Claude fewer tokens without losing information.** EcoPrompt deletes a sentence from long context only
+**Send Claude fewer tokens without losing information.** AskWatt deletes a sentence from long context only
 when a sentence it keeps already says the same thing, and it can show you that. No rewriting and no
 paraphrasing. Code, URLs, quotes and your instruction are never touched.
 
@@ -62,7 +62,7 @@ r["text"], r["tokens_saved"], r["semantic_deletions"]
 | Mode | Best for | What it runs | Energy |
 |---|---|---|---|
 | `eco` (default) | The environment: saving energy and cost where it counts | Exact duplicates removed from every prompt; the full check (MPNet + NLI + risk) only on RAG context (`--rag` / `is_rag=True`) | Never more energy than no compression; 11% net saved on overlapping RAG chunks (measured) |
-| `super` | Maximum token and API cost savings | The full check on every prompt | On ordinary prompts it saves 0.6–3.3% of cost and the data center processes fewer tokens, but EcoPrompt's own models used 4–10% more total electricity |
+| `super` | Maximum token and API cost savings | The full check on every prompt | On ordinary prompts it saves 0.6–3.3% of cost and the data center processes fewer tokens, but AskWatt's own models used 4–10% more total electricity |
 
 Eco does not detect RAG context by itself yet: you (or Claude) mark it. `safe` and `cost-saver` still work as
 earlier names for `super`.
@@ -84,7 +84,7 @@ was retained (see [the results](../results/README.md)).
 
 ## What to expect: an honest note on savings
 
-EcoPrompt only removes *real* redundancy, so savings depend on the input:
+AskWatt only removes *real* redundancy, so savings depend on the input:
 
 Measured on held-out data:
 
@@ -100,11 +100,11 @@ On a laptop GPU they cost about 14 J per prompt, so they pay for themselves in e
 as with RAG overlap (11% net energy saved, measured). Their main benefit is fewer billed tokens with a safety
 check. That is why the default `eco` mode removes exact duplicates everywhere but runs the full check only on
 RAG context; `super` runs it on every prompt when you care most about API cost. Inputs under 300 tokens
-are skipped; change this with `ECOPROMPT_MIN_TOKENS`.
+are skipped; change this with `ASKWATT_MIN_TOKENS`.
 
 ## Privacy
 
-`~/.ecoprompt/ledger.jsonl` stores token counts and timings only, never your text.
+`~/.askwatt/ledger.jsonl` stores token counts and timings only, never your text.
 
 ## License
 

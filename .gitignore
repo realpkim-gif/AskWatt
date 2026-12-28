@@ -222,7 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# EcoPrompt
+# AskWatt
 .idea/
 data_cache/
 # derived data (rebuilt by experiments/e00-e03); private Claude Code prompts never leave this machine

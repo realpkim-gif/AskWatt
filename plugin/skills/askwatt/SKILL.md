@@ -1,11 +1,11 @@
 ---
 name: askwatt
-description: Compress long natural-language context (documents, retrieved search/RAG passages, multi-source news, logs, transcripts, meeting notes) with EcoPrompt before reading or forwarding it, deleting only sentences that are verified to be redundant. Use when a text input is long (roughly 300+ tokens) and likely repetitive - several sources on the same topic, overlapping chunks, repeated boilerplate - or when the user says "askwatt", "compress this", "save tokens" or "reduce energy". Do not use on code, configs, legal/medical text where every word matters, or short prompts.
+description: Compress long natural-language context (documents, retrieved search/RAG passages, multi-source news, logs, transcripts, meeting notes) with AskWatt before reading or forwarding it, deleting only sentences that are verified to be redundant. Use when a text input is long (roughly 300+ tokens) and likely repetitive - several sources on the same topic, overlapping chunks, repeated boilerplate - or when the user says "askwatt", "compress this", "save tokens" or "reduce energy". Do not use on code, configs, legal/medical text where every word matters, or short prompts.
 ---
 
-# EcoPrompt
+# AskWatt
 
-EcoPrompt removes a sentence only when **all four checks pass** against a sentence that is kept:
+AskWatt removes a sentence only when **all four checks pass** against a sentence that is kept:
 cosine near-duplicate → hard vetoes (numbers, negation, named entities, units, must/should constraints) →
 directional entailment (kept ⇒ deleted) → calibrated risk p ≤ λ. Code blocks, inline code, URLs, paths,
 quotations and the question/instruction are never touched. Nothing is rewritten: every kept sentence is the
@@ -37,7 +37,7 @@ Eco cannot detect RAG context by itself: you decide whether to pass `is_rag=true
 
 ## When NOT to use
 
-- Source code, JSON/YAML/config, diffs, data tables: precision matters and EcoPrompt protects most of it anyway.
+- Source code, JSON/YAML/config, diffs, data tables: precision matters and AskWatt protects most of it anyway.
 - Contracts, medical, legal or safety instructions where a repeated sentence may be deliberate emphasis.
 - Anything short, or text the user asked you to reproduce verbatim.
 

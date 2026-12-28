@@ -1,8 +1,8 @@
-"""E14b - MEASURED total energy (EcoPrompt + answering LLM) with vs without the NLI model, short to long prompts.
+"""E14b - MEASURED total energy (AskWatt + answering LLM) with vs without the NLI model, short to long prompts.
 
 Nothing in the decision is modeled: every number is read from the GPU's energy counter (NVML) on one machine.
 For each prompt and each variant v in {none, exact, learned (with NLI), learned_noent (without NLI)}:
-  E_eco(v)   GPU energy of EcoPrompt's compress() on the original prompt (0 for 'none'), median of REPS runs
+  E_eco(v)   GPU energy of AskWatt's compress() on the original prompt (0 for 'none'), median of REPS runs
   E_llm(v)   GPU energy of Qwen2.5-3B-Instruct answering the variant's OUTPUT text: prefill + exactly
              DECODE_TOKENS greedy tokens (same output length everywhere, so only the input differs), median of REPS
   total(v) = E_eco(v) + E_llm(v)
@@ -171,8 +171,8 @@ def figure(out):
             ("msmarco", "Search results\n(MS MARCO)"), ("multinews", "News clusters\n(Multi-News)"),
             ("rag_overlap", "Overlapping\nRAG chunks")]
     lens = [k for k in G if k.startswith("len ")]
-    vars_ = [("exact", "Exact dedup only", "#9ecae1"), ("learned", "EcoPrompt (with NLI)", "#2a6f97"),
-             ("learned_noent", "EcoPrompt without NLI", "#d0703c")]
+    vars_ = [("exact", "Exact dedup only", "#9ecae1"), ("learned", "AskWatt (with NLI)", "#2a6f97"),
+             ("learned_noent", "AskWatt without NLI", "#d0703c")]
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), dpi=200, gridspec_kw={"width_ratios": [5, 4]})
     for ax, keys, labels, title in ((axes[0], [s for s, _ in sets], [l for _, l in sets], "By workload"),
                                     (axes[1], lens, [k[4:] + " tokens" for k in lens], "By prompt length")):
@@ -190,7 +190,7 @@ def figure(out):
         ax.set_xticks(x, labels, fontsize=8)
         ax.set_title(title, fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel("Net measured energy saved (%)\nEcoPrompt + answering model, GPU counter", fontsize=9)
+    axes[0].set_ylabel("Net measured energy saved (%)\nAskWatt + answering model, GPU counter", fontsize=9)
     axes[0].legend(fontsize=8, frameon=False)
     fig.suptitle("MEASURED total GPU energy vs no compression (Qwen2.5-3B answering, laptop RTX 4060); "
                  "whiskers = paired bootstrap 95% CI", fontsize=9)

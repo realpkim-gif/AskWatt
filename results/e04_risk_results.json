@@ -2243,7 +2243,7 @@
       "f1": 0.805416963649323,
       "coverage": 0.32261703327693175,
       "n": 1773,
-      "name": "learned (EcoPrompt)",
+      "name": "learned (AskWatt)",
       "m": 572,
       "a": 565,
       "b_value": 0.7823886082055247,

@@ -124,7 +124,7 @@ def main():
     # ---------------- 3. TEST evaluation ----------------
     lam_eff = lam if lam is not None else -1.0
     res = []
-    res.append(eval_rule("learned (EcoPrompt)", (te.H & (te.p <= lam_eff)).values, te))
+    res.append(eval_rule("learned (AskWatt)", (te.H & (te.p <= lam_eff)).values, te))
     res.append(eval_rule("cosine-only tau=0.90 + vetoes", ((te.cos >= 0.90) & te.veto_pass).values, te))
     res.append(eval_rule("cosine-only tau=0.95 + vetoes", ((te.cos >= 0.95) & te.veto_pass).values, te))
     res.append(eval_rule("cosine-only tau=0.90, NO vetoes", (te.cos >= 0.90).values, te))
